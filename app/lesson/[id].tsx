@@ -50,6 +50,8 @@ export default function LessonDetailScreen() {
   const lessonNum = Number.isFinite(rawNum) && rawNum >= 1 && rawNum <= 25 ? rawNum : 1;
 
   const [activeTab, setActiveTab] = useState<StudyTab>('vocab');
+  const [showRomaji, setShowRomaji] = useState(true);
+  const [showMeaning, setShowMeaning] = useState(true);
   const [quiz, setQuiz] = useState<InlineQuizState | null>(null);
 
   const meta = useMemo(
@@ -161,13 +163,16 @@ export default function LessonDetailScreen() {
     }
   }
 
-  const tabs: Array<{ id: StudyTab; label: string }> = [
-    { id: 'vocab', label: `単語 Vocab (${lessonWords.length})` },
-    { id: 'sentences', label: '文型 Sentences' },
-    { id: 'grammar', label: `文法 Grammar (${grammar.length})` },
-    { id: 'dialogue', label: '会話 Dialogue' },
-    { id: 'exercises', label: '練習 Exercises' },
+  const tabs: Array<{ id: StudyTab; num: number; label: string }> = [
+    { id: 'vocab', num: 1, label: `1. 単語 Words (${lessonWords.length})` },
+    { id: 'grammar', num: 2, label: `2. 文法 Grammar (${grammar.length})` },
+    { id: 'sentences', num: 3, label: '3. 例文 Examples' },
+    { id: 'dialogue', num: 4, label: '4. 会話 Dialogue' },
+    { id: 'exercises', num: 5, label: '5. 練習 Practice' },
   ];
+  const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
+  const prevTab = currentTabIdx > 0 ? tabs[currentTabIdx - 1] : null;
+  const nextTab = currentTabIdx < tabs.length - 1 ? tabs[currentTabIdx + 1] : null;
 
   return (
     <View className="flex-1 bg-surface">
@@ -274,6 +279,30 @@ export default function LessonDetailScreen() {
             );
           })}
         </ScrollView>
+
+        {/* Romaji / Meaning Study Toggles */}
+        <View className="flex-row items-center gap-2 pt-1">
+          <Pressable
+            onPress={() => setShowRomaji((r) => !r)}
+            className={`px-3 py-1 rounded-full border ${
+              showRomaji ? 'bg-ink border-ink' : 'bg-subtle border-line'
+            }`}
+          >
+            <Text className={`text-[11px] font-extrabold ${showRomaji ? 'text-white' : 'text-muted'}`}>
+              Romaji: {showRomaji ? 'ON' : 'OFF'}
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setShowMeaning((m) => !m)}
+            className={`px-3 py-1 rounded-full border ${
+              showMeaning ? 'bg-ink border-ink' : 'bg-subtle border-line'
+            }`}
+          >
+            <Text className={`text-[11px] font-extrabold ${showMeaning ? 'text-white' : 'text-muted'}`}>
+              Meaning (MY): {showMeaning ? 'ON' : 'OFF'}
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       {/* Main Tab Body */}
@@ -305,17 +334,21 @@ export default function LessonDetailScreen() {
                             {w.rd}
                           </Text>
                         ) : null}
-                        {w.rom ? (
+                        {showRomaji && w.rom ? (
                           <Text className="text-primary text-xs font-semibold mt-0.5">
                             {w.rom}
                           </Text>
                         ) : null}
-                        <Text className="text-ink font-bold text-[13px] mt-1.5">
-                          {w.en}
-                        </Text>
-                        <Text className="text-muted text-xs mt-0.5 leading-4">
-                          {w.my}
-                        </Text>
+                        {showMeaning ? (
+                          <>
+                            <Text className="text-ink font-bold text-[13px] mt-1.5">
+                              {w.en}
+                            </Text>
+                            <Text className="text-muted text-xs mt-0.5 leading-4">
+                              {w.my}
+                            </Text>
+                          </>
+                        ) : null}
                       </View>
                     </View>
 
@@ -500,7 +533,7 @@ export default function LessonDetailScreen() {
                   </Text>
                 </View>
 
-                {g.titleMy ? (
+                {showMeaning && g.titleMy ? (
                   <Text className="text-muted text-xs font-bold">
                     {g.titleMy}
                   </Text>
@@ -514,7 +547,7 @@ export default function LessonDetailScreen() {
                   </View>
                 ) : null}
 
-                {g.explanations.length > 0 ? (
+                {showMeaning && g.explanations.length > 0 ? (
                   <View className="gap-1.5">
                     {g.explanations.map((exp, eIdx) => (
                       <View key={eIdx} className="flex-row items-start gap-1.5">
@@ -524,6 +557,59 @@ export default function LessonDetailScreen() {
                         <Text className="text-ink text-[13px] leading-5 flex-1">
                           {exp}
                         </Text>
+                      </View>
+                    ))}
+                  </View>
+                ) : null}
+
+                {g.subRules.length > 0 ? (
+                  <View className="gap-2.5">
+                    {g.subRules.map((sr, srIdx) => (
+                      <View
+                        key={srIdx}
+                        className="bg-surface border border-lineSoft rounded-xl p-3 gap-2"
+                      >
+                        <Text className="text-ink font-black text-[13px]">
+                          {sr.label}
+                        </Text>
+                        {showMeaning && sr.textMy ? (
+                          <Text className="text-inkSecondary text-xs leading-5">
+                            {sr.textMy}
+                          </Text>
+                        ) : null}
+                        {sr.examples.map((ex, exIdx) => (
+                          <View
+                            key={exIdx}
+                            className="bg-white border border-lineSoft rounded-lg p-2.5 flex-row items-center justify-between gap-2"
+                          >
+                            <View className="flex-1">
+                              <RubyText text={ex.jp} reading={ex.rd} fontSize={14.5} />
+                              {showRomaji && ex.rom ? (
+                                <Text className="text-primary text-xs font-semibold mt-0.5">
+                                  {ex.rom}
+                                </Text>
+                              ) : null}
+                              {showMeaning && ex.my ? (
+                                <Text className="text-muted text-xs mt-0.5">
+                                  {ex.my}
+                                </Text>
+                              ) : null}
+                              {ex.ans ? (
+                                <Text className="text-primary text-xs font-bold mt-0.5">
+                                  ➔ {ex.ans}
+                                </Text>
+                              ) : null}
+                            </View>
+                            <AudioButton text={ex.rd || ex.jp} size="sm" />
+                          </View>
+                        ))}
+                        {showMeaning && sr.note ? (
+                          <View className="bg-amber-50 border border-amber-300 border-l-4 rounded-lg p-2.5">
+                            <Text className="text-amber-900 text-xs leading-4 font-semibold">
+                              ⚠️ မှတ်ချက်: {sr.note}
+                            </Text>
+                          </View>
+                        ) : null}
                       </View>
                     ))}
                   </View>
@@ -542,7 +628,7 @@ export default function LessonDetailScreen() {
                   </View>
                 ) : null}
 
-                {g.examples.length > 0 ? (
+                {g.subRules.length === 0 && g.examples.length > 0 ? (
                   <View className="gap-2 pt-1">
                     <Text className="text-muted text-[11px] font-extrabold uppercase">
                       Examples (နမူနာဝါကျများ)
@@ -554,14 +640,16 @@ export default function LessonDetailScreen() {
                       >
                         <View className="flex-1">
                           <RubyText text={ex.jp} reading={ex.rd} fontSize={14.5} />
-                          {ex.rom ? (
+                          {showRomaji && ex.rom ? (
                             <Text className="text-primary text-xs font-semibold mt-0.5">
                               {ex.rom}
                             </Text>
                           ) : null}
-                          <Text className="text-muted text-xs mt-0.5">
-                            {ex.my}
-                          </Text>
+                          {showMeaning && ex.my ? (
+                            <Text className="text-muted text-xs mt-0.5">
+                              {ex.my}
+                            </Text>
+                          ) : null}
                           {ex.ans ? (
                             <Text className="text-primary text-xs font-bold mt-0.5">
                               ➔ {ex.ans}
@@ -570,6 +658,19 @@ export default function LessonDetailScreen() {
                         </View>
                         <AudioButton text={ex.rd || ex.jp} size="sm" />
                       </View>
+                    ))}
+                  </View>
+                ) : null}
+
+                {showMeaning && g.notes.length > 0 ? (
+                  <View className="bg-amber-50 border border-amber-300 border-l-4 rounded-xl p-3 gap-1">
+                    <Text className="text-amber-900 font-black text-xs">
+                      ⚠️ မှတ်ချက် (Common Mistake &amp; Tip)
+                    </Text>
+                    {g.notes.map((n, nIdx) => (
+                      <Text key={nIdx} className="text-amber-900 text-xs leading-4">
+                        {n}
+                      </Text>
                     ))}
                   </View>
                 ) : null}
@@ -681,6 +782,44 @@ export default function LessonDetailScreen() {
         {activeTab === 'exercises' ? (
           <LessonExercises lessonNum={lessonNum} exercisesData={exercisesData} />
         ) : null}
+
+        {/* Bottom Guided Prev / Next Step Bar */}
+        <View className="flex-row items-center justify-between bg-white border border-line rounded-2xl p-3 mt-1 gap-2">
+          <Pressable
+            disabled={!prevTab}
+            onPress={() => prevTab && setActiveTab(prevTab.id)}
+            className={`px-3 py-2.5 rounded-xl border border-line ${
+              prevTab ? 'bg-subtle' : 'opacity-40'
+            }`}
+          >
+            <Text className="text-ink text-xs font-bold">
+              {prevTab ? `← Step ${prevTab.num}` : '← Start'}
+            </Text>
+          </Pressable>
+
+          {nextTab ? (
+            <Pressable
+              onPress={() => setActiveTab(nextTab.id)}
+              className="bg-ink px-4 py-2.5 rounded-xl flex-1 items-center"
+            >
+              <Text className="text-white text-xs font-extrabold">
+                Next: Step {nextTab.num} →
+              </Text>
+            </Pressable>
+          ) : (
+            <Pressable
+              onPress={() => {
+                if (!completed) toggleLessonCompleted(lessonNum);
+                if (lessonNum < 25) goToLesson(lessonNum + 1);
+              }}
+              className="bg-ok px-4 py-2.5 rounded-xl flex-1 items-center"
+            >
+              <Text className="text-white text-xs font-extrabold">
+                {lessonNum < 25 ? `✓ Done & Next L${lessonNum + 1} →` : '✓ Lesson Complete'}
+              </Text>
+            </Pressable>
+          )}
+        </View>
       </ScrollView>
 
       {/* Inline Lesson Quiz Modal */}

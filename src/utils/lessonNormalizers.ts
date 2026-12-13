@@ -7,13 +7,22 @@ export interface NormalizedExample {
   ans?: string;
 }
 
+export interface NormalizedSubRule {
+  label: string;
+  textMy?: string;
+  examples: NormalizedExample[];
+  note?: string;
+}
+
 export interface NormalizedGrammarPoint {
   no: number;
   title: string;
   titleMy?: string;
   formula?: string;
   explanations: string[];
+  subRules: NormalizedSubRule[];
   subPoints: string[];
+  notes: string[];
   examples: NormalizedExample[];
 }
 
@@ -130,7 +139,25 @@ export function normalizeGrammarPoints(rawList: any[] | undefined): NormalizedGr
       : g?.descMy
         ? [String(g.descMy)]
         : [],
+    subRules: Array.isArray(g?.subRules)
+      ? g.subRules.map((sr: any) => ({
+          label: String(sr?.label || ''),
+          textMy: sr?.textMy ? String(sr.textMy) : undefined,
+          note: sr?.note ? String(sr.note) : undefined,
+          examples: Array.isArray(sr?.examples)
+            ? sr.examples.map((ex: any) => ({
+                jp: String(ex?.jp || ''),
+                rd: ex?.rd ? String(ex.rd) : undefined,
+                rom: ex?.rom ? String(ex.rom) : undefined,
+                my: String(ex?.my || ''),
+                en: ex?.en ? String(ex.en) : undefined,
+                ans: ex?.ans ? String(ex.ans) : undefined,
+              }))
+            : [],
+        }))
+      : [],
     subPoints: Array.isArray(g?.subPoints) ? g.subPoints.map(String) : [],
+    notes: Array.isArray(g?.notes) ? g.notes.map(String) : [],
     examples: Array.isArray(g?.examples)
       ? g.examples.map((ex: any) => ({
           jp: String(ex?.jp || ''),

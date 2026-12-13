@@ -17,6 +17,24 @@ interface LessonExercisesProps {
 
 type ExerciseTab = 'renshuuA' | 'renshuuB' | 'renshuuC' | 'mondai';
 
+function normalizeToken(val: unknown) {
+  return String(val || '').replace(/\s+/g, ' ').trim();
+}
+
+function isOptionCorrect(opt: string, answerText: string) {
+  const cleanOpt = normalizeToken(opt);
+  const cleanAns = normalizeToken(answerText);
+  if (!cleanOpt || !cleanAns) return false;
+  if (cleanOpt === cleanAns) return true;
+  const firstWord = cleanAns.split(/[（(\s]/)[0];
+  return Boolean(firstWord && firstWord === cleanOpt);
+}
+
+function hasDeterministicMatch(options: string[], answerText: string) {
+  if (!Array.isArray(options) || options.length < 2) return false;
+  return options.some((opt) => isOptionCorrect(opt, answerText));
+}
+
 export default function LessonExercises({
   lessonNum,
   exercisesData,
@@ -26,6 +44,7 @@ export default function LessonExercises({
   const [selectedDialogueIdx, setSelectedDialogueIdx] = useState<number | 'all'>('all');
   const [selectedMondaiIdx, setSelectedMondaiIdx] = useState(0);
   const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
+  const [selectedChoices, setSelectedChoices] = useState<Record<string, string | boolean>>({});
 
   const renshuuA = useMemo(
     () => normalizeRenshuuA(exercisesData?.renshuuA),
@@ -57,6 +76,24 @@ export default function LessonExercises({
       for (let i = 1; i <= count; i++) {
         next[`${prefix}-${i}`] = value;
       }
+      return next;
+    });
+  }
+
+  function chooseMondaiOption(key: string, val: string | boolean) {
+    setSelectedChoices((prev) => ({ ...prev, [key]: val }));
+    setRevealedKeys((prev) => ({ ...prev, [key]: true }));
+  }
+
+  function resetMondaiCard(prefix: string, count: number) {
+    setSelectedChoices((prev) => {
+      const next = { ...prev };
+      for (let i = 1; i <= count; i++) delete next[`${prefix}-${i}`];
+      return next;
+    });
+    setRevealedKeys((prev) => {
+      const next = { ...prev };
+      for (let i = 1; i <= count; i++) delete next[`${prefix}-${i}`];
       return next;
     });
   }
@@ -572,15 +609,14 @@ export default function LessonExercises({
                       </Pressable>
                       <Pressable
                         onPress={() =>
-                          setBatchReveal(
+                          resetMondaiCard(
                             `M${activeMondai.no}`,
-                            activeMondai.items.length,
-                            false
+                            activeMondai.items.length
                           )
                         }
                         className="px-2.5 py-1 rounded-md border border-line bg-white"
                       >
-                        <Text className="text-muted text-[11px] font-bold">Hide</Text>
+                        <Text className="text-muted text-[11px] font-bold">Reset</Text>
                       </Pressable>
                     </View>
                   ) : null}
@@ -619,6 +655,9 @@ export default function LessonExercises({
                 {activeMondai.items.map((it, idx) => {
                   const key = `M${activeMondai.no}-${idx + 1}`;
                   const isRevealed = Boolean(revealedKeys[key]);
+                  const picked = selectedChoices[key];
+                  const interactiveMcq = hasDeterministicMatch(it.options, it.answerText);
+                  const interactiveTf = typeof it.isCorrect === 'boolean' && it.options.length === 0;
 
                   return (
                     <View
@@ -650,24 +689,94 @@ export default function LessonExercises({
                             ) : null}
                             {it.options.length > 0 ? (
                               <View className="flex-row flex-wrap gap-1.5 mt-1">
-                                {it.options.map((opt, oIdx) => (
-                                  <View
-                                    key={oIdx}
-                                    className="bg-subtle border border-lineSoft px-2 py-1 rounded-md"
-                                  >
-                                    <Text className="text-ink text-xs font-bold">
-                                      {opt}
-                                    </Text>
-                                  </View>
-                                ))}
+                                {it.options.map((opt, oIdx) => {
+                                  if (!interactiveMcq) {
+                                    return (
+                                      <View
+                                        key={oIdx}
+                                        className="bg-subtle border border-lineSoft px-2.5 py-1 rounded-full"
+                                      >
+                                        <Text className="text-ink text-xs font-bold">
+                                          {opt}
+                                        </Text>
+                                      </View>
+                                    );
+                                  }
+                                  const isPicked = picked === opt;
+                                  const isRight = isOptionCorrect(opt, it.answerText);
+                                  let boxCls = 'bg-white border-line';
+                                  let txtCls = 'text-ink';
+                                  if (typeof picked === 'string') {
+                                    if (isPicked && isRight) {
+                                      boxCls = 'bg-okBg border-ok';
+                                      txtCls = 'text-ok';
+                                    } else if (isPicked && !isRight) {
+                                      boxCls = 'bg-badBg border-bad';
+                                      txtCls = 'text-bad';
+                                    } else if (isRight) {
+                                      boxCls = 'bg-okBg border-ok';
+                                      txtCls = 'text-ok';
+                                    }
+                                  } else if (isRevealed && isRight) {
+                                    boxCls = 'bg-okBg border-ok';
+                                    txtCls = 'text-ok';
+                                  }
+                                  return (
+                                    <Pressable
+                                      key={oIdx}
+                                      onPress={() => chooseMondaiOption(key, opt)}
+                                      className={`border px-3 py-1.5 rounded-full ${boxCls}`}
+                                    >
+                                      <Text className={`text-xs font-extrabold ${txtCls}`}>
+                                        {opt}
+                                      </Text>
+                                    </Pressable>
+                                  );
+                                })}
+                              </View>
+                            ) : null}
+                            {interactiveTf ? (
+                              <View className="flex-row flex-wrap gap-1.5 mt-1">
+                                {[
+                                  { val: true, label: '◯ မှန် (True)' },
+                                  { val: false, label: '✕ မှား (False)' },
+                                ].map((btn) => {
+                                  const isPicked = picked === btn.val;
+                                  const isRight = it.isCorrect === btn.val;
+                                  let boxCls = 'bg-white border-line';
+                                  let txtCls = 'text-ink';
+                                  if (typeof picked === 'boolean') {
+                                    if (isPicked && isRight) {
+                                      boxCls = 'bg-okBg border-ok';
+                                      txtCls = 'text-ok';
+                                    } else if (isPicked && !isRight) {
+                                      boxCls = 'bg-badBg border-bad';
+                                      txtCls = 'text-bad';
+                                    } else if (isRight) {
+                                      boxCls = 'bg-okBg border-ok';
+                                      txtCls = 'text-ok';
+                                    }
+                                  }
+                                  return (
+                                    <Pressable
+                                      key={String(btn.val)}
+                                      onPress={() => chooseMondaiOption(key, btn.val)}
+                                      className={`border px-3 py-1.5 rounded-full ${boxCls}`}
+                                    >
+                                      <Text className={`text-xs font-extrabold ${txtCls}`}>
+                                        {btn.label}
+                                      </Text>
+                                    </Pressable>
+                                  );
+                                })}
                               </View>
                             ) : null}
                           </View>
                         </View>
 
                         <View className="flex-row items-center gap-1.5">
-                          {it.promptRd ? (
-                            <AudioButton text={it.promptRd} size="sm" />
+                          {it.promptRd || it.prompt ? (
+                            <AudioButton text={it.promptRd || it.prompt} size="sm" />
                           ) : null}
                           {it.answerText || it.explanation ? (
                             <Pressable
@@ -692,6 +801,27 @@ export default function LessonExercises({
 
                       {isRevealed ? (
                         <View className="p-3 bg-subtle rounded-lg border-l-4 border-ink gap-1">
+                          {picked !== undefined && (interactiveMcq || interactiveTf) ? (
+                            <Text
+                              className={`text-xs font-black ${
+                                (
+                                  interactiveTf
+                                    ? picked === it.isCorrect
+                                    : typeof picked === 'string' && isOptionCorrect(picked, it.answerText)
+                                )
+                                  ? 'text-ok'
+                                  : 'text-bad'
+                              }`}
+                            >
+                              {(
+                                interactiveTf
+                                  ? picked === it.isCorrect
+                                  : typeof picked === 'string' && isOptionCorrect(picked, it.answerText)
+                              )
+                                ? '✓ မှန်ပါသည်!'
+                                : '✕ မမှန်သေးပါ — အဖြေမှန်ကို ကြည့်ပါ'}
+                            </Text>
+                          ) : null}
                           <View className="flex-row items-start justify-between gap-2">
                             <View className="flex-1">
                               {it.answerText ? (

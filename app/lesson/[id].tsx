@@ -14,6 +14,7 @@ import { MINNA } from '../../src/data/wordsData';
 import {
   normalizeGrammarPoints,
   normalizeKaiwa,
+  normalizeReferenceNotes,
 } from '../../src/utils/lessonNormalizers';
 import { shuffle, speakJapanese, stopSpeech } from '../../src/utils/speech';
 
@@ -72,6 +73,10 @@ export default function LessonDetailScreen() {
   const grammar = useMemo(
     () => normalizeGrammarPoints(content.grammar),
     [content.grammar]
+  );
+  const referenceNotes = useMemo(
+    () => normalizeReferenceNotes(content.referenceNotes),
+    [content.referenceNotes]
   );
   const kaiwa = useMemo(() => normalizeKaiwa(content.kaiwa), [content.kaiwa]);
   const completed = isLessonCompleted(lessonNum);
@@ -168,7 +173,7 @@ export default function LessonDetailScreen() {
     { id: 'grammar', num: 2, label: `2. 文法 Grammar (${grammar.length})` },
     { id: 'sentences', num: 3, label: '3. 例文 Examples' },
     { id: 'dialogue', num: 4, label: '4. 会話 Dialogue' },
-    { id: 'exercises', num: 5, label: '5. 練習 Practice' },
+    { id: 'exercises', num: 5, label: '5. 練習・問題' },
   ];
   const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
   const prevTab = currentTabIdx > 0 ? tabs[currentTabIdx - 1] : null;
@@ -676,6 +681,41 @@ export default function LessonDetailScreen() {
                 ) : null}
               </View>
             ))}
+
+            {referenceNotes.length > 0 ? (
+              <View className="bg-white border border-line rounded-2xl p-4 gap-3">
+                <Text className="text-ink font-black text-[15px]">
+                  📚 参考語彙と情報 (Reference Charts)
+                </Text>
+                {referenceNotes.map((blk, bIdx) => (
+                  <View key={bIdx} className="bg-surface border border-lineSoft rounded-xl p-3 gap-2">
+                    <Text className="text-ink font-black text-[13px]">
+                      {blk.title}{showMeaning && blk.titleMy ? ` — ${blk.titleMy}` : ''}
+                    </Text>
+                    {showMeaning && blk.noteMy ? (
+                      <Text className="text-inkSecondary text-xs leading-4">{blk.noteMy}</Text>
+                    ) : null}
+                    {blk.items.map((item, iIdx) => (
+                      <View
+                        key={iIdx}
+                        className="bg-white border border-lineSoft rounded-lg p-2.5 flex-row items-center justify-between gap-2"
+                      >
+                        <View className="flex-1">
+                          <RubyText text={item.jp} reading={item.rd} fontSize={14} />
+                          {showRomaji && item.rom ? (
+                            <Text className="text-primary text-xs font-semibold mt-0.5">{item.rom}</Text>
+                          ) : null}
+                          {showMeaning && item.my ? (
+                            <Text className="text-muted text-xs mt-0.5">{item.my}</Text>
+                          ) : null}
+                        </View>
+                        <AudioButton text={item.rd || item.jp} size="sm" />
+                      </View>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            ) : null}
           </View>
         ) : null}
 

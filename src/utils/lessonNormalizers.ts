@@ -171,6 +171,30 @@ export function normalizeGrammarPoints(rawList: any[] | undefined): NormalizedGr
   }));
 }
 
+export interface NormalizedReferenceNote {
+  title: string;
+  titleMy?: string;
+  noteMy?: string;
+  items: NormalizedExample[];
+}
+
+export function normalizeReferenceNotes(rawList: any[] | undefined): NormalizedReferenceNote[] {
+  if (!Array.isArray(rawList)) return [];
+  return rawList.map((blk) => ({
+    title: String(blk?.title || 'Reference'),
+    titleMy: blk?.titleMy ? String(blk.titleMy) : undefined,
+    noteMy: blk?.noteMy ? String(blk.noteMy) : undefined,
+    items: Array.isArray(blk?.items)
+      ? blk.items.map((ex: any) => ({
+          jp: String(ex?.jp || ''),
+          rd: ex?.rd ? String(ex.rd) : undefined,
+          rom: ex?.rom ? String(ex.rom) : undefined,
+          my: String(ex?.my || ''),
+        }))
+      : [],
+  }));
+}
+
 export function normalizeKaiwa(raw: any): NormalizedKaiwa | null {
   if (!raw || !Array.isArray(raw.lines)) return null;
   return {

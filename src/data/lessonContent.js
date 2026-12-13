@@ -1189,7 +1189,7 @@ export const LESSON_CONTENT = {
           "speaker": "店員",
           "role": "A",
           "jp": "2,500円です。",
-          "rd": "にせんはっぴゃくえんです。",
+          "rd": "にせんごひゃくえんです。",
           "rom": "Ni-sen go-hyaku en desu.",
           "my": "၂,၅၀၀ ယန်း ဖြစ်ပါတယ်။"
         },
@@ -3315,11 +3315,12 @@ export const LESSON_CONTENT = {
       }
     ],
     "kaiwa": {
-      "title": "そろそろ 失礼します (It's about time I take my leave)",
+      "title": "そろそろ 失礼します",
       "setting": "မဆုမိုတိုစံ၏ အိမ်သို့ မာရီယာ လာရောက်လည်ပတ်ပြီး ဧည့်ခံကျွေးမွေးစကားပြောဆိုခြင်း",
       "lines": [
         {
           "speaker": "松本良子",
+          "role": "A",
           "jp": "マリアさん、日本の 生活は どうですか。",
           "rd": "まりあさん、にほんの せいかつは どうですか。",
           "rom": "Maria-san, Nihon no seikatsu wa dou desu ka.",
@@ -3327,6 +3328,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "マリア",
+          "role": "B",
           "jp": "毎日 とても 楽しいです。",
           "rd": "まいにち とても たのしいです。",
           "rom": "Mainichi totemo tanoshii desu.",
@@ -3334,6 +3336,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "松本部長",
+          "role": "C",
           "jp": "そうですか。お仕事は どうですか。",
           "rd": "そうですか。おしごとは どうですか。",
           "rom": "Sou desu ka. Oshigoto wa dou desu ka.",
@@ -3341,6 +3344,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "マリア",
+          "role": "B",
           "jp": "そうですね。忙しいですが、おもしろいです。",
           "rd": "そうですね。いそがしいですが、おもしろいです。",
           "rom": "Sou desu ne. Isogashii desu ga, omoshiroi desu.",
@@ -3348,6 +3352,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "松本良子",
+          "role": "A",
           "jp": "コーヒー、もう 一杯 いかがですか。",
           "rd": "こーひー、もう いっぱい いかがですか。",
           "rom": "Koohii, mou ippai ikaga desu ka.",
@@ -3355,6 +3360,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "マリア",
+          "role": "B",
           "jp": "いいえ、けっこうです。",
           "rd": "いいえ、けっこうです。",
           "rom": "Iie, kekkou desu.",
@@ -3362,26 +3368,24 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "マリア",
-          "jp": "あ、もう 8時ですね。そろそろ 失礼します。",
-          "rd": "あ、もう はちじですね。そろそろ しつれいします。",
-          "rom": "A, mou hachiji desu ne. Sorosoro shitsurei shimasu.",
-          "my": "အာ၊ ၈ နာရီတောင် ထိုးပြီပဲ။ ကျွနု်ပ် ပြန်ခွင့်ပြုပါဦးနော်။"
+          "role": "B",
+          "jp": "あ、もう 8時ですね。そろそろ 失礼します。きょうは どうも ありがとう ございました。",
+          "rd": "あ、もう はちじですね。そろそろ しつれいします。きょうは どうも ありがとう ございました。",
+          "rom": "A, mou hachiji desu ne. Sorosoro shitsurei shimasu. Kyou wa doumo arigatou gozaimashita.",
+          "my": "အာ၊ ၈ နာရီတောင် ရှိပြီနော်။ ကျွန်မ ပြန်ခွင့်ပြုပါဦး။ ဒီနေ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်။"
         },
         {
           "speaker": "松本良子",
-          "jp": "そうですか。きょうは どうも ありがとう ございました。",
-          "rd": "そうですか。きょうは どうも ありがとう ございました。",
-          "rom": "Sou desu ka. Kyou wa doumo arigatou gozaimashita.",
-          "my": "ဟုတ်ပါပြီ။ ဒီနေ့ လာလည်ပေးတာ ကျေးဇူးအများကြီးတင်ပါတယ်။"
-        },
-        {
-          "speaker": "マリア",
-          "jp": "いいえ、こちらこそ。また いらっしゃってください。",
-          "rd": "いいえ、こちらこそ。また いらっしゃってください。",
+          "role": "A",
+          "jp": "いいえ、こちらこそ。また いらっしゃって ください。",
+          "rd": "いいえ、こちらこそ。また いらっしゃって ください。",
           "rom": "Iie, kochira koso. Mata irasshatte kudasai.",
-          "my": "မဟုတ်တာပဲခင်ဗျာ၊ ကျွန်မဘက်က ကျေးဇူးတင်ပါတယ်။ နောက်လည်း ကြွခဲ့ပါဦးနော်။"
+          "my": "မဟုတ်တာပဲ၊ ကျွန်မတို့က ကျေးဇူးတင်ပါတယ်။ နောက်လည်း ထပ်လာလည်ပါဦးနော်။"
         }
-      ]
+      ],
+      "titleRd": "そろそろ しつれいします",
+      "titleRom": "Sorosoro shitsurei shimasu",
+      "titleMy": "အခုလောက်နဲ့ ပြန်ခွင့်ပြုပါဦး"
     },
     "grammar": [
       {
@@ -3786,11 +3790,12 @@ export const LESSON_CONTENT = {
       }
     ],
     "kaiwa": {
-      "title": "残念ですが (I'm sorry, but... / ဝမ်းနည်းစရာကောင်းပေမယ့်)",
+      "title": "残念ですが",
       "setting": "မီလာစံက ခိမုရစံအား ဂီတဖျော်ဖြေပွဲသွားရန် ဖိတ်ခေါ်ခြင်း",
       "lines": [
         {
           "speaker": "ミラー",
+          "role": "A",
           "jp": "木村さん、クラシックの コンサートの チケットが 2枚 あります。いっしょに 行きませんか。",
           "rd": "きむらさん、くらしっくの こんさーとの ちけっとが にまい あります。いっしょに いきませんか。",
           "rom": "Kimura-san, kurashikku no konsaato no chiketto ga nimai arimasu. Issho ni ikimasen ka.",
@@ -3798,6 +3803,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "木村",
+          "role": "B",
           "jp": "いいですね。いつですか。",
           "rd": "いいですね。いつですか。",
           "rom": "Ii desu ne. Itsu desu ka.",
@@ -3805,6 +3811,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "ミラー",
+          "role": "A",
           "jp": "来週の 金曜日の 晩です。",
           "rd": "らいしゅうの きんようびの ばんです。",
           "rom": "Raishuu no kinyoubi no ban desu.",
@@ -3812,6 +3819,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "木村",
+          "role": "B",
           "jp": "金曜日ですか。金曜日の 晩は ちょっと……。",
           "rd": "きんようびですか。きんようびの ばんは ちょっと……。",
           "rom": "Kinyoubi desu ka. Kinyoubi no ban wa chotto...",
@@ -3819,6 +3827,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "ミラー",
+          "role": "A",
           "jp": "だめですか。",
           "rd": "だめですか。",
           "rom": "Dame desu ka.",
@@ -3826,6 +3835,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "木村",
+          "role": "B",
           "jp": "ええ、友達と 約束が ありますから、残念ですが……。",
           "rd": "ええ、ともだちと やくそくが ありますから、ざんねんですが……。",
           "rom": "Ee, tomodachi to yakusoku ga arimasu kara, zannen desu ga...",
@@ -3833,12 +3843,16 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "ミラー",
+          "role": "A",
           "jp": "そうですか。じゃ、また 今度 お願いします。",
           "rd": "そうですか。じゃ、また こんど おねがいします。",
           "rom": "Sou desu ka. Ja, mata kondo onegai shimasu.",
           "my": "ဟုတ်ပါပြီ။ ဒါဆို နောက်တစ်ခေါက်ကျမှ အတူသွားကြတာပေါ့ခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "ざんねんですが",
+      "titleRom": "Zannen desu ga",
+      "titleMy": "စိတ်မကောင်းပေမယ့်……"
     },
     "grammar": [
       {
@@ -4126,11 +4140,12 @@ export const LESSON_CONTENT = {
       }
     ],
     "kaiwa": {
-      "title": "チリソースは ありますか (Do you have chili sauce?)",
+      "title": "チリソースは ありますか",
       "setting": "စတိုးဆိုင်ကြီးတစ်ခုအတွင်း မီလာစံက ဝန်ထမ်းအား ငရုတ်သီးဆော့စ် ဘယ်နေရာတွင် ရှိသည်ကို မေးမြန်းခြင်း",
       "lines": [
         {
           "speaker": "ミラー",
+          "role": "A",
           "jp": "すみません。チリソースは ありますか。",
           "rd": "すみません。ちりそーすは ありますか。",
           "rom": "Sumimasen. Chiri soosu wa arimasu ka.",
@@ -4138,6 +4153,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "店員",
+          "role": "B",
           "jp": "はい、あります。あちらの アジア料理の コーナーです。",
           "rd": "はい、あります。あちらの あじありょうりの こーなーです。",
           "rom": "Hai, arimasu. Achira no Ajia ryouri no koonaa desu.",
@@ -4145,6 +4161,7 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "ミラー",
+          "role": "A",
           "jp": "アジア料理の コーナーですね。棚の どのへんですか。",
           "rd": "あじありょうりの こーなーですね。たなの どのへんですか。",
           "rom": "Ajia ryouri no koonaa desu ne. Tana no dono hen desu ka.",
@@ -4152,19 +4169,24 @@ export const LESSON_CONTENT = {
         },
         {
           "speaker": "店員",
+          "role": "B",
           "jp": "一番 下の 段に あります。右の 方です。",
-          "rd": "いちばん したの だんに あります。みぎの かたです。",
+          "rd": "いちばん したの だんに あります。みぎの ほうです。",
           "rom": "Ichiban shita no dan ni arimasu. Migi no hou desu.",
           "my": "အောက်ဆုံးအထပ်မှာ ရှိပါတယ်။ ညာဘက်ခြမ်းမှာ ဖြစ်ပါတယ်။"
         },
         {
           "speaker": "ミラー",
+          "role": "A",
           "jp": "わかりました。どうも ありがとう ございます。",
           "rd": "わかりました。どうも ありがとう ございます。",
           "rom": "Wakarimashita. Doumo arigatou gozaimasu.",
           "my": "နားလည်ပါပြီ။ ကျေးဇူးအများကြီးတင်ပါတယ်။"
         }
-      ]
+      ],
+      "titleRd": "ちりそーすは ありますか",
+      "titleRom": "Chiri soosu wa arimasu ka",
+      "titleMy": "ငရုတ်သီးဆော့စ် ရှိပါသလား"
     },
     "grammar": [
       {
@@ -4541,82 +4563,94 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "マイク・ミラー",
-          "line": "いい 天気ですね。お出かけですか。",
-          "lineRd": "いい てんきですね。おでかけですか。",
-          "lineRom": "Ii tenki desu ne. Odekake desu ka.",
-          "lineMy": "ရာသီဥတု သာယာလိုက်တာနော်။ အပြင်ထွက်မလို့လားခင်ဗျာ။"
+          "role": "A",
+          "jp": "いい 天気ですね。お出かけですか。",
+          "rd": "いい てんきですね。おでかけですか。",
+          "rom": "Ii tenki desu ne. Odekake desu ka.",
+          "my": "ရာသီဥတု သာယာလိုက်တာနော်။ အပြင်ထွက်မလို့လားခင်ဗျာ။"
         },
         {
           "speaker": "郵便局員",
-          "line": "いらっしゃいませ。",
-          "lineRd": "いらっしゃいませ。",
-          "lineRom": "Irasshaimase.",
-          "lineMy": "ကြိုဆိုပါ၏ ခင်ဗျာ။"
+          "role": "B",
+          "jp": "いらっしゃいませ。",
+          "rd": "いらっしゃいませ。",
+          "rom": "Irasshaimase.",
+          "my": "ကြိုဆိုပါ၏ ခင်ဗျာ။"
         },
         {
           "speaker": "マイク・ミラー",
-          "line": "これ、オーストラリアまで お願いします。",
-          "lineRd": "これ、おーすとらりあまで おねがいします。",
-          "lineRom": "Kore, Oosutoraria made onegai shimasu.",
-          "lineMy": "ဒါလေး ဩစတြေးလျအထိ ပို့ပေးပါဦးခင်ဗျာ။"
+          "role": "A",
+          "jp": "これ、オーストラリアまで お願いします。",
+          "rd": "これ、おーすとらりあまで おねがいします。",
+          "rom": "Kore, Oosutoraria made onegai shimasu.",
+          "my": "ဒါလေး ဩစတြေးလျအထိ ပို့ပေးပါဦးခင်ဗျာ။"
         },
         {
           "speaker": "郵便局員",
-          "line": "はい。船便ですか、航空便ですか。",
-          "lineRd": "はい。ふなびんですか、こうくうびんですか。",
-          "lineRom": "Hai. Funabin desu ka, koukuubin desu ka.",
-          "lineMy": "ဟုတ်ကဲ့။ သင်္ဘောချောတိုက်လား၊ လေကြောင်းလိုင်းလားခင်ဗျာ။"
+          "role": "B",
+          "jp": "はい。船便ですか、航空便ですか。",
+          "rd": "はい。ふなびんですか、こうくうびんですか。",
+          "rom": "Hai. Funabin desu ka, koukuubin desu ka.",
+          "my": "ဟုတ်ကဲ့။ သင်္ဘောချောတိုက်လား၊ လေကြောင်းလိုင်းလားခင်ဗျာ။"
         },
         {
           "speaker": "マイク・ミラー",
-          "line": "航空便は いくらですか。",
-          "lineRd": "こうくうびんは いくらですか。",
-          "lineRom": "Koukuubin wa ikura desu ka.",
-          "lineMy": "လေကြောင်းလိုင်းက ဘယ်လောက်ကျပါသလဲ။"
+          "role": "A",
+          "jp": "航空便は いくらですか。",
+          "rd": "こうくうびんは いくらですか。",
+          "rom": "Koukuubin wa ikura desu ka.",
+          "my": "လေကြောင်းလိုင်းက ဘယ်လောက်ကျပါသလဲ။"
         },
         {
           "speaker": "郵便局員",
-          "line": "７，６００円です。",
-          "lineRd": "ななせんろっぴゃくえんです。",
-          "lineRom": "Nanasen roppyaku-en desu.",
-          "lineMy": "၇,၆၀၀ ယန်း ကျသင့်ပါမယ်ခင်ဗျာ။"
+          "role": "B",
+          "jp": "７，６００円です。",
+          "rd": "ななせんろっぴゃくえんです。",
+          "rom": "Nanasen roppyaku-en desu.",
+          "my": "၇,၆၀၀ ယန်း ကျသင့်ပါမယ်ခင်ဗျာ။"
         },
         {
           "speaker": "マイク・ミラー",
-          "line": "船便は？",
-          "lineRd": "ふなびんは？",
-          "lineRom": "Funabin wa?",
-          "lineMy": "သင်္ဘောချောတိုက်ကရောခင်ဗျာ။"
+          "role": "A",
+          "jp": "船便は？",
+          "rd": "ふなびんは？",
+          "rom": "Funabin wa?",
+          "my": "သင်္ဘောချောတိုက်ကရောခင်ဗျာ။"
         },
         {
           "speaker": "郵便局員",
-          "line": "３，４５０円です。",
-          "lineRd": "さんせんよんひゃくごじゅうえんです。",
-          "lineRom": "Sanzen yonhyaku gojuu-en desu.",
-          "lineMy": "၃,၄၅၀ ယန်း ကျသင့်ပါမယ်ခင်ဗျာ။"
+          "role": "B",
+          "jp": "３，４５０円です。",
+          "rd": "さんせんよんひゃくごじゅうえんです。",
+          "rom": "Sanzen yonhyaku gojuu-en desu.",
+          "my": "၃,၄၅၀ ယန်း ကျသင့်ပါမယ်ခင်ဗျာ။"
         },
         {
           "speaker": "マイク・ミラー",
-          "line": "どのくらい かかりますか。",
-          "lineRd": "どのくらい かかりますか。",
-          "lineRom": "Dono kurai kakarimasu ka.",
-          "lineMy": "အချိန် ဘယ်လောက် ကြာမလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "どのくらい かかりますか。",
+          "rd": "どのくらい かかりますか。",
+          "rom": "Dono kurai kakarimasu ka.",
+          "my": "အချိန် ဘယ်လောက် ကြာမလဲခင်ဗျာ။"
         },
         {
           "speaker": "郵便局員",
-          "line": "航空便で ７日、船便で ２か月ぐらいです。",
-          "lineRd": "こうくうびんで なのか、ふなびんで にかげつぐらいです。",
-          "lineRom": "Koukuubin de nanoka, funabin de nikagetsu gurai desu.",
-          "lineMy": "လေကြောင်းလိုင်းဖြင့် ၇ ရက်၊ သင်္ဘောချောတိုက်ဖြင့် ၂ လခန့် ကြာပါမယ်။"
+          "role": "B",
+          "jp": "航空便で ７日、船便で ２か月ぐらいです。",
+          "rd": "こうくうびんで なのか、ふなびんで にかげつぐらいです。",
+          "rom": "Koukuubin de nanoka, funabin de nikagetsu gurai desu.",
+          "my": "လေကြောင်းလိုင်းဖြင့် ၇ ရက်၊ သင်္ဘောချောတိုက်ဖြင့် ၂ လခန့် ကြာပါမယ်။"
         },
         {
           "speaker": "マイク・ミラー",
-          "line": "じゃ、航空便で お願いします。",
-          "lineRd": "じゃ、こうくうびんで おねがいします。",
-          "lineRom": "Ja, koukuubin de onegai shimasu.",
-          "lineMy": "ဒါဆို လေကြောင်းလိုင်းနဲ့ပဲ ပို့ပေးပါခင်ဗျာ။"
+          "role": "A",
+          "jp": "じゃ、航空便で お願いします。",
+          "rd": "じゃ、こうくうびんで おねがいします。",
+          "rom": "Ja, koukuubin de onegai shimasu.",
+          "my": "ဒါဆို လေကြောင်းလိုင်းနဲ့ပဲ ပို့ပေးပါခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "これ、おねがいします"
     },
     "grammar": [
       {
@@ -4940,54 +4974,62 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "山田",
-          "line": "ただいま。",
-          "lineRd": "ただいま。",
-          "lineRom": "Tadaima.",
-          "lineMy": "ပြန်ရောက်ပါပြီ။"
+          "role": "A",
+          "jp": "ただいま。",
+          "rd": "ただいま。",
+          "rom": "Tadaima.",
+          "my": "ပြန်ရောက်ပါပြီ။"
         },
         {
           "speaker": "ミラー",
-          "line": "お帰りなさい。京都は どうでしたか。",
-          "lineRd": "おかえりなさい。きょうとは どうでしたか。",
-          "lineRom": "Okaerinasai. Kyouto wa dou deshita ka.",
-          "lineMy": "ကြိုဆိုပါတယ်ခင်ဗျာ။ ကျိုတိုခရီး ဘယ်လိုနေခဲ့လဲခင်ဗျာ။"
+          "role": "B",
+          "jp": "お帰りなさい。京都は どうでしたか。",
+          "rd": "おかえりなさい。きょうとは どうでしたか。",
+          "rom": "Okaerinasai. Kyouto wa dou deshita ka.",
+          "my": "ကြိုဆိုပါတယ်ခင်ဗျာ။ ကျိုတိုခရီး ဘယ်လိုနေခဲ့လဲခင်ဗျာ။"
         },
         {
           "speaker": "山田",
-          "line": "とても おもしろかったです。祇園祭を 見ました。",
-          "lineRd": "とても おもしろかったです。ぎおんまつりを みました。",
-          "lineRom": "Totemo omoshirokatta desu. Gion-matsuri o mimashita.",
-          "lineMy": "အရမ်း စိတ်ဝင်စားဖို့ ကောင်းခဲ့ပါတယ်။ ဂိအွန်းပွဲတော်ကို ကြည့်ခဲ့ရတယ်။"
+          "role": "A",
+          "jp": "とても おもしろかったです。祇園祭を 見ました。",
+          "rd": "とても おもしろかったです。ぎおんまつりを みました。",
+          "rom": "Totemo omoshirokatta desu. Gion-matsuri o mimashita.",
+          "my": "အရမ်း စိတ်ဝင်စားဖို့ ကောင်းခဲ့ပါတယ်။ ဂိအွန်းပွဲတော်ကို ကြည့်ခဲ့ရတယ်။"
         },
         {
           "speaker": "ミラー",
-          "line": "祇園祭ですか。にぎやかでしたか。",
-          "lineRd": "ぎおんまつりですか。にぎやかでしたか。",
-          "lineRom": "Gion-matsuri desu ka. Nigiyaka deshita ka.",
-          "lineMy": "ဂိအွန်းပွဲတော်လားခင်ဗျာ။ စည်ကားခဲ့ပါသလား။"
+          "role": "B",
+          "jp": "祇園祭ですか。にぎやかでしたか。",
+          "rd": "ぎおんまつりですか。にぎやかでしたか。",
+          "rom": "Gion-matsuri desu ka. Nigiyaka deshita ka.",
+          "my": "ဂိအွန်းပွဲတော်လားခင်ဗျာ။ စည်ကားခဲ့ပါသလား။"
         },
         {
           "speaker": "山田",
-          "line": "ええ、とても にぎやかでした。でも、ちょっと 疲れました。",
-          "lineRd": "ええ、とても にぎやかでした。でも、ちょっと つかれました。",
-          "lineRom": "Ee, totemo nigiyaka deshita. Demo, chotto tsukaremashita.",
-          "lineMy": "ဟုတ်ကဲ့၊ အရမ်း စည်ကားခဲ့ပါတယ်။ ဒါပေမဲ့ နည်းနည်းတော့ ပင်ပန်းသွားတယ်။"
+          "role": "A",
+          "jp": "ええ、とても にぎやかでした。でも、ちょっと 疲れました。",
+          "rd": "ええ、とても にぎやかでした。でも、ちょっと つかれました。",
+          "rom": "Ee, totemo nigiyaka deshita. Demo, chotto tsukaremashita.",
+          "my": "ဟုတ်ကဲ့၊ အရမ်း စည်ကားခဲ့ပါတယ်။ ဒါပေမဲ့ နည်းနည်းတော့ ပင်ပန်းသွားတယ်။"
         },
         {
           "speaker": "ミラー",
-          "line": "人は 多かったですか。",
-          "lineRd": "ひとは おおかったですか。",
-          "lineRom": "Hito wa ookatta desu ka.",
-          "lineMy": "လူတွေ အများကြီးပဲလားခင်ဗျာ။"
+          "role": "B",
+          "jp": "人は 多かったですか。",
+          "rd": "ひとは おおかったですか。",
+          "rom": "Hito wa ookatta desu ka.",
+          "my": "လူတွေ အများကြီးပဲလားခင်ဗျာ။"
         },
         {
           "speaker": "山田",
-          "line": "ええ、とても 多かったです。",
-          "lineRd": "ええ、とても おおかったです。",
-          "lineRom": "Ee, totemo ookatta desu.",
-          "lineMy": "ဟုတ်ကဲ့၊ အရမ်း များခဲ့ပါတယ်။"
+          "role": "A",
+          "jp": "ええ、とても 多かったです。",
+          "rd": "ええ、とても おおかったです。",
+          "rom": "Ee, totemo ookatta desu.",
+          "my": "ဟုတ်ကဲ့၊ အရမ်း များခဲ့ပါတယ်။"
         }
-      ]
+      ],
+      "titleRd": "ぎおんまつりは どうでしたか"
     },
     "grammar": [
       {
@@ -5327,54 +5369,62 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "店員",
-          "line": "ご注文は？",
-          "lineRd": "ごちゅうもんは？",
-          "lineRom": "Gochuumon wa?",
-          "lineMy": "ဘာများ သုံးဆောင်ပါမလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "ご注文は？",
+          "rd": "ごちゅうもんは？",
+          "rom": "Gochuumon wa?",
+          "my": "ဘာများ သုံးဆောင်ပါမလဲခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "わたしは ランチを お願いします。",
-          "lineRd": "わたしは らんちを おねがいします。",
-          "lineRom": "Watashi wa ranchi o onegai shimasu.",
-          "lineMy": "ကျွန်တော် နေ့လယ်စာ သီးသန့်တွဲ တောင်းပါမယ်ခင်ဗျာ။"
+          "role": "B",
+          "jp": "わたしは ランチを お願いします。",
+          "rd": "わたしは らんちを おねがいします。",
+          "rom": "Watashi wa ranchi o onegai shimasu.",
+          "my": "ကျွန်တော် နေ့လယ်စာ သီးသန့်တွဲ တောင်းပါမယ်ခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "わたしは 牛丼を ください。",
-          "lineRd": "わたしは ぎゅうどんを ください。",
-          "lineRom": "Watashi wa gyuudon o kudasai.",
-          "lineMy": "ကျွန်တော် အမဲသားထမင်းပေါင်း တစ်ပွဲ ပေးပါ။"
+          "role": "C",
+          "jp": "わたしは 牛丼を ください。",
+          "rd": "わたしは ぎゅうどんを ください。",
+          "rom": "Watashi wa gyuudon o kudasai.",
+          "my": "ကျွန်တော် အမဲသားထမင်းပေါင်း တစ်ပွဲ ပေးပါ။"
         },
         {
           "speaker": "店員",
-          "line": "かしこまりました。少々 お待ち ください。",
-          "lineRd": "かしこまりました。しょうしょう おまち ください。",
-          "lineRom": "Kashikomarimashita. Shoushou omachi kudasai.",
-          "lineMy": "ဟုတ်ကဲ့ပါခင်ဗျာ။ ခဏလောက် စောင့်ဆိုင်းပေးပါခင်ဗျာ။"
+          "role": "A",
+          "jp": "かしこまりました。少々 お待ち ください。",
+          "rd": "かしこまりました。しょうしょう おまち ください。",
+          "rom": "Kashikomarimashita. Shoushou omachi kudasai.",
+          "my": "ဟုတ်ကဲ့ပါခင်ဗျာ။ ခဏလောက် စောင့်ဆိုင်းပေးပါခင်ဗျာ။"
         },
         {
           "speaker": "店員",
-          "line": "お待たせいたしました。ランチと 牛丼で ございます。",
-          "lineRd": "おまたせいたしました。らんちと ぎゅうどんで ございます。",
-          "lineRom": "Omatase itashimashita. Ranchi to gyuudon de gozaimasu.",
-          "lineMy": "စောင့်ဆိုင်းရတာ အားနာပါသည်ခင်ဗျာ။ နေ့လယ်စာတွဲနှင့် အမဲသားထမင်းပေါင်း ရပါပြီခင်ဗျာ။"
+          "role": "A",
+          "jp": "お待たせいたしました。ランチと 牛丼で ございます。",
+          "rd": "おまたせいたしました。らんちと ぎゅうどんで ございます。",
+          "rom": "Omatase itashimashita. Ranchi to gyuudon de gozaimasu.",
+          "my": "စောင့်ဆိုင်းရတာ အားနာပါသည်ခင်ဗျာ။ နေ့လယ်စာတွဲနှင့် အမဲသားထမင်းပေါင်း ရပါပြီခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "ごちそうさまでした。すみません、別々に お願いします。",
-          "lineRd": "ごちそうさまでした。すみません、べつべつに おねがいします。",
-          "lineRom": "Gochisousama deshita. Sumimasen, betsubetsu ni onegai shimasu.",
-          "lineMy": "စားကောင်းခဲ့ပါတယ်ခင်ဗျာ။ အားနာလိုက်တာ၊ တစ်ယောက်စီ သီးခြားစီ ရှင်းပါရစေခင်ဗျာ။"
+          "role": "B",
+          "jp": "ごちそうさまでした。すみません、別々に お願いします。",
+          "rd": "ごちそうさまでした。すみません、べつべつに おねがいします。",
+          "rom": "Gochisousama deshita. Sumimasen, betsubetsu ni onegai shimasu.",
+          "my": "စားကောင်းခဲ့ပါတယ်ခင်ဗျာ။ အားနာလိုက်တာ၊ တစ်ယောက်စီ သီးခြားစီ ရှင်းပါရစေခင်ဗျာ။"
         },
         {
           "speaker": "店員",
-          "line": "はい。ランチは ８００円、牛丼は ６５０円です。",
-          "lineRd": "はい。らんちは はっぴゃくえん、ぎゅうどんは ろっぴゃくごじゅうえんです。",
-          "lineRom": "Hai. Ranchi wa happyaku-en, gyuudon wa roppyaku gojuu-en desu.",
-          "lineMy": "ဟုတ်ကဲ့ပါ။ နေ့လယ်စာက ၈၀၀ ယန်း၊ အမဲသားထမင်းပေါင်းက ၆၅၀ ယန်း ကျသင့်ပါမယ်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "はい。ランチは ８００円、牛丼は ６５０円です。",
+          "rd": "はい。らんちは はっぴゃくえん、ぎゅうどんは ろっぴゃくごじゅうえんです。",
+          "rom": "Hai. Ranchi wa happyaku-en, gyuudon wa roppyaku gojuu-en desu.",
+          "my": "ဟုတ်ကဲ့ပါ။ နေ့လယ်စာက ၈၀၀ ယန်း၊ အမဲသားထမင်းပေါင်းက ၆၅၀ ယန်း ကျသင့်ပါမယ်ခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "べつべつに おねがいします"
     },
     "grammar": [
       {
@@ -5667,68 +5717,78 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "運転手",
-          "line": "どちらまでですか。",
-          "lineRd": "どちらまでですか。",
-          "lineRom": "Dochira made desu ka.",
-          "lineMy": "ဘယ်အထိ သွားမှာလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "どちらまでですか。",
+          "rd": "どちらまでですか。",
+          "rom": "Dochira made desu ka.",
+          "my": "ဘယ်အထိ သွားမှာလဲခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "みどり町まで お願いします。",
-          "lineRd": "みどりまちまで おねがいします。",
-          "lineRom": "Midori-machi made onegai shimasu.",
-          "lineMy": "မိဒိုရိမြို့အထိ ပို့ပေးပါခင်ဗျာ။"
+          "role": "B",
+          "jp": "みどり町まで お願いします。",
+          "rd": "みどりまちまで おねがいします。",
+          "rom": "Midori-machi made onegai shimasu.",
+          "my": "မိဒိုရိမြို့အထိ ပို့ပေးပါခင်ဗျာ။"
         },
         {
           "speaker": "運転手",
-          "line": "はい、かしこまりました。",
-          "lineRd": "はい、かしこまりました。",
-          "lineRom": "Hai, kashikomarimashita.",
-          "lineMy": "ဟုတ်ကဲ့ပါခင်ဗျာ။"
+          "role": "A",
+          "jp": "はい、かしこまりました。",
+          "rd": "はい、かしこまりました。",
+          "rom": "Hai, kashikomarimashita.",
+          "my": "ဟုတ်ကဲ့ပါခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "すみません。あの 信号を 右へ 曲がって ください。",
-          "lineRd": "すみません。あの しんごうを みぎへ まがって ください。",
-          "lineRom": "Sumimasen. Ano shingou o migi e magatte kudasai.",
-          "lineMy": "အားနာပါရဲ့။ ဟိုမီးပွိုင့်မှာ ညာဘက်ကို ကွေ့ပေးပါဦး။"
+          "role": "B",
+          "jp": "すみません。あの 信号を 右へ 曲がって ください。",
+          "rd": "すみません。あの しんごうを みぎへ まがって ください。",
+          "rom": "Sumimasen. Ano shingou o migi e magatte kudasai.",
+          "my": "အားနာပါရဲ့။ ဟိုမီးပွိုင့်မှာ ညာဘက်ကို ကွေ့ပေးပါဦး။"
         },
         {
           "speaker": "運転手",
-          "line": "右ですね。",
-          "lineRd": "みぎですね。",
-          "lineRom": "Migi desu ne.",
-          "lineMy": "ညာဘက်နော်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "右ですね。",
+          "rd": "みぎですね。",
+          "rom": "Migi desu ne.",
+          "my": "ညာဘက်နော်ခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "ええ。そして、次の 花屋の 前で 止めて ください。",
-          "lineRd": "ええ。そして、つぎの はなやの まえで とめて ください。",
-          "lineRom": "Ee. Soshite, tsugi no hanaya no mae de tomete kudasai.",
-          "lineMy": "ဟုတ်ကဲ့။ ပြီးတော့ နောက်ပန်းဆိုင်ရှေ့မှာ ရပ်ပေးပါဦး။"
+          "role": "B",
+          "jp": "ええ。そして、次の 花屋の 前で 止めて ください。",
+          "rd": "ええ。そして、つぎの はなやの まえで とめて ください。",
+          "rom": "Ee. Soshite, tsugi no hanaya no mae de tomete kudasai.",
+          "my": "ဟုတ်ကဲ့။ ပြီးတော့ နောက်ပန်းဆိုင်ရှေ့မှာ ရပ်ပေးပါဦး။"
         },
         {
           "speaker": "運転手",
-          "line": "はい。１，８００円に なります。",
-          "lineRd": "はい。せんはっぴゃくえんに なります。",
-          "lineRom": "Hai. Sen happyaku-en ni narimasu.",
-          "lineMy": "ဟုတ်ကဲ့ခင်ဗျာ။ ၁,၈၀၀ ယန်း ကျသင့်ပါမယ်။"
+          "role": "A",
+          "jp": "はい。１，８００円に なります。",
+          "rd": "はい。せんはっぴゃくえんに なります。",
+          "rom": "Hai. Sen happyaku-en ni narimasu.",
+          "my": "ဟုတ်ကဲ့ခင်ဗျာ။ ၁,၈၀၀ ယန်း ကျသင့်ပါမယ်။"
         },
         {
           "speaker": "サントス",
-          "line": "これで お願いします。",
-          "lineRd": "これで おねがいします。",
-          "lineRom": "Kore de onegai shimasu.",
-          "lineMy": "ဒီငွေနဲ့ ရှင်းပေးပါခင်ဗျာ။"
+          "role": "B",
+          "jp": "これで お願いします。",
+          "rd": "これで おねがいします。",
+          "rom": "Kore de onegai shimasu.",
+          "my": "ဒီငွေနဲ့ ရှင်းပေးပါခင်ဗျာ။"
         },
         {
           "speaker": "運転手",
-          "line": "２００円の お釣りです。ありがとうございました。",
-          "lineRd": "にひゃくえんの おつりです。ありがとうございました。",
-          "lineRom": "Nihyaku-en no otsuri desu. Arigatou gozaimashita.",
-          "lineMy": "ပြန်အမ်းငွေ ၂၀၀ ယန်းပါခင်ဗျာ။ ကျေးဇူးတင်ရှိပါသည်။"
+          "role": "A",
+          "jp": "２００円の お釣りです。ありがとうございました。",
+          "rd": "にひゃくえんの おつりです。ありがとうございました。",
+          "rom": "Nihyaku-en no otsuri desu. Arigatou gozaimashita.",
+          "my": "ပြန်အမ်းငွေ ၂၀၀ ယန်းပါခင်ဗျာ။ ကျေးဇူးတင်ရှိပါသည်။"
         }
-      ]
+      ],
+      "titleRd": "みどりまちまで おねがいします"
     },
     "grammar": [
       {
@@ -6078,54 +6138,62 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "木村",
-          "line": "ミラーさん、ご家族は？",
-          "lineRd": "みらーさん、ごかぞくは？",
-          "lineRom": "Miraa-san, gokazoku wa?",
-          "lineMy": "မေလာစံ၊ မိသားစုလေးအကြောင်း ပြောပြပါဦးခင်ဗျာ။"
+          "role": "A",
+          "jp": "ミラーさん、ご家族は？",
+          "rd": "みらーさん、ごかぞくは？",
+          "rom": "Miraa-san, gokazoku wa?",
+          "my": "မေလာစံ၊ မိသားစုလေးအကြောင်း ပြောပြပါဦးခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "両親と 兄が １人 います。",
-          "lineRd": "りょうしんと あにが ひとり います。",
-          "lineRom": "Ryoushin to ani ga hitori imasu.",
-          "lineMy": "မိဘနှစ်ပါးရယ် အစ်ကိုတစ်ယောက်ရယ် ရှိပါတယ်။"
+          "role": "B",
+          "jp": "両親と 兄が １人 います。",
+          "rd": "りょうしんと あにが ひとり います。",
+          "rom": "Ryoushin to ani ga hitori imasu.",
+          "my": "မိဘနှစ်ပါးရယ် အစ်ကိုတစ်ယောက်ရယ် ရှိပါတယ်။"
         },
         {
           "speaker": "木村",
-          "line": "どちらに いらっしゃいますか。",
-          "lineRd": "どちらに いらっしゃいますか。",
-          "lineRom": "Dochira ni irasshaimasu ka.",
-          "lineMy": "ဘယ်မှာ နေထိုင်ကြပါသလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "どちらに いらっしゃいますか。",
+          "rd": "どちらに いらっしゃいますか。",
+          "rom": "Dochira ni irasshaimasu ka.",
+          "my": "ဘယ်မှာ နေထိုင်ကြပါသလဲခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "両親は ニューヨークの 近くに 住んで います。",
-          "lineRd": "りょうしんは にゅーよーくの ちかくに すんで います。",
-          "lineRom": "Ryoushin wa Nyuu Yooku no chikaku ni sunde imasu.",
-          "lineMy": "မိဘတွေက နယူးယောက်အနီးမှာ နေထိုင်ပါတယ်။"
+          "role": "B",
+          "jp": "両親は ニューヨークの 近くに 住んで います。",
+          "rd": "りょうしんは にゅーよーくの ちかくに すんで います。",
+          "rom": "Ryoushin wa Nyuu Yooku no chikaku ni sunde imasu.",
+          "my": "မိဘတွေက နယူးယောက်အနီးမှာ နေထိုင်ပါတယ်။"
         },
         {
           "speaker": "ミラー",
-          "line": "兄は ロンドンで 働いて います。",
-          "lineRd": "あには ろんどんで はたらいて います。",
-          "lineRom": "Ani wa Rondon de hataraite imasu.",
-          "lineMy": "အစ်ကိုကတော့ လန်ဒန်မှာ အလုပ်လုပ်နေပါတယ်။"
+          "role": "B",
+          "jp": "兄は ロンドンで 働いて います。",
+          "rd": "あには ろんどんで はたらいて います。",
+          "rom": "Ani wa Rondon de hataraite imasu.",
+          "my": "အစ်ကိုကတော့ လန်ဒန်မှာ အလုပ်လုပ်နေပါတယ်။"
         },
         {
           "speaker": "木村",
-          "line": "そうですか。お兄さんは 何の お仕事を して いらっしゃいますか。",
-          "lineRd": "そうですか。おにいさんは なんの おしごとを して いらっしゃいますか。",
-          "lineRom": "Sou desu ka. Oniisan wa nan no oshigoto o shite irasshaimasu ka.",
-          "lineMy": "ဟုတ်ပါသလားခင်ဗျာ။ အစ်ကိုက ဘာအလုပ် လုပ်ကိုင်နေပါသလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "そうですか。お兄さんは 何の お仕事を して いらっしゃいますか。",
+          "rd": "そうですか。おにいさんは なんの おしごとを して いらっしゃいますか。",
+          "rom": "Sou desu ka. Oniisan wa nan no oshigoto o shite irasshaimasu ka.",
+          "my": "ဟုတ်ပါသလားခင်ဗျာ။ အစ်ကိုက ဘာအလုပ် လုပ်ကိုင်နေပါသလဲခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "高校の 英語の 先生を して います。",
-          "lineRd": "こうこうの えいごの せんせいを して います。",
-          "lineRom": "Koukou no Eigo no sensei o shite imasu.",
-          "lineMy": "အထက်တန်းကျောင်း အင်္ဂလိပ်စာဆရာ လုပ်နေပါတယ်ခင်ဗျာ။"
+          "role": "B",
+          "jp": "高校の 英語の 先生を して います。",
+          "rd": "こうこうの えいごの せんせいを して います。",
+          "rom": "Koukou no Eigo no sensei o shite imasu.",
+          "my": "အထက်တန်းကျောင်း အင်္ဂလိပ်စာဆရာ လုပ်နေပါတယ်ခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "ごかぞくは？"
     },
     "grammar": [
       {
@@ -6385,68 +6453,78 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "ミラー",
-          "line": "すみません。ちょっと 使い方を 教えて ください。",
-          "lineRd": "すみません。ちょっと つかいかたを おしえて ください。",
-          "lineRom": "Sumimasen. Chotto tsukaikata o oshiete kudasai.",
-          "lineMy": "အားနာပါရဲ့ခင်ဗျာ။ သုံးနည်းလေး နည်းနည်း သင်ပေးပါဦးခင်ဗျာ။"
+          "role": "A",
+          "jp": "すみません。ちょっと 使い方を 教えて ください。",
+          "rd": "すみません。ちょっと つかいかたを おしえて ください。",
+          "rom": "Sumimasen. Chotto tsukaikata o oshiete kudasai.",
+          "my": "အားနာပါရဲ့ခင်ဗျာ။ သုံးနည်းလေး နည်းနည်း သင်ပေးပါဦးခင်ဗျာ။"
         },
         {
           "speaker": "銀行員",
-          "line": "お引き出しですか。",
-          "lineRd": "おひきだしですか。",
-          "lineRom": "Ohikidashi desu ka.",
-          "lineMy": "ငွေထုတ်မလို့ပါလားခင်ဗျာ။"
+          "role": "B",
+          "jp": "お引き出しですか。",
+          "rd": "おひきだしですか。",
+          "rom": "Ohikidashi desu ka.",
+          "my": "ငွေထုတ်မလို့ပါလားခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "そうです。",
-          "lineRd": "そうです。",
-          "lineRom": "Sou desu.",
-          "lineMy": "ဟုတ်ပါတယ်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "そうです。",
+          "rd": "そうです。",
+          "rom": "Sou desu.",
+          "my": "ဟုတ်ပါတယ်ခင်ဗျာ။"
         },
         {
           "speaker": "銀行員",
-          "line": "じゃ、まず ここを 押して ください。",
-          "lineRd": "じゃ、まず ここを おして ください。",
-          "lineRom": "Ja, mazu koko o oshite kudasai.",
-          "lineMy": "ဒါဆိုရင် ပထမဆုံး ဒီနေရာကို နှိပ်ပေးပါ။"
+          "role": "B",
+          "jp": "じゃ、まず ここを 押して ください。",
+          "rd": "じゃ、まず ここを おして ください。",
+          "rom": "Ja, mazu koko o oshite kudasai.",
+          "my": "ဒါဆိုရင် ပထမဆုံး ဒီနေရာကို နှိပ်ပေးပါ။"
         },
         {
           "speaker": "ミラー",
-          "line": "はい。",
-          "lineRd": "はい。",
-          "lineRom": "Hai.",
-          "lineMy": "ဟုတ်ကဲ့။"
+          "role": "A",
+          "jp": "はい。",
+          "rd": "はい。",
+          "rom": "Hai.",
+          "my": "ဟုတ်ကဲ့။"
         },
         {
           "speaker": "銀行員",
-          "line": "次に キャッシュカードを ここに 入れて、暗証番号を 押して ください。",
-          "lineRd": "つぎに きゃっしゅかーどを ここに いれて、あんしょうばんごうを おして ください。",
-          "lineRom": "Tsugi ni kyasshu kaado o koko ni irete, anshou-bangou o oshite kudasai.",
-          "lineMy": "နောက်ပြီး ငွေထုတ်ကတ်ကို ဒီထဲထည့်ပြီး လျှို့ဝှက်နံပါတ်ကို နှိပ်ပေးပါ။"
+          "role": "B",
+          "jp": "次に キャッシュカードを ここに 入れて、暗証番号を 押して ください。",
+          "rd": "つぎに きゃっしゅかーどを ここに いれて、あんしょうばんごうを おして ください。",
+          "rom": "Tsugi ni kyasshu kaado o koko ni irete, anshou-bangou o oshite kudasai.",
+          "my": "နောက်ပြီး ငွေထုတ်ကတ်ကို ဒီထဲထည့်ပြီး လျှို့ဝှက်နံပါတ်ကို နှိပ်ပေးပါ။"
         },
         {
           "speaker": "ミラー",
-          "line": "はい、押しました。",
-          "lineRd": "はい、おしました。",
-          "lineRom": "Hai, oshimashita.",
-          "lineMy": "ဟုတ်ကဲ့၊ နှိပ်ပြီးပါပြီ။"
+          "role": "A",
+          "jp": "はい、押しました。",
+          "rd": "はい、おしました。",
+          "rom": "Hai, oshimashita.",
+          "my": "ဟုတ်ကဲ့၊ နှိပ်ပြီးပါပြီ။"
         },
         {
           "speaker": "銀行員",
-          "line": "そして 金額を 押して、「確認」を 押して ください。",
-          "lineRd": "そして きんがくを おして、「かくにん」を おして ください。",
-          "lineRom": "Soshite kingaku o oshite, 'kakunin' o oshite kudasai.",
-          "lineMy": "ပြီးတော့ ထုတ်မည့်ငွေပမာဏကို နှိပ်ကာ 'အတည်ပြုသည် (確認)' ကို နှိပ်လိုက်ပါခင်ဗျာ။"
+          "role": "B",
+          "jp": "そして 金額を 押して、「確認」を 押して ください。",
+          "rd": "そして きんがくを おして、「かくにん」を おして ください。",
+          "rom": "Soshite kingaku o oshite, 'kakunin' o oshite kudasai.",
+          "my": "ပြီးတော့ ထုတ်မည့်ငွေပမာဏကို နှိပ်ကာ 'အတည်ပြုသည် (確認)' ကို နှိပ်လိုက်ပါခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "わかりました。どうも ありがとうございました。",
-          "lineRd": "わかりました。どうも ありがとうございました。",
-          "lineRom": "Wakarimashita. Doumo arigatou gozaimashita.",
-          "lineMy": "နားလည်ပါပြီခင်ဗျာ။ ကျေးဇူးအများကြီး တင်ရှိပါတယ်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "わかりました。どうも ありがとうございました。",
+          "rd": "わかりました。どうも ありがとうございました。",
+          "rom": "Wakarimashita. Doumo arigatou gozaimashita.",
+          "my": "နားလည်ပါပြီခင်ဗျာ။ ကျေးဇူးအများကြီး တင်ရှိပါတယ်ခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "つかいかたを おしえて ください"
     },
     "grammar": [
       {
@@ -6727,61 +6805,78 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "医者",
-          "line": "どう しましたか。",
-          "lineRd": "どう しましたか。",
-          "lineRom": "Dou shimashita ka.",
-          "lineMy": "ဘာဖြစ်လို့ပါလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "どう しましたか。",
+          "rd": "どう しましたか。",
+          "rom": "Dou shimashita ka.",
+          "my": "ဘာဖြစ်လို့ပါလဲခင်ဗျာ။"
         },
         {
           "speaker": "松本",
-          "line": "きのうから のどが 痛くて、熱も 少し あります。",
-          "lineRd": "きのうから のどが いたくて、ねつも すこし あります。",
-          "lineRom": "Kinou kara nodo ga itakute, netsu mo sukoshi arimasu.",
-          "lineMy": "မနေ့ကတည်းက လည်ချောင်းနာပြီး ကိုယ်ပူလည်း နည်းနည်း ရှိနေပါတယ်။"
+          "role": "B",
+          "jp": "きのうから のどが 痛くて、熱も 少し あります。",
+          "rd": "きのうから のどが いたくて、ねつも すこし あります。",
+          "rom": "Kinou kara nodo ga itakute, netsu mo sukoshi arimasu.",
+          "my": "မနေ့ကတည်းက လည်ချောင်းနာပြီး ကိုယ်ပူလည်း နည်းနည်း ရှိနေပါတယ်။"
         },
         {
           "speaker": "医者",
-          "line": "そうですか。ちょっと 口を 開けて ください。",
-          "lineRd": "そうですか。ちょっと くちを あけて ください。",
-          "lineRom": "Sou desu ka. Chotto kuchi o akete kudasai.",
-          "lineMy": "ဟုတ်ပါသလား။ ပါးစပ်လေး နည်းနည်း ဟပေးပါဦးခင်ဗျာ။"
+          "role": "A",
+          "jp": "そうですか。ちょっと 口を 開けて ください。",
+          "rd": "そうですか。ちょっと くちを あけて ください。",
+          "rom": "Sou desu ka. Chotto kuchi o akete kudasai.",
+          "my": "ဟုတ်ပါသလား။ ပါးစပ်လေး နည်းနည်း ဟပေးပါဦးခင်ဗျာ။"
         },
         {
           "speaker": "医者",
-          "line": "かぜですね。２、３日 ゆっくり 休んで ください。",
-          "lineRd": "かぜですね。に、さんにち ゆっくり やすんで ください。",
-          "lineRom": "Kaze desu ne. Ni, sannichi yukkuri yasunde kudasai.",
-          "lineMy": "အအေးမိတာပါပဲ။ ၂ ရက် ၃ ရက်လောက် အေးအေးဆေးဆေး အနားယူပေးပါ။"
+          "role": "A",
+          "jp": "かぜですね。２、３日 ゆっくり 休んで ください。",
+          "rd": "かぜですね。に、さんにち ゆっくり やすんで ください。",
+          "rom": "Kaze desu ne. Ni, sannichi yukkuri yasunde kudasai.",
+          "my": "အအေးမိတာပါပဲ။ ၂ ရက် ၃ ရက်လောက် အေးအေးဆေးဆေး အနားယူပေးပါ။"
         },
         {
           "speaker": "松本",
-          "line": "あのう、明日から 東京へ 出張しなければ なりませんが……。",
-          "lineRd": "あのう、あしたから とうきょうへ しゅっちょうしなければ なりませんが……。",
-          "lineRom": "Anou, ashita kara Toukyou e shucchou shinakereba narimasen ga......",
-          "lineMy": "ဟိုလေ၊ မနက်ဖြန်ကစပြီး တိုကျိုကို အလုပ်ခရီး ထွက်ရမှာမို့လို့ပါခင်ဗျာ……။"
+          "role": "B",
+          "jp": "あのう、明日から 東京へ 出張しなければ なりませんが……。",
+          "rd": "あのう、あしたから とうきょうへ しゅっちょうしなければ なりませんが……。",
+          "rom": "Anou, ashita kara Toukyou e shucchou shinakereba narimasen ga......",
+          "my": "ဟိုလေ၊ မနက်ဖြန်ကစပြီး တိုကျိုကို အလုပ်ခရီး ထွက်ရမှာမို့လို့ပါခင်ဗျာ……။"
         },
         {
           "speaker": "医者",
-          "line": "じゃ、薬を 出しますから、今日と 明日は 早く 寝て ください。",
-          "lineRd": "じゃ、くすりを だしますから、きょうと あしたは はやく ねて ください。",
-          "lineRom": "Ja, kusuri o dashimasu kara, kyou to ashita wa hayaku nete kudasai.",
-          "lineMy": "ဒါဆိုရင် ဆေးပေးလိုက်ပါမယ်။ ဒီနေ့နဲ့ မနက်ဖြန်တော့ စောစော အိပ်ပေးပါ။"
+          "role": "A",
+          "jp": "じゃ、薬を 出しますから、今日と 明日は 早く 寝て ください。",
+          "rd": "じゃ、くすりを だしますから、きょうと あしたは はやく ねて ください。",
+          "rom": "Ja, kusuri o dashimasu kara, kyou to ashita wa hayaku nete kudasai.",
+          "my": "ဒါဆိုရင် ဆေးပေးလိုက်ပါမယ်။ ဒီနေ့နဲ့ မနက်ဖြန်တော့ စောစော အိပ်ပေးပါ။"
         },
         {
           "speaker": "医者",
-          "line": "それから、今晩は お風呂に 入らないで ください。",
-          "lineRd": "それから、こんばんは おふろに はいらないで ください。",
-          "lineRom": "Sorekara, konban wa ofuro ni hairanaide kudasai.",
-          "lineMy": "ပြီးတော့ ဒီည ရေမချိုးပါနဲ့ဦးခင်ဗျာ။"
+          "role": "A",
+          "jp": "それから、今晩は お風呂に 入らないで ください。",
+          "rd": "それから、こんばんは おふろに はいらないで ください。",
+          "rom": "Sorekara, konban wa ofuro ni hairanaide kudasai.",
+          "my": "ပြီးတော့ ဒီည ရေမချိုးပါနဲ့ဦးခင်ဗျာ။"
         },
         {
           "speaker": "松本",
-          "line": "はい、わかりました。ありがとうございました。お大事に。",
-          "lineRd": "はい、わかりました。ありがとうございました。おだいじに。",
-          "lineRom": "Hai, wakarimashita. Arigatou gozaimashita. Odaiji ni.",
-          "lineMy": "ဟုတ်ကဲ့၊ နားလည်ပါပြီခင်ဗျာ။ ကျေးဇူးတင်ရှိပါသည်။"
+          "role": "B",
+          "jp": "はい、わかりました。どうも ありがとうございました。",
+          "rd": "はい、わかりました。どうも ありがとうございました。",
+          "rom": "Hai, wakarimashita. Doumo arigatou gozaimashita.",
+          "my": "ဟုတ်ကဲ့၊ နားလည်ပါပြီခင်ဗျာ။ ကျေးဇူးအများကြီးတင်ပါတယ်။"
+        },
+        {
+          "speaker": "医者",
+          "role": "A",
+          "jp": "お大事に。",
+          "rd": "おだいじに。",
+          "rom": "Odaiji ni.",
+          "my": "အမြန်ဆုံး သက်သာပါစေခင်ဗျာ (ဂရုစိုက်ပါ)။"
         }
-      ]
+      ],
+      "titleRd": "どう しましたか"
     },
     "grammar": [
       {
@@ -7084,54 +7179,62 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "山田",
-          "line": "サントスさんの 趣味は 何ですか。",
-          "lineRd": "さんとすさんの しゅみは なんですか。",
-          "lineRom": "Santosu-san no shumi wa nan desu ka.",
-          "lineMy": "ဆန်းတော့စ်စံရဲ့ ဝါသနာက ဘာပါလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "サントスさんの 趣味は 何ですか。",
+          "rd": "さんとすさんの しゅみは なんですか。",
+          "rom": "Santosu-san no shumi wa nan desu ka.",
+          "my": "ဆန်းတော့စ်စံရဲ့ ဝါသနာက ဘာပါလဲခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "写真を 撮る ことです。",
-          "lineRd": "しゃしんを とる ことです。",
-          "lineRom": "Shashin o toru koto desu.",
-          "lineMy": "ဓာတ်ပုံရိုက်တာ ဖြစ်ပါတယ်ခင်ဗျာ။"
+          "role": "B",
+          "jp": "写真を 撮る ことです。",
+          "rd": "しゃしんを とる ことです。",
+          "rom": "Shashin o toru koto desu.",
+          "my": "ဓာတ်ပုံရိုက်တာ ဖြစ်ပါတယ်ခင်ဗျာ။"
         },
         {
           "speaker": "山田",
-          "line": "どんな 写真を 撮りますか。",
-          "lineRd": "どんな しゃしんを とりますか。",
-          "lineRom": "Dona shashin o torimasu ka.",
-          "lineMy": "ဘယ်လိုဓာတ်ပုံတွေ ရိုက်ပါသလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "どんな 写真を 撮りますか。",
+          "rd": "どんな しゃしんを とりますか。",
+          "rom": "Donna shashin o torimasu ka.",
+          "my": "ဘယ်လိုဓာတ်ပုံတွေ ရိုက်ပါသလဲခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "動物の 写真です。特に 馬が 好きです。",
-          "lineRd": "どうぶつの しゃしんです。とくに うまが すきです。",
-          "lineRom": "Doubutsu no shashin desu. Tokuni uma ga suki desu.",
-          "lineMy": "တိရစ္ဆာန်ဓာတ်ပုံတွေပါ။ အထူးသဖြင့် မြင်းကို သဘောကျပါတယ်။"
+          "role": "B",
+          "jp": "動物の 写真です。特に 馬が 好きです。",
+          "rd": "どうぶつの しゃしんです。とくに うまが すきです。",
+          "rom": "Doubutsu no shashin desu. Tokuni uma ga suki desu.",
+          "my": "တိရစ္ဆာန်ဓာတ်ပုံတွေပါ။ အထူးသဖြင့် မြင်းကို သဘောကျပါတယ်။"
         },
         {
           "speaker": "山田",
-          "line": "へえ、それは おもしろいですね。日本へ 来てから、馬の 写真を 撮りましたか。",
-          "lineRd": "へえ、それは おもしろいですね。にほんへ きてから、うまの しゃしんを とりましたか。",
-          "lineRom": "Hee, sore wa omoshiroi desu ne. Nihon e kite kara, uma no shashin o torimashita ka.",
-          "lineMy": "ဟာ၊ စိတ်ဝင်စားစရာ ကောင်းလိုက်တာ။ ဂျပန်ရောက်ပြီးနောက် မြင်းဓာတ်ပုံတွေ ရိုက်ခဲ့သေးလားခင်ဗျာ။"
+          "role": "A",
+          "jp": "へえ、それは おもしろいですね。日本へ 来てから、馬の 写真を 撮りましたか。",
+          "rd": "へえ、それは おもしろいですね。にほんへ きてから、うまの しゃしんを とりましたか。",
+          "rom": "Hee, sore wa omoshiroi desu ne. Nihon e kite kara, uma no shashin o torimashita ka.",
+          "my": "ဟာ၊ စိတ်ဝင်စားစရာ ကောင်းလိုက်တာ။ ဂျပန်ရောက်ပြီးနောက် မြင်းဓာတ်ပုံတွေ ရိုက်ခဲ့သေးလားခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "いいえ。日本では なかなか 馬を 見る ことが できません。",
-          "lineRd": "いいえ。にほんでは なかなか うまを みる ことが できません。",
-          "lineRom": "Iie. Nihon de wa nakanaka uma o miru koto ga dekimasen.",
-          "lineMy": "ဟင့်အင်းခင်ဗျာ။ ဂျပန်မှာတော့ မြင်းကို အလွယ်တကူ မြင်တွေ့နိုင်ဖို့ မလွယ်ပါဘူး။"
+          "role": "B",
+          "jp": "いいえ。日本では なかなか 馬を 見る ことが できません。",
+          "rd": "いいえ。にほんでは なかなか うまを みる ことが できません。",
+          "rom": "Iie. Nihon de wa nakanaka uma o miru koto ga dekimasen.",
+          "my": "ဟင့်အင်းခင်ဗျာ။ ဂျပန်မှာတော့ မြင်းကို အလွယ်တကူ မြင်တွေ့နိုင်ဖို့ မလွယ်ပါဘူး။"
         },
         {
           "speaker": "サントス",
-          "line": "でも、北海道に たくさん 牧場が ありますから、夏休みに ぜひ 行きたいです。",
-          "lineRd": "でも、ほっかいどうに たくさん ぼくじょうが ありますから、なつやすみに ぜひ いきたいいです。",
-          "lineRom": "Demo, Hokkaidou ni takusan bokujou ga arimasu kara, natsuyasumi ni zehi ikitai desu.",
-          "lineMy": "ဒါပေမဲ့ ဟော့ကိုင်းဒိုးမှာ မွေးမြူရေးခြံတွေ အများကြီးရှိတာမို့ နွေရာသီပိတ်ရက်မှာ မဖြစ်မနေ သွားချင်ပါတယ်။"
+          "role": "B",
+          "jp": "でも、北海道に たくさん 牧場が ありますから、夏休みに ぜひ 行きたいです。",
+          "rd": "でも、ほっかいどうに たくさん ぼくじょうが ありますから、なつやすみに ぜひ いきたいです。",
+          "rom": "Demo, Hokkaidou ni takusan bokujou ga arimasu kara, natsuyasumi ni zehi ikitai desu.",
+          "my": "ဒါပေမဲ့ ဟော့ကိုင်းဒိုးမှာ မွေးမြူရေးခြံတွေ အများကြီးရှိတာမို့ နွေရာသီပိတ်ရက်မှာ မဖြစ်မနေ သွားချင်ပါတယ်။"
         }
-      ]
+      ],
+      "titleRd": "しゅみは なんですか"
     },
     "grammar": [
       {
@@ -7417,54 +7520,62 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "マリア",
-          "line": "わあ、きれいな お菓子ですね。",
-          "lineRd": "わあ、きれいな おかしですね。",
-          "lineRom": "Waa, kireina okashi desu ne.",
-          "lineMy": "ဝါး၊ လှပလိုက်တဲ့ မုန့်လေးပါလားနော်။"
+          "role": "A",
+          "jp": "わあ、きれいな お菓子ですね。",
+          "rd": "わあ、きれいな おかしですね。",
+          "rom": "Waa, kireina okashi desu ne.",
+          "my": "ဝါး၊ လှပလိုက်တဲ့ မုန့်လေးပါလားနော်။"
         },
         {
           "speaker": "松本",
-          "line": "どうぞ。お茶を 飲む まえに、お菓子を 食べて ください。",
-          "lineRd": "どうぞ。おちゃを のむ まえに、おかしを たべて ください。",
-          "lineRom": "Douzo. Ocha o nomu mae ni, okashi o tabete kudasai.",
-          "lineMy": "သုံးဆောင်ပါခင်ဗျာ။ လက်ဖက်ရည် မသောက်မီ မုန့်လေး အရင် စားပေးပါ။"
+          "role": "B",
+          "jp": "どうぞ。お茶を 飲む まえに、お菓子を 食べて ください。",
+          "rd": "どうぞ。おちゃを のむ まえに、おかしを たべて ください。",
+          "rom": "Douzo. Ocha o nomu mae ni, okashi o tabete kudasai.",
+          "my": "သုံးဆောင်ပါခင်ဗျာ။ လက်ဖက်ရည် မသောက်မီ မုန့်လေး အရင် စားပေးပါ။"
         },
         {
           "speaker": "マリア",
-          "line": "いただきます。……美味しいですね。",
-          "lineRd": "いただきます。……おいしいですね。",
-          "lineRom": "Itadakimasu. ……Oishii desu ne.",
-          "lineMy": "စားပါတော့မယ်နော်။ ……အရသာရှိလိုက်တာ။"
+          "role": "A",
+          "jp": "いただきます。……美味しいですね。",
+          "rd": "いただきます。……おいしいですね。",
+          "rom": "Itadakimasu. ……Oishii desu ne.",
+          "my": "စားပါတော့မယ်နော်။ ……အရသာရှိလိုက်တာ။"
         },
         {
           "speaker": "松本",
-          "line": "お茶は いかがですか。",
-          "lineRd": "おちゃは いかがですか。",
-          "lineRom": "Ocha wa ikaga desu ka.",
-          "lineMy": "လက်ဖက်ရည်လေး ဘယ်လိုနေပါသလဲခင်ဗျာ။"
+          "role": "B",
+          "jp": "お茶は いかがですか。",
+          "rd": "おちゃは いかがですか。",
+          "rom": "Ocha wa ikaga desu ka.",
+          "my": "လက်ဖက်ရည်လေး ဘယ်လိုနေပါသလဲခင်ဗျာ။"
         },
         {
           "speaker": "マリア",
-          "line": "少し 苦いですが、とても 美味しいです。",
-          "lineRd": "すこし にがいですが、とても おいしいです。",
-          "lineRom": "Sukoshi nigai desu ga, totemo oishii desu.",
-          "lineMy": "နည်းနည်း ခါးပေမဲ့ အရမ်း အရသာရှိပါတယ်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "少し 苦いですが、とても 美味しいです。",
+          "rd": "すこし にがいですが、とても おいしいです。",
+          "rom": "Sukoshi nigai desu ga, totemo oishii desu.",
+          "my": "နည်းနည်း ခါးပေမဲ့ အရမ်း အရသာရှိပါတယ်ခင်ဗျာ။"
         },
         {
           "speaker": "松本",
-          "line": "マリアさんは お茶の 経験が ありますか。",
-          "lineRd": "まりあさんは おちゃの けいけんが ありますか。",
-          "lineRom": "Maria-san wa ocha no keiken ga arimasu ka.",
-          "lineMy": "မာရီယာစံ လက်ဖက်ရည်ပွဲ အတွေ့အကြုံ ရှိဖူးပါသလား။"
+          "role": "B",
+          "jp": "マリアさんは お茶の 経験が ありますか。",
+          "rd": "まりあさんは おちゃの けいけんが ありますか。",
+          "rom": "Maria-san wa ocha no keiken ga arimasu ka.",
+          "my": "မာရီယာစံ လက်ဖက်ရည်ပွဲ အတွေ့အကြုံ ရှိဖူးပါသလား။"
         },
         {
           "speaker": "マリア",
-          "line": "いいえ、一度も ありません。初めてです。",
-          "lineRd": "いいえ、いちども ありません。はじめてです。",
-          "lineRom": "Iie, ichidomo arimasen. Hajimete desu.",
-          "lineMy": "ဟင့်အင်း၊ တစ်ခါမှ မရှိဖူးပါဘူး။ ဒါ ပထမဆုံးအကြိမ်ပါပဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "いいえ、一度も ありません。初めてです。",
+          "rd": "いいえ、いちども ありません。はじめてです。",
+          "rom": "Iie, ichidomo arimasen. Hajimete desu.",
+          "my": "ဟင့်အင်း၊ တစ်ခါမှ မရှိဖူးပါဘူး။ ဒါ ပထမဆုံးအကြိမ်ပါပဲခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "だいえっとは あしたから します"
     },
     "grammar": [
       {
@@ -7707,47 +7818,54 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "小林",
-          "line": "夏休みは どうするの？",
-          "lineRd": "なつやすみは どうするの？",
-          "lineRom": "Natsuyasumi wa dou suru no?",
-          "lineMy": "နွေရာသီပိတ်ရက် ဘာလုပ်မှာလဲ။"
+          "role": "A",
+          "jp": "夏休みは どうするの？",
+          "rd": "なつやすみは どうするの？",
+          "rom": "Natsuyasumi wa dou suru no?",
+          "my": "နွေရာသီပိတ်ရက် ဘာလုပ်မှာလဲ။"
         },
         {
           "speaker": "タワポン",
-          "line": "国へ 帰る。タイへ 帰るよ。",
-          "lineRd": "くにへ かえる。たいへ かえるよ。",
-          "lineRom": "Kuni e kaeru. Tai e kaeru yo.",
-          "lineMy": "ကိုယ့်နိုင်ငံ ပြန်မယ်။ ထိုင်းကို ပြန်မှာ။"
+          "role": "B",
+          "jp": "国へ 帰る。タイへ 帰るよ。",
+          "rd": "くにへ かえる。たいへ かえるよ。",
+          "rom": "Kuni e kaeru. Tai e kaeru yo.",
+          "my": "ကိုယ့်နိုင်ငံ ပြန်မယ်။ ထိုင်းကို ပြန်မှာ။"
         },
         {
           "speaker": "小林",
-          "line": "そう。富士山には もう 登った？",
-          "lineRd": "そう。ふじさんには もう のぼった？",
-          "lineRom": "Sou. Fuji-san ni wa mou nobotta?",
-          "lineMy": "ဟုတ်လား။ ဖူဂျီတောင်ရော တက်ပြီးပြီလား။"
+          "role": "A",
+          "jp": "そう。富士山には もう 登った？",
+          "rd": "そう。ふじさんには もう のぼった？",
+          "rom": "Sou. Fuji-san ni wa mou nobotta?",
+          "my": "ဟုတ်လား။ ဖူဂျီတောင်ရော တက်ပြီးပြီလား။"
         },
         {
           "speaker": "タワポン",
-          "line": "ううん、まだ。登りたいけど、時間がないんだ。",
-          "lineRd": "ううん、まだ。のぼりたいけど、じかんがないんだ。",
-          "lineRom": "Uun, mada. Noboritai kedo, jikan ga nain da.",
-          "lineMy": "ဟင့်အင်း၊ မတက်ရသေးဘူး။ တက်ချင်ပေမဲ့ အချိန်မရှိလို့။"
+          "role": "B",
+          "jp": "ううん、まだ。登りたいけど、時間がないんだ。",
+          "rd": "ううん、まだ。のぼりたいけど、じかんがないんだ。",
+          "rom": "Uun, mada. Noboritai kedo, jikan ga nain da.",
+          "my": "ဟင့်အင်း၊ မတက်ရသေးဘူး။ တက်ချင်ပေမဲ့ အချိန်မရှိလို့။"
         },
         {
           "speaker": "小林",
-          "line": "そうか。じゃ、気をつけて 帰ってね。",
-          "lineRd": "そうか。じゃ、きをつけて かえってね。",
-          "lineRom": "Sou ka. Ja, ki o tsukete kaette ne.",
-          "lineMy": "ဟုတ်လား။ ဒါဆို ဂရုစိုက်ပြီး ပြန်နော်။"
+          "role": "A",
+          "jp": "そうか。じゃ、気をつけて 帰ってね。",
+          "rd": "そうか。じゃ、きをつけて かえってね。",
+          "rom": "Sou ka. Ja, ki o tsukete kaette ne.",
+          "my": "ဟုတ်လား။ ဒါဆို ဂရုစိုက်ပြီး ပြန်နော်။"
         },
         {
           "speaker": "タワポン",
-          "line": "ありがとう。小林さんも 楽しんでね。",
-          "lineRd": "ありがとう。こばやしさんも たのしんでね。",
-          "lineRom": "Arigatou. Kobayashi-san mo tanoshinde ne.",
-          "lineMy": "ကျေးဇူးပဲ။ ခိုဘယရှိလည်း ပျော်ပျော်ပါးပါး နေနော်။"
+          "role": "B",
+          "jp": "ありがとう。小林さんも 楽しんでね。",
+          "rd": "ありがとう。こばやしさんも たのしんでね。",
+          "rom": "Arigatou. Kobayashi-san mo tanoshinde ne.",
+          "my": "ကျေးဇူးပဲ။ ခိုဘယရှိလည်း ပျော်ပျော်ပါးပါး နေနော်။"
         }
-      ]
+      ],
+      "titleRd": "なつやすみは どうするの？"
     },
     "grammar": [
       {
@@ -7975,40 +8093,46 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "木村",
-          "line": "ミラーさん、日本の 生活は どうですか。",
-          "lineRd": "みらーさん、にほんの せいかつは どうですか。",
-          "lineRom": "Miraa-san, Nihon no seikatsu wa dou desu ka.",
-          "lineMy": "မေလာစံ၊ ဂျပန်မှာ နေရတာ ဘယ်လိုနေပါသလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "ミラーさん、日本の 生活は どうですか。",
+          "rd": "みらーさん、にほんの せいかつは どうですか。",
+          "rom": "Miraa-san, Nihon no seikatsu wa dou desu ka.",
+          "my": "မေလာစံ၊ ဂျပန်မှာ နေရတာ ဘယ်လိုနေပါသလဲခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "とても おもしろいです。でも、物価が 高いと 思います。",
-          "lineRd": "とても おもしろいです。でも、ぶっかが たかいと おもいます。",
-          "lineRom": "Totemo omoshiroi desu. Demo, bukka ga takai to omoimasu.",
-          "lineMy": "အရမ်း စိတ်ဝင်စားဖို့ ကောင်းပါတယ်။ ဒါပေမဲ့ ကုန်ဈေးနှုန်း ကြီးတယ်လို့ ထင်ပါတယ်။"
+          "role": "B",
+          "jp": "とても おもしろいです。でも、物価が 高いと 思います。",
+          "rd": "とても おもしろいです。でも、ぶっかが たかいと おもいます。",
+          "rom": "Totemo omoshiroi desu. Demo, bukka ga takai to omoimasu.",
+          "my": "အရမ်း စိတ်ဝင်စားဖို့ ကောင်းပါတယ်။ ဒါပေမဲ့ ကုန်ဈေးနှုန်း ကြီးတယ်လို့ ထင်ပါတယ်။"
         },
         {
           "speaker": "木村",
-          "line": "そうですか。交通も 少し 不便でしょう？",
-          "lineRd": "そうですか。こうつうも すこし ふべんでしょう？",
-          "lineRom": "Sou desu ka. Koutsuu mo sukoshi fuben deshou?",
-          "lineMy": "ဟုတ်ပါသလား။ သယ်ယူပို့ဆောင်ရေးလည်း နည်းနည်း အဆင်မပြေဘူး မဟုတ်လားခင်ဗျာ။"
+          "role": "A",
+          "jp": "そうですか。交通も 少し 不便でしょう？",
+          "rd": "そうですか。こうつうも すこし ふべんでしょう？",
+          "rom": "Sou desu ka. Koutsuu mo sukoshi fuben deshou?",
+          "my": "ဟုတ်ပါသလား။ သယ်ယူပို့ဆောင်ရေးလည်း နည်းနည်း အဆင်မပြေဘူး မဟုတ်လားခင်ဗျာ။"
         },
         {
           "speaker": "ミラー",
-          "line": "いいえ、電車や バスは 時間どおりに 来ますから、とても 便利だと 思います。",
-          "lineRd": "いいえ、でんしゃや ばすは じかんどおりに きますから、とても べんりだと おもいます。",
-          "lineRom": "Iie, densha ya basu wa jikandoori ni kimasu kara, totemo benri da to omoimasu.",
-          "lineMy": "ဟင့်အင်းခင်ဗျာ၊ ရထားနဲ့ ဘတ်စ်ကားတွေက အချိန်တိကျစွာ လာတာမို့ အရမ်း အဆင်ပြေတယ်လို့ ထင်ပါတယ်ခင်ဗျာ။"
+          "role": "B",
+          "jp": "いいえ、電車や バスは 時間どおりに 来ますから、とても 便利だと 思います。",
+          "rd": "いいえ、でんしゃや ばすは じかんどおりに きますから、とても べんりだと おもいます。",
+          "rom": "Iie, densha ya basu wa jikandoori ni kimasu kara, totemo benri da to omoimasu.",
+          "my": "ဟင့်အင်းခင်ဗျာ၊ ရထားနဲ့ ဘတ်စ်ကားတွေက အချိန်တိကျစွာ လာတာမို့ အရမ်း အဆင်ပြေတယ်လို့ ထင်ပါတယ်ခင်ဗျာ။"
         },
         {
           "speaker": "木村",
-          "line": "ああ、わたしも そう 思います。",
-          "lineRd": "ああ、わたしも そう おもいます。",
-          "lineRom": "Aa, watashi mo sou omoimasu.",
-          "lineMy": "အာ၊ ကျွန်တော်လည်း ထိုသို့ ထင်ပါတယ်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "ああ、わたしも そう 思います。",
+          "rd": "ああ、わたしも そう おもいます。",
+          "rom": "Aa, watashi mo sou omoimasu.",
+          "my": "အာ၊ ကျွန်တော်လည်း ထိုသို့ ထင်ပါတယ်ခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "わたしも そう おもいます"
     },
     "grammar": [
       {
@@ -8269,54 +8393,62 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "不動産屋",
-          "line": "いらっしゃいませ。どんな うちを 探して いらっしゃいますか。",
-          "lineRd": "いらっしゃいませ。どんな うちを さがして いらっしゃいますか。",
-          "lineRom": "Irasshaimase. Donna uchi o sagashite irasshaimasu ka.",
-          "lineMy": "ကြိုဆိုပါ၏ ခင်ဗျာ။ ဘယ်လိုအိမ်မျိုး ရှာဖွေနေပါသလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "いらっしゃいませ。どんな うちを 探して いらっしゃいますか。",
+          "rd": "いらっしゃいませ。どんな うちを さがして いらっしゃいますか。",
+          "rom": "Irasshaimase. Donna uchi o sagashite irasshaimasu ka.",
+          "my": "ကြိုဆိုပါ၏ ခင်ဗျာ။ ဘယ်လိုအိမ်မျိုး ရှာဖွေနေပါသလဲခင်ဗျာ။"
         },
         {
           "speaker": "ワン",
-          "line": "駅から 近くて、家賃が 安い うちが いいです。",
-          "lineRd": "えきから ちかくて、やちんが やすい うちが いいです。",
-          "lineRom": "Eki kara chikakute, yachin ga yasui uchi ga ii desu.",
-          "lineMy": "ဘူတာနဲ့ နီးပြီး အိမ်ငှားခ သက်သာတဲ့ အိမ်မျိုး လိုချင်ပါတယ်ခင်ဗျာ။"
+          "role": "B",
+          "jp": "駅から 近くて、家賃が 安い うちが いいです。",
+          "rd": "えきから ちかくて、やちんが やすい うちが いいです。",
+          "rom": "Eki kara chikakute, yachin ga yasui uchi ga ii desu.",
+          "my": "ဘူတာနဲ့ နီးပြီး အိမ်ငှားခ သက်သာတဲ့ အိမ်မျိုး လိုချင်ပါတယ်ခင်ဗျာ။"
         },
         {
           "speaker": "不動産屋",
-          "line": "こちらは どうですか。駅から 歩いて ５分で、家賃は ６万円です。",
-          "lineRd": "こちらは どうですか。えきから あるいて ごふんで、やちんは ろくまんえんです。",
-          "lineRom": "Kochira wa dou desu ka. Eki kara aruite gofun de, yachin wa rokuman-en desu.",
-          "lineMy": "ဒါလေး ဘယ်လိုနေပါသလဲ။ ဘူတာမှ လမ်းလျှောက် ၅ မိနစ်ဖြစ်ပြီး အိမ်လခက ၆ သောင်း ယန်း ဖြစ်ပါတယ်။"
+          "role": "A",
+          "jp": "こちらは どうですか。駅から 歩いて ５分で、家賃は ６万円です。",
+          "rd": "こちらは どうですか。えきから あるいて ごふんで、やちんは ろくまんえんです。",
+          "rom": "Kochira wa dou desu ka. Eki kara aruite gofun de, yachin wa rokuman-en desu.",
+          "my": "ဒါလေး ဘယ်လိုနေပါသလဲ။ ဘူတာမှ လမ်းလျှောက် ၅ မိနစ်ဖြစ်ပြီး အိမ်လခက ၆ သောင်း ယန်း ဖြစ်ပါတယ်။"
         },
         {
           "speaker": "ワン",
-          "line": "いいですね。日当たりも いいですか。",
-          "lineRd": "いいですね。ひあたりも いいですか。",
-          "lineRom": "Ii desu ne. Hiatari mo ii desu ka.",
-          "lineMy": "ကောင်းလိုက်တာ။ နေရောင်ခြည်ရော ကောင်းကောင်းရပါသလားခင်ဗျာ။"
+          "role": "B",
+          "jp": "いいですね。日当たりも いいですか。",
+          "rd": "いいですね。ひあたりも いいですか。",
+          "rom": "Ii desu ne. Hiatari mo ii desu ka.",
+          "my": "ကောင်းလိုက်တာ။ နေရောင်ခြည်ရော ကောင်းကောင်းရပါသလားခင်ဗျာ။"
         },
         {
           "speaker": "不動産屋",
-          "line": "ええ、南向きですから、とても 明るいですよ。",
-          "lineRd": "ええ、みなみむきですから、とても あかるいですよ。",
-          "lineRom": "Ee, minamimuki desu kara, totemo akarui desu yo.",
-          "lineMy": "ဟုတ်ကဲ့၊ တောင်ဘက်မျက်နှာလှည့် ဖြစ်တာမို့ အရမ်း လင်းထိန်ပါတယ်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "ええ、南向きですから、とても 明るいですよ。",
+          "rd": "ええ、みなみむきですから、とても あかるいですよ。",
+          "rom": "Ee, minamimuki desu kara, totemo akarui desu yo.",
+          "my": "ဟုတ်ကဲ့၊ တောင်ဘက်မျက်နှာလှည့် ဖြစ်တာမို့ အရမ်း လင်းထိန်ပါတယ်ခင်ဗျာ။"
         },
         {
           "speaker": "ワン",
-          "line": "じゃ、今日 見る ことが できますか。",
-          "lineRd": "じゃ、きょう みる ことが できますか。",
-          "lineRom": "Ja, kyou miru koto ga dekimasu ka.",
-          "lineMy": "ဒါဆို ဒီနေ့ သွားကြည့်လို့ ရပါသလားခင်ဗျာ။"
+          "role": "B",
+          "jp": "じゃ、今日 見る ことが できますか。",
+          "rd": "じゃ、きょう みる ことが できますか。",
+          "rom": "Ja, kyou miru koto ga dekimasu ka.",
+          "my": "ဒါဆို ဒီနေ့ သွားကြည့်လို့ ရပါသလားခင်ဗျာ။"
         },
         {
           "speaker": "不動産屋",
-          "line": "はい、今から 案内します。",
-          "lineRd": "はい、いまから あんないします。",
-          "lineRom": "Hai, ima kara annai shimasu.",
-          "lineMy": "ဟုတ်ကဲ့၊ အခုပဲ လိုက်လံပြသပေးပါ့မယ်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "はい、今から 案内します。",
+          "rd": "はい、いまから あんないします。",
+          "rom": "Hai, ima kara annai shimasu.",
+          "my": "ဟုတ်ကဲ့၊ အခုပဲ လိုက်လံပြသပေးပါ့မယ်ခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "どんな うちを さがして いますか"
     },
     "grammar": [
       {
@@ -8515,40 +8647,46 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "マリア",
-          "line": "すみません。美術館へ 行きたいんですが、どうやって 行きますか。",
-          "lineRd": "すみません。びじゅつかんへ いきたいんですが、どうやって いきますか。",
-          "lineRom": "Sumimasen. Bijutsukan e ikitain desu ga, dou yatte ikimasu ka.",
-          "lineMy": "အားနာပါရဲ့ခင်ဗျာ။ အနုပညာပြတိုက်ကို သွားချင်လို့ပါ၊ ဘယ်လိုသွားရမလဲခင်ဗျာ။"
+          "role": "A",
+          "jp": "すみません。美術館へ 行きたいんですが、どうやって 行きますか。",
+          "rd": "すみません。びじゅつかんへ いきたいんですが、どうやって いきますか。",
+          "rom": "Sumimasen. Bijutsukan e ikitain desu ga, dou yatte ikimasu ka.",
+          "my": "အားနာပါရဲ့ခင်ဗျာ။ အနုပညာပြတိုက်ကို သွားချင်လို့ပါ၊ ဘယ်လိုသွားရမလဲခင်ဗျာ။"
         },
         {
           "speaker": "通行人",
-          "line": "あの 交差点を 右へ 曲がって ください。",
-          "lineRd": "あの こうさてんを みぎへ まがって ください。",
-          "lineRom": "Ano kousaten o migi e magatte kudasai.",
-          "lineMy": "ဟိုလမ်းဆုံမှာ ညာဘက်ကို ကွေ့ပေးပါ။"
+          "role": "B",
+          "jp": "あの 交差点を 右へ 曲がって ください。",
+          "rd": "あの こうさてんを みぎへ まがって ください。",
+          "rom": "Ano kousaten o migi e magatte kudasai.",
+          "my": "ဟိုလမ်းဆုံမှာ ညာဘက်ကို ကွေ့ပေးပါ။"
         },
         {
           "speaker": "マリア",
-          "line": "右ですね。",
-          "lineRd": "みぎですね。",
-          "lineRom": "Migi desu ne.",
-          "lineMy": "ညာဘက်နော်ခင်ဗျာ။"
+          "role": "A",
+          "jp": "右ですね。",
+          "rd": "みぎですね。",
+          "rom": "Migi desu ne.",
+          "my": "ညာဘက်နော်ခင်ဗျာ။"
         },
         {
           "speaker": "通行人",
-          "line": "ええ。そして、まっすぐ 行くと、橋が あります。橋を 渡ると、すぐ 左側に ありますよ。",
-          "lineRd": "ええ。そして、まっすぐ いくと、はしが あります。はしを わたると、すぐ ひだりがわに ありますよ。",
-          "lineRom": "Ee. Soshite, massugu iku to, hashi ga arimasu. Hashi o wataru to, sugu hidarigawa ni arimasu yo.",
-          "lineMy": "ဟုတ်ကဲ့။ ပြီးတော့ တည့်တည့်သွားလိုက်ရင် တံတားတစ်စင်း ရှိပါမယ်။ တံတားကို ဖြတ်ကျော်လိုက်တာနဲ့ ချက်ချင်း ဘယ်ဘက်ခြမ်းမှာ တွေ့ပါလိမ့်မယ်။"
+          "role": "B",
+          "jp": "ええ。そして、まっすぐ 行くと、橋が あります。橋を 渡ると、すぐ 左側に ありますよ。",
+          "rd": "ええ。そして、まっすぐ いくと、はしが あります。はしを わたると、すぐ ひだりがわに ありますよ。",
+          "rom": "Ee. Soshite, massugu iku to, hashi ga arimasu. Hashi o wataru to, sugu hidarigawa ni arimasu yo.",
+          "my": "ဟုတ်ကဲ့။ ပြီးတော့ တည့်တည့်သွားလိုက်ရင် တံတားတစ်စင်း ရှိပါမယ်။ တံတားကို ဖြတ်ကျော်လိုက်တာနဲ့ ချက်ချင်း ဘယ်ဘက်ခြမ်းမှာ တွေ့ပါလိမ့်မယ်။"
         },
         {
           "speaker": "マリア",
-          "line": "わかりました。どうも ありがとうございました。",
-          "lineRd": "わかりました。どうも ありがとうございました。",
-          "lineRom": "Wakarimashita. Doumo arigatou gozaimashita.",
-          "lineMy": "နားလည်ပါပြီခင်ဗျာ။ ကျေးဇူးအများကြီး တင်ရှိပါသည်။"
+          "role": "A",
+          "jp": "わかりました。どうも ありがとうございました。",
+          "rd": "わかりました。どうも ありがとうございました。",
+          "rom": "Wakarimashita. Doumo arigatou gozaimashita.",
+          "my": "နားလည်ပါပြီခင်ဗျာ။ ကျေးဇူးအများကြီး တင်ရှိပါသည်။"
         }
-      ]
+      ],
+      "titleRd": "どうやって いきますか"
     },
     "grammar": [
       {
@@ -8789,40 +8927,46 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "ミラー",
-          "line": "サントスさん、今度の日曜日、引っ越しを 手伝って くれませんか。",
-          "lineRd": "さんとすさん、こんどのにちようび、ひっこしを てつだって くれませんか。",
-          "lineRom": "Santosu-san, kondo no nichiyoubi, hikkoshi o tetsudatte kuremasen ka.",
-          "lineMy": "ဆန်းတော့စ်စံ၊ လာမည့်တနင်္ဂနွေနေ့မှာ အိမ်ပြောင်းဖို့ ကူညီပေးနိုင်မလားခင်ဗျာ။"
+          "role": "A",
+          "jp": "サントスさん、今度の日曜日、引っ越しを 手伝って くれませんか。",
+          "rd": "さんとすさん、こんどのにちようび、ひっこしを てつだって くれませんか。",
+          "rom": "Santosu-san, kondo no nichiyoubi, hikkoshi o tetsudatte kuremasen ka.",
+          "my": "ဆန်းတော့စ်စံ၊ လာမည့်တနင်္ဂနွေနေ့မှာ အိမ်ပြောင်းဖို့ ကူညီပေးနိုင်မလားခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "いいですよ。何時に 行きましょうか。",
-          "lineRd": "いいですよ。なんじに いきましょうか。",
-          "lineRom": "Ii desu yo. Nanji ni ikimashou ka.",
-          "lineMy": "ရတာပေါ့ခင်ဗျာ။ ဘယ်နှစ်နာရီ လာခဲ့ရမလဲ။"
+          "role": "B",
+          "jp": "いいですよ。何時に 行きましょうか。",
+          "rd": "いいですよ。なんじに いきましょうか。",
+          "rom": "Ii desu yo. Nanji ni ikimashou ka.",
+          "my": "ရတာပေါ့ခင်ဗျာ။ ဘယ်နှစ်နာရီ လာခဲ့ရမလဲ။"
         },
         {
           "speaker": "ミラー",
-          "line": "朝の ９時ごろ お願いできますか。",
-          "lineRd": "あさの くじごろ おねがいできますか。",
-          "lineRom": "Asa no kuji goro onegai dekimasu ka.",
-          "lineMy": "မနက် ၉ နာရီလောက် ကူညီပေးနိုင်မလားခင်ဗျာ။"
+          "role": "A",
+          "jp": "朝の ９時ごろ お願いできますか。",
+          "rd": "あさの くじごろ おねがいできますか。",
+          "rom": "Asa no kuji goro onegai dekimasu ka.",
+          "my": "မနက် ၉ နာရီလောက် ကူညီပေးနိုင်မလားခင်ဗျာ။"
         },
         {
           "speaker": "サントス",
-          "line": "わかりました。車で 行きますね。",
-          "lineRd": "わかりました。くるまで いきますね。",
-          "lineRom": "Wakarimashita. Kuruma de ikimasu ne.",
-          "lineMy": "နားလည်ပါပြီ။ ကားနဲ့ လာခဲ့ပါ့မယ်နော်။"
+          "role": "B",
+          "jp": "わかりました。車で 行きますね。",
+          "rd": "わかりました。くるまで いきますね。",
+          "rom": "Wakarimashita. Kuruma de ikimasu ne.",
+          "my": "နားလည်ပါပြီ။ ကားနဲ့ လာခဲ့ပါ့မယ်နော်။"
         },
         {
           "speaker": "ミラー",
-          "line": "ありがとうございます。助かります。",
-          "lineRd": "ありがとうございます。たすかります。",
-          "lineRom": "Arigatou gozaimasu. Tasukarimasu.",
-          "lineMy": "ကျေးဇူးအများကြီး တင်ရှိပါတယ်။ တော်တော်လေး အဆင်ပြေသွားပါပြီခင်ဗျာ။"
+          "role": "A",
+          "jp": "ありがとうございます。助かります。",
+          "rd": "ありがとうございます。たすかります。",
+          "rom": "Arigatou gozaimasu. Tasukarimasu.",
+          "my": "ကျေးဇူးအများကြီး တင်ရှိပါတယ်။ တော်တော်လေး အဆင်ပြေသွားပါပြီခင်ဗျာ။"
         }
-      ]
+      ],
+      "titleRd": "てつだって くれませんか"
     },
     "grammar": [
       {
@@ -9007,33 +9151,38 @@ export const LESSON_CONTENT = {
       "lines": [
         {
           "speaker": "ミラー",
-          "line": "皆さん、今まで いろいろ お世話に なりました。",
-          "lineRd": "みなさん、いままで いろいろ おせわに なりました。",
-          "lineRom": "Mina-san, ima made iroiro osewa ni narimashita.",
-          "lineMy": "အားလုံးခင်ဗျာ၊ ယခုအချိန်အထိ အစစအရာရာ ကူညီစောင့်ရှောက်ပေးခဲ့ကြလို့ ကျေးဇူးတင်ရှိပါသည်။"
+          "role": "A",
+          "jp": "皆さん、今まで いろいろ お世話に なりました。",
+          "rd": "みなさん、いままで いろいろ おせわに なりました。",
+          "rom": "Mina-san, ima made iroiro osewa ni narimashita.",
+          "my": "အားလုံးခင်ဗျာ၊ ယခုအချိန်အထိ အစစအရာရာ ကူညီစောင့်ရှောက်ပေးခဲ့ကြလို့ ကျေးဇူးတင်ရှိပါသည်။"
         },
         {
           "speaker": "部長",
-          "line": "ミラーさん、東京へ 行っても、大阪の ことを 忘れないで くださいね。",
-          "lineRd": "みらーさん、とうきょうへ いっても、おおさかの ことを わすれないで くださいね。",
-          "lineRom": "Miraa-san, Toukyou e itte mo, Oosaka no koto o wasurenaide kudasai ne.",
-          "lineMy": "မေလာစံ၊ တိုကျိုကို ရောက်သွားသော်လည်း အိုဆာကာအကြောင်းကို မမေ့ပါနဲ့ဦးနော်။"
+          "role": "B",
+          "jp": "ミラーさん、東京へ 行っても、大阪の ことを 忘れないで くださいね。",
+          "rd": "みらーさん、とうきょうへ いっても、おおさかの ことを わすれないで くださいね。",
+          "rom": "Miraa-san, Toukyou e itte mo, Oosaka no koto o wasurenaide kudasai ne.",
+          "my": "မေလာစံ၊ တိုကျိုကို ရောက်သွားသော်လည်း အိုဆာကာအကြောင်းကို မမေ့ပါနဲ့ဦးနော်။"
         },
         {
           "speaker": "ミラー",
-          "line": "はい、もちろんです。大阪へ 来たら、ぜひ 連絡して ください。",
-          "lineRd": "はい、もちろんです。おおさかへ きたら、ぜひ れんらくして ください。",
-          "lineRom": "Hai, mochiron desu. Oosaka e kitara, zehi renraku shite kudasai.",
-          "lineMy": "ဟုတ်ကဲ့၊ မုချပါခင်ဗျာ။ အိုဆာကာကို လာခဲ့ပါက မဖြစ်မနေ အဆက်အသွယ် လုပ်ပေးပါခင်ဗျာ။"
+          "role": "A",
+          "jp": "はい、もちろんです。大阪へ 来たら、ぜひ 連絡して ください。",
+          "rd": "はい、もちろんです。おおさかへ きたら、ぜひ れんらくして ください。",
+          "rom": "Hai, mochiron desu. Oosaka e kitara, zehi renraku shite kudasai.",
+          "my": "ဟုတ်ကဲ့၊ မုချပါခင်ဗျာ။ အိုဆာကာကို လာခဲ့ပါက မဖြစ်မနေ အဆက်အသွယ် လုပ်ပေးပါခင်ဗျာ။"
         },
         {
           "speaker": "一同",
-          "line": "お元気で！ 頑張って ください！",
-          "lineRd": "おげんきで！ がんばって ください！",
-          "lineRom": "Ogenki de! Ganbatte kudasai!",
-          "lineMy": "ကျန်းမာစွာ နေထိုင်ပါ! ကြိုးစားပါဦးခင်ဗျာ!"
+          "role": "C",
+          "jp": "お元気で！ 頑張って ください！",
+          "rd": "おげんきで！ がんばって ください！",
+          "rom": "Ogenki de! Ganbatte kudasai!",
+          "my": "ကျန်းမာစွာ နေထိုင်ပါ! ကြိုးစားပါဦးခင်ဗျာ!"
         }
-      ]
+      ],
+      "titleRd": "いろいろ おせわに なりました"
     },
     "grammar": [
       {

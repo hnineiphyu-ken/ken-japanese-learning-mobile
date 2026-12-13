@@ -120,44 +120,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第26課 会話 (〜んです・〜ていただけませんか)",
-      "titleRd": "",
-      "titleRom": "Lesson 26 Conversation",
-      "titleMy": "သင်ခန်းစာ 26 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 26",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "ゴミは どこに 出したら いいですか",
+      "titleRd": "ごみは どこに だしたら いいですか",
+      "titleRom": "Gomi wa doko ni dashitara ii desu ka",
+      "titleMy": "အမှိုက်ကို ဘယ်နေရာမှာ သွားပစ်ရမလဲ",
+      "settingMy": "တိုက်ခန်းအသစ်သို့ ပြောင်းရွှေ့လာသော မေလာစံက အမှိုက်စွန့်ပစ်ပုံနှင့် နေ့ရက်များကို မေးမြန်းနေသည့် အခြေအနေ",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "အိမ်ငှားအသစ်"
         },
         {
-          "name": "B",
+          "name": "管理人",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "တိုက်ခန်း ထိန်းသိမ်းရေးမှူး"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "道が分からないんです。",
-          "rd": "道が分からないんです。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "すみません。ゴミは どこに 出したら いいですか。",
+          "rd": "すみません。ごみは どこに だしたら いいですか。",
+          "rom": "Sumimasen. Gomi wa doko ni dashitara ii desu ka.",
+          "my": "တစ်ဆိတ်လောက်ခင်ဗျာ။ အမှိုက်ကို ဘယ်နေရာမှာ သွားပစ်ရမလဲ။"
         },
         {
-          "speaker": "B",
+          "speaker": "管理人",
           "role": "B",
-          "jp": "熱があるんです。",
-          "rd": "熱があるんです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "燃える ゴミは 月曜日と 木曜日の 朝、駐車場の 横に 出して ください。",
+          "rd": "もえる ごみは げつようびと もくようびの あさ、ちゅうしゃじょうの よこに だして ください。",
+          "rom": "Moeru gomi wa getsuyoubi to mokuyoubi no asa, chuushajou no yoko ni dashite kudasai.",
+          "my": "မီးရှို့နိုင်တဲ့အမှိုက်ကို တနင်္လာနဲ့ ကြာသပတေးနေ့ မနက်တိုင်း ကားပါကင်ဘေးမှာ ထုတ်ထားပေးပါ။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "燃えない ゴミは いつ 出せば いいんですか。",
+          "rd": "もえない ごみは いつ だせば いいんですか。",
+          "rom": "Moenai gomi wa itsu daseba ii n desu ka.",
+          "my": "မီးမရှို့နိုင်တဲ့ အမှိုက်ကိုတော့ ဘယ်နေ့မှာ ပစ်ရမှာလဲခင်ဗျာ။"
+        },
+        {
+          "speaker": "管理人",
+          "role": "B",
+          "jp": "水曜日です。ゴミの ルールが 書かれた 紙を お送りしましょうか。",
+          "rd": "すいようびです。ごみの るーるが かかれた かみを おおくりしましょうか。",
+          "rom": "Suiyoubi desu. Gomi no ruuru ga kakareta kami o ookuri shimashou ka.",
+          "my": "ဗုဒ္ဓဟူးနေ့ ဖြစ်ပါတယ်။ အမှိုက်ပစ်စည်းကမ်း ရေးထားတဲ့ စာရွက် ပို့ပေးရမလား။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜たら いいですか (ဘယ်လိုလုပ်ရမလဲ) သည် အကြံဉာဏ် သို့မဟုတ် စည်းကမ်းမေးမြန်းရာတွင် အသုံးများသည်။"
+      ]
     },
     "grammar": [
       {
@@ -410,44 +426,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第27課 会話 (可能形（かのうけい）)",
-      "titleRd": "",
-      "titleRom": "Lesson 27 Conversation",
-      "titleMy": "သင်ခန်းစာ 27 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 27",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "ペットも 飼えますか",
+      "titleRd": "ぺっとも かえますか",
+      "titleRom": "Petto mo kaemasu ka",
+      "titleMy": "အိမ်မွေးတိရစ္ဆာန် မွေးလို့ရပါသလား",
+      "settingMy": "အိမ်ခြံမြေရုံးတွင် တိုက်ခန်းငှားရန် အခြေအနေများ မေးမြန်းနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "林",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "အိမ်ရှာနေသူ"
         },
         {
-          "name": "B",
+          "name": "店員",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "အိမ်ခြံမြေဝန်ထမ်း"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "林",
           "role": "A",
-          "jp": "私は日本語が話せます。",
-          "rd": "私は日本語が話せます。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "この マンションでは ペットが 飼えますか。",
+          "rd": "この まんしょんでは ぺっとが かえますか。",
+          "rom": "Kono manshon de wa petto ga kaemasu ka.",
+          "my": "ဒီကွန်ဒိုမှာ အိမ်မွေးတိရစ္ဆာန် မွေးလို့ရပါသလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "店員",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "すみません、犬や 猫は 飼えません。小鳥しか 飼えないんです。",
+          "rd": "すみません、いぬや ねこは かえません。ことりしか かえないんです。",
+          "rom": "Sumimasen, inu ya neko wa kaemasen. Kotori shika kaenai n desu.",
+          "my": "အားနာပါတယ်၊ ခွေးနဲ့ ကြောင် မွေးလို့မရပါဘူး။ ငှက်ကလေးပဲ မွေးလို့ရပါတယ်။"
+        },
+        {
+          "speaker": "林",
+          "role": "A",
+          "jp": "そうですか。ベランダから 海が 見えますか。",
+          "rd": "そうですか。べらんだから うみが みえますか。",
+          "rom": "Sou desu ka. Beranda kara umi ga miemasu ka.",
+          "my": "ဟုတ်ပါသလား။ ဝရန်တာကနေ ပင်လယ်ကို မြင်ရပါသလား။"
+        },
+        {
+          "speaker": "店員",
+          "role": "B",
+          "jp": "ええ、天気が いい 日は 山も きれいに 見えますよ。",
+          "rd": "ええ、てんきが いい ひは やまも きれいに みえますよ。",
+          "rom": "Ee, tenki ga ii hi wa yama mo kirei ni miemasu yo.",
+          "my": "ဟုတ်ကဲ့၊ ရာသီဥတုကောင်းတဲ့နေ့ဆို တောင်တန်းတွေပါ လှလှပပ မြင်ရပါတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜しか 〜ない သည် \"……သာလျှင်\" ဟု ကန့်သတ်ပြောဆိုရာတွင် အငြင်းကြိယာနှင့် တွဲသုံးသည်။"
+      ]
     },
     "grammar": [
       {
@@ -675,44 +707,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第28課 会話 (〜ながら・〜ています（習慣）・〜し)",
-      "titleRd": "",
-      "titleRom": "Lesson 28 Conversation",
-      "titleMy": "သင်ခန်းစာ 28 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 28",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "どうして この 店が 好きなんですか",
+      "titleRd": "どうして この みせが すきなんですか",
+      "titleRom": "Doushite kono mise ga suki nan desu ka",
+      "titleMy": "ဘာလို့ ဒီဆိုင်ကို ကြိုက်တာလဲ",
+      "settingMy": "ကော်ဖီဆိုင်တစ်ခုတွင် သူငယ်ချင်းနှစ်ဦး စကားပြောနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "山田",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "သူငယ်ချင်း"
         },
         {
-          "name": "B",
+          "name": "ミラー",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "Mike Miller"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "山田",
           "role": "A",
-          "jp": "音楽を聞きながら食事します。",
-          "rd": "音楽を聞きながら食事します。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "ミラーさんは よく この カフェで 音楽を 聞きながら 勉強して いますね。",
+          "rd": "みらーさんは よく この かふぇで おんがくを ききながら べんきょうして いますね。",
+          "rom": "Miraa-san wa yoku kono kafe de ongaku o kikinagara benkyou shite imasu ne.",
+          "my": "မေလာစံက ဒီကဖေးမှာ သီချင်းနားထောင်ရင်း စာလုပ်နေတာ မကြာခဏ တွေ့ရတယ်နော်။"
         },
         {
-          "speaker": "B",
+          "speaker": "ミラー",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "ええ。ここは コーヒーも おいしいし、静かだし、よく 来るんです。",
+          "rd": "ええ。ここは こーひーも おいしいし、しずかだし、よく くるんです。",
+          "rom": "Ee. Koko wa koohii mo oishii shi, shizuka da shi, yoku kuru n desu.",
+          "my": "ဟုတ်ကဲ့။ ဒီမှာက ကော်ဖီလည်း ကောင်းသလို တိတ်ဆိတ်တာမို့ မကြာခဏ လာဖြစ်တာပါ။"
+        },
+        {
+          "speaker": "山田",
+          "role": "A",
+          "jp": "週末は 何を して いますか。",
+          "rd": "しゅうまつは なにを して いますか。",
+          "rom": "Shuumatsu wa nani o shite imasu ka.",
+          "my": "စနေတနင်္ဂနွေတွေမှာ ဘာတွေ လုပ်လေ့ရှိလဲ။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "B",
+          "jp": "毎朝 公園を ジョギングしたり、日本語を 勉強したり して います。",
+          "rd": "まいあさ こうえんを じょぎんぐしたり、にほんごを べんきょうしたり して います。",
+          "rom": "Maiasa kouen o jogingu shitari, Nihongo o benkyou shitari shite imasu.",
+          "my": "မနက်တိုင်း ပန်းခြံမှာ ပြေးလေ့ရှိသလို ဂျပန်စာလည်း လေ့လာနေပါတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜ながら သည် ပြုမူချက် ၂ ခုကို တစ်ချိန်တည်း ပြိုင်တူလုပ်ဆောင်ခြင်းကို ဖော်ပြသည်။"
+      ]
     },
     "grammar": [
       {
@@ -922,44 +970,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第29課 会話 (状態（じょうたい）・〜てしまいました)",
-      "titleRd": "",
-      "titleRom": "Lesson 29 Conversation",
-      "titleMy": "သင်ခန်းစာ 29 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 29",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "かばんを 忘れて しまいました",
+      "titleRd": "かばんを わすれて しまいました",
+      "titleRom": "Kaban o wasurete shimaimashita",
+      "titleMy": "အိတ် မေ့ကျန်ခဲ့မိပြီ",
+      "settingMy": "ရထားပေါ်တွင် အိတ်မေ့ကျန်ခဲ့၍ ဘူတာရုံရုံးခန်းတွင် အကူအညီတောင်းနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "サントス",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ခရီးသည်"
         },
         {
-          "name": "B",
+          "name": "駅員",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "ဘူတာဝန်ထမ်း"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "サントス",
           "role": "A",
-          "jp": "窓が開いています。",
-          "rd": "窓が開いています。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "すみません。電車の中に かばんを 忘れて しまったんですが……。",
+          "rd": "すみません。でんしゃの なかに かばんを わすれて しまったんですが……。",
+          "rom": "Sumimasen. Densha no naka ni kaban o wasurete shimatta n desu ga......",
+          "my": "တစ်ဆိတ်လောက်ခင်ဗျာ။ ရထားထဲမှာ အိတ် မေ့ကျန်ခဲ့မိလို့ပါ……။"
         },
         {
-          "speaker": "B",
+          "speaker": "駅員",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "どんな かばんですか。",
+          "rd": "どんな かばんですか。",
+          "rom": "Donna kaban desu ka.",
+          "my": "ဘယ်လိုအိတ်မျိုးပါလဲခင်ဗျာ။"
+        },
+        {
+          "speaker": "サントス",
+          "role": "A",
+          "jp": "黒い 小さい かばんです。ポケットが 付いて いて、ファスナーが 開いて います。",
+          "rd": "くろい ちいさい かばんです。ぽけっとが ついて いて、ふぁすなーが あいて います。",
+          "rom": "Kuroi chiisai kaban desu. Poketto ga tsuite ite, fasunaa ga aite imasu.",
+          "my": "အနက်ရောင် အိတ်အသေးပါ။ အိတ်ကပ်ပါပြီး ဇစ်က ပွင့်နေပါတယ်။"
+        },
+        {
+          "speaker": "駅員",
+          "role": "B",
+          "jp": "わかりました。すぐ 調べて みますから、ちょっと 待って いて ください。",
+          "rd": "わかりました。すぐ しらべて みますから、ちょっと まって いて ください。",
+          "rom": "Wakarimashita. Sugu shirabete mimasu kara, chotto matte ite kudasai.",
+          "my": "နားလည်ပါပြီ။ ချက်ချင်း စုံစမ်းကြည့်ပေးမှာမို့ ခဏစောင့်နေပေးပါ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜て しまいました သည် မထင်မှတ်ဘဲ ဖြစ်သွားသည့် နောင်တရမှု သို့မဟုတ် အပြည့်အဝ ပြီးဆုံးမှုကို ပြသည်။"
+      ]
     },
     "grammar": [
       {
@@ -1180,44 +1244,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第30課 会話 (〜てあります・〜ておきます)",
-      "titleRd": "",
-      "titleRom": "Lesson 30 Conversation",
-      "titleMy": "သင်ခန်းစာ 30 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 30",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "旅行の 準備を して おきます",
+      "titleRd": "りょこうの じゅんびを して おきます",
+      "titleRom": "Ryokou no junbi o shite okimasu",
+      "titleMy": "ခရီးသွားဖို့ ကြိုတင်ပြင်ဆင်ထားမယ်",
+      "settingMy": "အစည်းအဝေးခန်း ပြင်ဆင်မှုနှင့် ခရီးစဉ် ကြိုတင်ပြင်ဆင်မှုအကြောင်း ပြောဆိုနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "佐藤",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "လုပ်ဖော်ကိုင်ဖက်"
         },
         {
-          "name": "B",
+          "name": "山田",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "လုပ်ဖော်ကိုင်ဖက်"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "佐藤",
           "role": "A",
-          "jp": "壁に地図がはってあります。",
-          "rd": "壁に地図がはってあります。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "明日の 会議室の 準備は もう できて いますか。",
+          "rd": "あしたの かいぎしつの じゅんびは もう できて いますか。",
+          "rom": "Ashita no kaigishitsu no junbi wa mou dekite imasu ka.",
+          "my": "မနက်ဖြန် အစည်းအဝေးခန်း ပြင်ဆင်မှုက ပြီးပြီလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "山田",
           "role": "B",
-          "jp": "それはいいですね。",
-          "rd": "それはいいですね。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "はい、テーブルに 資料が 並べて あります。ホワイトボードも きれいに して おきました。",
+          "rd": "はい、てーぶるに しりょうが ならべて あります。ほわいとぼーども きれいに して おきました。",
+          "rom": "Hai, teeburu ni shiryou ga narabete arimasu. Howaitoboodo mo kirei ni shite okimashita.",
+          "my": "ဟုတ်ကဲ့၊ စားပွဲပေါ်မှာ စာရွက်စာတမ်းတွေ စီထားပြီးပါပြီ။ Whiteboard ကိုလည်း သန့်ရှင်းထားပြီးပါပြီ။"
+        },
+        {
+          "speaker": "佐藤",
+          "role": "A",
+          "jp": "プロジェクターは どうですか。",
+          "rd": "ぷろじぇくたーは どうですか。",
+          "rom": "Purojekutaa wa dou desu ka.",
+          "my": "Projector ကကော ဘယ်လိုလဲ။"
+        },
+        {
+          "speaker": "山田",
+          "role": "B",
+          "jp": "帰る まえに、私が つけて おきますから、心配しないで ください。",
+          "rd": "かえる まえに、わたしが つけて おきますから、しんぱいしないで ください。",
+          "rom": "Kaeru mae ni, watashi ga tsukete okimasu kara, shinpai shinaide kudasai.",
+          "my": "မပြန်ခင် ကျွန်တော် တပ်ဆင်ထားပေးမှာမို့ စိတ်မပူပါနဲ့။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "他動詞てあります သည် ပြင်ဆင်ပြီးသား အခြေအနေကို ပြပြီး、〜ておきます သည် ကြိုတင်ပြုလုပ်ထားခြင်းကို ပြသည်။"
+      ]
     },
     "grammar": [
       {
@@ -1393,44 +1473,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第31課 会話 (意向形（いこうけい）・〜つもりです)",
-      "titleRd": "",
-      "titleRom": "Lesson 31 Conversation",
-      "titleMy": "သင်ခန်းစာ 31 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 31",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "将来の 夢と 予定",
+      "titleRd": "しょうらいの ゆめと よてい",
+      "titleRom": "Shourai no yume to yotei",
+      "titleMy": "အနာဂတ် ရည်မှန်းချက်နှင့် အစီအစဉ်",
+      "settingMy": "အားလပ်ရက်နှင့် ရှေ့ဆက်မည့် အစီအစဉ်များအကြောင်း မိတ်ဆွေနှစ်ဦး ပြောဆိုခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "小林",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "သူငယ်ချင်း"
         },
         {
-          "name": "B",
+          "name": "タワポン",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "နိုင်ငံခြားကျောင်းသား"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "小林",
           "role": "A",
-          "jp": "明日、映画を観よう。",
-          "rd": "明日、映画を観よう。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "卒業したら、どう する つもりですか。",
+          "rd": "そつぎょうしたら、どう する つもりですか。",
+          "rom": "Sotsugyou shitara, dou suru tsumori desu ka.",
+          "my": "ကျောင်းပြီးရင် ဘာလုပ်ဖို့ စိတ်ကူးထားလဲ။"
         },
         {
-          "speaker": "B",
+          "speaker": "タワポン",
           "role": "B",
-          "jp": "いいえ、まだ書いていません。",
-          "rd": "いいえ、まだ書いていません。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "国へ 帰って、自分の レストランを 開こうと 思って います。",
+          "rd": "くにへ かえって、じぶんの れすとらんを ひらこうと おもって います。",
+          "rom": "Kuni e kaette, jibun no resutoran o hirakou to omotte imasu.",
+          "my": "နိုင်ငံပြန်ပြီး ကိုယ်ပိုင်စားသောက်ဆိုင် ဖွင့်မယ်လို့ စဉ်းစားနေပါတယ်။"
+        },
+        {
+          "speaker": "小林",
+          "role": "A",
+          "jp": "いいですね！ 飛行機の チケットは もう 予約しましたか。",
+          "rd": "いいですね！ ひこうきの ちけっとは もう よやくしましたか。",
+          "rom": "Ii desu ne! Hikouki no chiketto wa mou yoyaku shimashita ka.",
+          "my": "ကောင်းလိုက်တာ! လေယာဉ်လက်မှတ်ရော ကြိုတင်မှာပြီးပြီလား။"
+        },
+        {
+          "speaker": "タワポン",
+          "role": "B",
+          "jp": "いいえ、まだ 予約して いません。来週 買いに 行く 予定です。",
+          "rd": "いいえ、まだ よやくして いません。らいしゅう かいに いく よていです。",
+          "rom": "Iie, mada yoyaku shite imasen. Raishuu kai ni iku yotei desu.",
+          "my": "ဟင့်အင်း၊ မမှာရသေးပါဘူး။ နောက်အပတ် သွားဝယ်ဖို့ စီစဉ်ထားပါတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "意向形 + と 思って います သည် ခိုင်မာသော ရည်ရွယ်ချက်ကို ဖော်ပြရာတွင် သုံးသည်။"
+      ]
     },
     "grammar": [
       {
@@ -1625,44 +1721,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第32課 会話 (〜ほうがいいです・〜でしょう・〜かもしれません)",
-      "titleRd": "",
-      "titleRom": "Lesson 32 Conversation",
-      "titleMy": "သင်ခန်းစာ 32 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 32",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "病院へ 行った ほうが いいですよ",
+      "titleRd": "びょういんへ いった ほうが いいですよ",
+      "titleRom": "Byouin e itta hou ga ii desu yo",
+      "titleMy": "ဆေးရုံသွားပြသင့်တယ်",
+      "settingMy": "နေမကောင်းဖြစ်နေသော သူငယ်ချင်းအား အကြံဉာဏ်ပေးနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "နေမကောင်းသူ"
         },
         {
-          "name": "B",
+          "name": "佐藤",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "လုပ်ဖော်ကိုင်ဖက်"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "もっと野菜を食べたほうがいいですよ。",
-          "rd": "もっと野菜を食べたほうがいいですよ。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "きのうから 頭が 痛くて、熱も あるんです。",
+          "rd": "きのうから あたまが いたくて、ねつも あるんです。",
+          "rom": "Kinou kara atama ga itakute, netsu mo aru n desu.",
+          "my": "မနေ့ကတည်းက ခေါင်းကိုက်ပြီး ဖျားလည်း ဖျားနေတာပါ။"
         },
         {
-          "speaker": "B",
+          "speaker": "佐藤",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "それは いけませんね。早く 病院へ 行った ほうが いいですよ。",
+          "rd": "それは いけませんね。はやく びょういんへ いった ほうが いいですよ。",
+          "rom": "Sore wa ikemasen ne. Hayaku byouin e itta hou ga ii desu yo.",
+          "my": "ဒါတော့ မဖြစ်ဘူးနော်။ မြန်မြန် ဆေးရုံသွားပြသင့်ပါတယ်။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "でも、午後から 会議が あるかも しれません。",
+          "rd": "でも、ごごから かいぎが あるかも しれません。",
+          "rom": "Demo, gogo kara kaigi ga aru kamo shiremasen.",
+          "my": "ဒါပေမဲ့ မွန်းလွဲပိုင်းမှာ အစည်းအဝေး ရှိနိုင်မလား မသိဘူး။"
+        },
+        {
+          "speaker": "佐藤",
+          "role": "B",
+          "jp": "今日の 会議は 中止に なるでしょう。無理を しない ほうが いいです。",
+          "rd": "きょうの かいぎは ちゅうしに なるでしょう。むりを しない ほうが いいです。",
+          "rom": "Kyou no kaigi wa chuushi ni naru deshou. Muri o shinai hou ga ii desu.",
+          "my": "ဒီနေ့အစည်းအဝေးက ပယ်ဖျက်လောက်ပါတယ်။ အတင်းကြီး မလုပ်သင့်ပါဘူး။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜た ほうが いい / 〜ない ほうが いい သည် အကြံပြုရာတွင် သုံးသည်။"
+      ]
     },
     "grammar": [
       {
@@ -1806,44 +1918,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第33課 会話 (命令形・禁止形・〜という意味です)",
-      "titleRd": "",
-      "titleRom": "Lesson 33 Conversation",
-      "titleMy": "သင်ခန်းစာ 33 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 33",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "この マークは どういう 意味ですか",
+      "titleRd": "この まーくは どういう いみですか",
+      "titleRom": "Kono maaku wa dou iu imi desu ka",
+      "titleMy": "ဒီသင်္ကေတက ဘာအဓိပ္ပာယ်လဲ",
+      "settingMy": "လမ်းဆိုင်းဘုတ် သင်္ကေတများ၏ အဓိပ္ပာယ်ကို မေးမြန်းနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "マリア",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ကျောင်းသူ"
         },
         {
-          "name": "B",
+          "name": "田中",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "ဂျပန်မိတ်ဆွေ"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "マリア",
           "role": "A",
-          "jp": "あした、寮の水が止まるらしいです。",
-          "rd": "あした、寮の水が止まるらしいです。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "田中さん、あそこに 書いて ある 漢字は 何と 読むんですか。",
+          "rd": "たなかさん、あそこに かいて ある かんじは なんと よむんですか。",
+          "rom": "Tanaka-san, asoko ni kaite aru kanji wa nan to yomu n desu ka.",
+          "my": "တနခစံ၊ ဟိုမှာ ရေးထားတဲ့ ခန်းဂျိကို ဘယ်လို ဖတ်ရတာလဲ။"
         },
         {
-          "speaker": "B",
+          "speaker": "田中",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "「立入禁止」と 読みます。「ここに 入るな」と いう 意味です。",
+          "rd": "「たちいりきんし」と よみます。「ここに はいるな」と いう いみです。",
+          "rom": "\"Tachiiri kinshi\" to yomimasu. \"Koko ni hairu na\" to iu imi desu.",
+          "my": "Tachiiri kinshi လို့ ဖတ်ပါတယ်။ \"ဒီထဲ မဝင်ရ\" ဆိုတဲ့ အဓိပ္ပာယ် ဖြစ်ပါတယ်။"
+        },
+        {
+          "speaker": "マリア",
+          "role": "A",
+          "jp": "そうですか。じゃ、その 横の マークは どういう 意味ですか。",
+          "rd": "そうですか。じゃ、その よこの まーくは どういう いみですか。",
+          "rom": "Sou desu ka. Ja, sono yoko no maaku wa dou iu imi desu ka.",
+          "my": "ဟုတ်လား။ ဒါဆို သူ့ဘေးက သင်္ကေတကရော ဘာအဓိပ္ပာယ်လဲ။"
+        },
+        {
+          "speaker": "田中",
+          "role": "B",
+          "jp": "「車や 自転車を 止めるな」と いう 意味ですよ。",
+          "rd": "「くるまや じてんしゃを とめるな」と いう いみですよ。",
+          "rom": "\"Kuruma ya jitensha o tomeru na\" to iu imi desu yo.",
+          "my": "\"ကားနဲ့ စက်ဘီး မရပ်ရ\" ဆိုတဲ့ အဓိပ္ပာယ် ဖြစ်ပါတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "命令形 (အမိန့်ပေး) နှင့် 禁止形 (V-dict+な) ကို ဆိုင်းဘုတ်နှင့် သတိပေးချက်များတွင် အတွေ့များသည်။"
+      ]
     },
     "grammar": [
       {
@@ -2079,44 +2207,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第34課 会話 (〜とおりに・〜あとで・〜て／ないで)",
-      "titleRd": "",
-      "titleRom": "Lesson 34 Conversation",
-      "titleMy": "သင်ခန်းစာ 34 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 34",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "私が する とおりに、やって ください",
+      "titleRd": "わたしが する とおりに、やって ください",
+      "titleRom": "Watashi ga suru toori ni, yatte kudasai",
+      "titleMy": "ကျွန်မ လုပ်တဲ့အတိုင်း လိုက်လုပ်ပါ",
+      "settingMy": "ဂျပန်စက္ကူခေါက်ပညာ (Origami) သင်ကြားပေးနေသည့် အခြေအနေ",
       "characters": [
         {
-          "name": "A",
+          "name": "先生",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "နည်းပြဆရာမ"
         },
         {
-          "name": "B",
+          "name": "ワット",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "သင်တန်းသား"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "先生",
           "role": "A",
-          "jp": "私がするとおりに、書いてください。",
-          "rd": "私がするとおりに、書いてください。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "まず、私が 折る とおりに、紙を 折って ください。",
+          "rd": "まず、わたしが おる とおりに、かみを おって ください。",
+          "rom": "Mazu, watashi ga oru toori ni, kami o otte kudasai.",
+          "my": "ပထမဆုံး ကျွန်မ ခေါက်ပြတဲ့အတိုင်း စက္ကူကို ခေါက်ပေးပါ။"
         },
         {
-          "speaker": "B",
+          "speaker": "ワット",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "はい。線の とおりに 切らなければ なりませんか。",
+          "rd": "はい。せんの とおりに きらなければ なりませんか。",
+          "rom": "Hai. Sen no toori ni kiranakereba narimasen ka.",
+          "my": "ဟုတ်ကဲ့။ မျဉ်းကြောင်းအတိုင်း ညှပ်ရမှာပါလား။"
+        },
+        {
+          "speaker": "先生",
+          "role": "A",
+          "jp": "いいえ、はさみを 使わないで、そのまま 折って ください。",
+          "rd": "いいえ、はさみを つかわないで、そのまま おって ください。",
+          "rom": "Iie, hasami o tsukawanaide, sonomama otte kudasai.",
+          "my": "ဟင့်အင်း၊ ကတ်ကြေး မသုံးဘဲနဲ့ ဒီအတိုင်းပဲ ခေါက်ပေးပါ။"
+        },
+        {
+          "speaker": "ワット",
+          "role": "B",
+          "jp": "説明書の とおりに 折った あとで、きれいな 鶴が できました。",
+          "rd": "せつめいしょの とおりに おった あとで、きれいな つるが できました。",
+          "rom": "Setsumeisho no toori ni otta ato de, kirei na tsuru ga dekimashita.",
+          "my": "လမ်းညွှန်စာအုပ်အတိုင်း ခေါက်ပြီးနောက်မှာ လှပတဲ့ ကြိုးကြာငှက် ဖြစ်လာပါပြီ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜ないで သည် အရှေ့က လုပ်ဆောင်ချက်ကို မပြုလုပ်ဘဲ အနောက်ကအလုပ်ကို လုပ်ခြင်း ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -2348,44 +2492,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第35課 会話 (条件形（じょうけんけい・〜ば・なら）)",
-      "titleRd": "",
-      "titleRom": "Lesson 35 Conversation",
-      "titleMy": "သင်ခန်းစာ 35 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 35",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "温泉なら、箱根が いいですよ",
+      "titleRd": "おんせんなら、はこねが いいですよ",
+      "titleRom": "Onsen nara, Hakone ga ii desu yo",
+      "titleMy": "ရေပူစမ်းဆိုရင်တော့ ဟာကိုနဲက ကောင်းတယ်",
+      "settingMy": "ခရီးသွားရန် ရေပူစမ်းနေရာနှင့် ပတ်သက်၍ အကြံတောင်းနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ခရီးသွားမည့်သူ"
         },
         {
-          "name": "B",
+          "name": "山田",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "လုပ်ဖော်ကိုင်ဖက်"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "パスポートを見せれば、飛行機に乗れます。",
-          "rd": "パスポートを見せれば、飛行機に乗れます。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "今度 温泉に 行きたいんですが、どこか いい 所 ありませんか。",
+          "rd": "こんど おんせんに いきたいんですが、どこか いい ところ ありませんか。",
+          "rom": "Kondo onsen ni ikitai n desu ga, doko ka ii tokoro arimasen ka.",
+          "my": "နောက်တစ်ခေါက် ရေပူစမ်း သွားချင်လို့၊ နေရာကောင်းကောင်း မရှိဘူးလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "山田",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "温泉なら、箱根が いいですよ。天気が よければ、富士山も 見えます。",
+          "rd": "おんせんなら、はこねが いいですよ。てんきが よければ、ふじさんも みえます。",
+          "rom": "Onsen nara, Hakone ga ii desu yo. Tenki ga yokereba, Fuji-san mo miemasu.",
+          "my": "ရေပူစမ်းဆိုရင်တော့ ဟာကိုနဲက ကောင်းတယ်လေ။ ရာသီဥတု ကောင်းရင် ဖူဂျီတောင်ပါ မြင်ရတယ်။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "旅館は 高いでしょうか。",
+          "rd": "りょかんは たかいでしょうか。",
+          "rom": "Ryokan wa takai deshou ka.",
+          "my": "ဂျပန်တည်းခိုခန်းတွေ ဈေးကြီးမလား။"
+        },
+        {
+          "speaker": "山田",
+          "role": "B",
+          "jp": "インターネットで 早く 調べれば 調べるほど 安い 部屋が 見つかりますよ。",
+          "rd": "いんたーねっとで はやく しらべれば しらべるほど やすい へやが みつかりますよ。",
+          "rom": "Intaanetto de hayaku shirabereba shiraberu hodo yasui heya ga mitsukarimasu yo.",
+          "my": "အင်တာနက်မှာ စောစော ရှာရင် ရှာသလောက် ဈေးသက်သာတဲ့ အခန်း တွေ့နိုင်ပါတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "Noun + なら သည် တစ်ဖက်လူ မေးလာသော အကြောင်းအရာအပေါ် ရွေးချယ်အကြံပေးရာတွင် သုံးသည်။"
+      ]
     },
     "grammar": [
       {
@@ -2617,44 +2777,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第36課 会話 (〜ように・〜ようになります)",
-      "titleRd": "",
-      "titleRom": "Lesson 36 Conversation",
-      "titleMy": "သင်ခန်းစာ 36 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 36",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "毎日 運動する ように して います",
+      "titleRd": "まいにち うんどうする ように して います",
+      "titleRom": "Mainichi undou suru you ni shite imasu",
+      "titleMy": "နေ့တိုင်း လေ့ကျင့်ခန်းလုပ်ဖြစ်အောင် ကြိုးစားနေတယ်",
+      "settingMy": "ကျန်းမာရေး ထိန်းသိမ်းပုံနှင့် ဂျပန်စာ တိုးတက်လာပုံအကြောင်း စကားပြောခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "佐藤",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "သူငယ်ချင်း"
         },
         {
-          "name": "B",
+          "name": "マリア",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "မာရီယာ"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "佐藤",
           "role": "A",
-          "jp": "早く泳げるように、毎日練習しています。",
-          "rd": "早く泳げるように、毎日練習しています。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "マリアさんは 最近 日本の 新聞が 読めるように なりましたか。",
+          "rd": "まりあさんは さいきん にほんの しんぶんが よめるように なりましたか。",
+          "rom": "Maria-san wa saikin Nihon no shinbun ga yomeru you ni narimashita ka.",
+          "my": "မာရီယာစံ အခုတလော ဂျပန်သတင်းစာတွေ ဖတ်နိုင်လာပြီလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "マリア",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "ええ、毎日 少しずつ 読む ように して いますから、だいぶ 分かるように なりました。",
+          "rd": "ええ、まいにち すこしずつ よむ ように して いますから、だいぶ わかるように なりました。",
+          "rom": "Ee, mainichi sukoshizutsu yomu you ni shite imasu kara, daibu wakaru you ni narimashita.",
+          "my": "ဟုတ်ကဲ့၊ နေ့တိုင်း နည်းနည်းစီ ဖတ်ဖြစ်အောင် လုပ်နေလို့ အတော်လေး နားလည်လာပါပြီ။"
+        },
+        {
+          "speaker": "佐藤",
+          "role": "A",
+          "jp": "すごいですね。ほかに 気をつけて いる ことは ありますか。",
+          "rd": "すごいですね。ほかに きをつけて いる ことは ありますか。",
+          "rom": "Sugoi desu ne. Hoka ni ki o tsukete iru koto wa arimasu ka.",
+          "my": "တော်လိုက်တာနော်။ တခြား ဂရုစိုက်နေတာမျိုးရော ရှိသေးလား။"
+        },
+        {
+          "speaker": "マリア",
+          "role": "B",
+          "jp": "風邪を ひかない ように、毎日 運動して、甘い ものを 食べない ように して います。",
+          "rd": "かぜを ひかない ように、まいにち うんどうして、あまい ものを たべない ように して います。",
+          "rom": "Kaze o hikanai you ni, mainichi undou shite, amai mono o tabenai you ni shite imasu.",
+          "my": "အအေးမမိအောင် နေ့တိုင်း လေ့ကျင့်ခန်းလုပ်ပြီး အချိုတွေ မစားဖြစ်အောင် ထိန်းနေပါတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜ように なりました သည် စွမ်းဆောင်ရည် ပြောင်းလဲတိုးတက်လာခြင်းကို ပြပြီး 〜ように して います သည် နေ့စဉ် အလေ့အကျင့်ကို ပြသည်။"
+      ]
     },
     "grammar": [
       {
@@ -2853,44 +3029,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第37課 会話 (受身形（うけみけい・Passive）)",
-      "titleRd": "",
-      "titleRom": "Lesson 37 Conversation",
-      "titleMy": "သင်ခန်းစာ 37 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 37",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "弟に パソコンを こわされました",
+      "titleRd": "おとうとに ぱそこんを こわされました",
+      "titleRom": "Otouto ni pasokon o kowasaremashita",
+      "titleMy": "ညီလေးကြောင့် ကွန်ပျူတာ ပျက်သွားရတယ်",
+      "settingMy": "စိတ်အနှောင့်အယှက်ဖြစ်ခဲ့ရသည့် အဖြစ်အပျက်ကို သူငယ်ချင်းအား ရင်ဖွင့်ပြောပြနေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "田中",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "သူငယ်ချင်း"
         },
         {
-          "name": "B",
+          "name": "ミラー",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "Mike Miller"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "田中",
           "role": "A",
-          "jp": "私は先生にほめられました。",
-          "rd": "私は先生にほめられました。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "ミラーさん、元気が ないですね。どう したんですか。",
+          "rd": "みらーさん、げんきが ないですね。どう したんですか。",
+          "rom": "Miraa-san, genki ga nai desu ne. Dou shita n desu ka.",
+          "my": "မေလာစံ၊ မျက်နှာမကောင်းပါလား။ ဘာဖြစ်လို့လဲ။"
         },
         {
-          "speaker": "B",
+          "speaker": "ミラー",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "きのう 弟に 大切な パソコンを こわされたんです。",
+          "rd": "きのう おとうとに たいせつな ぱそこんを こわされたんです。",
+          "rom": "Kinou otouto ni taisetsu na pasokon o kowasareta n desu.",
+          "my": "မနေ့က ညီလေးကြောင့် အရေးကြီးတဲ့ ကွန်ပျူတာ ပျက်သွားခဲ့ရလို့ပါ။"
+        },
+        {
+          "speaker": "田中",
+          "role": "A",
+          "jp": "それは 大変でしたね。母に しかられましたか。",
+          "rd": "それは たいへんでしたね。ははに しかられましたか。",
+          "rom": "Sore wa taihen deshita ne. Haha ni shikararemashita ka.",
+          "my": "ဒုက္ခပါပဲနော်။ အမေ့ဆီက အဆူခံရသေးလား။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "B",
+          "jp": "弟は かなり しかられました。でも、明日から 新しい パソコンが 会社から 貸されます。",
+          "rd": "おとうとは かなり しかられました。でも、あしたから あたらしい ぱそこんが かいしゃから かされます。",
+          "rom": "Otouto wa kanari shikararemashita. Demo, ashita kara atarashii pasokon ga kaisha kara kasaremasu.",
+          "my": "ညီလေးကတော့ အတော်လေး အဆူခံလိုက်ရတယ်။ ဒါပေမဲ့ မနက်ဖြန်ကစပြီး ကုမ္ပဏီက ကွန်ပျူတာအသစ် ငှားပေးမှာပါ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "N1 は N2 に N3 を V受身 သည် တစ်ပါးသူကြောင့် မိမိပစ္စည်း/ခန္ဓာကိုယ် ထိခိုက်နစ်နာရသည့် Passive ပုံစံ ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -3142,44 +3334,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第38課 会話 (名詞化の「の」（Noun Clause）)",
-      "titleRd": "",
-      "titleRom": "Lesson 38 Conversation",
-      "titleMy": "သင်ခန်းစာ 38 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 38",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "花を 育てるのが 好きです",
+      "titleRd": "はなを そだてるのが すきです",
+      "titleRom": "Hana o sodateru no ga suki desu",
+      "titleMy": "ပန်းစိုက်ပျိုးရတာကို ကြိုက်တယ်",
+      "settingMy": "ဝါသနာနှင့် သတိမေ့တတ်ပုံအကြောင်း စကားပြောခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "木村",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "မိတ်ဆွေ"
         },
         {
-          "name": "B",
+          "name": "ミラー",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "Mike Miller"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "木村",
           "role": "A",
-          "jp": "テニスをするのは楽しいです。",
-          "rd": "テニスをするのは楽しいです。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "ミラーさんは 休みの 日、何を するのが 好きですか。",
+          "rd": "みらーさんは やすみの ひ、なにを するのが すきですか。",
+          "rom": "Miraa-san wa yasumi no hi, nani o suru no ga suki desu ka.",
+          "my": "မေလာစံက ပိတ်ရက်တွေမှာ ဘာလုပ်ရတာကို ကြိုက်လဲ။"
         },
         {
-          "speaker": "B",
+          "speaker": "ミラー",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "公園を 散歩したり、写真を 撮ったり するのが 好きです。",
+          "rd": "こうえんを さんぽしたり、しゃしんを とったり するのが すきです。",
+          "rom": "Kouen o sanpo shitari, shashin o tottari suru no ga suki desu.",
+          "my": "ပန်းခြံမှာ လမ်းလျှောက်တာနဲ့ ဓာတ်ပုံရိုက်ရတာကို ကြိုက်ပါတယ်။"
+        },
+        {
+          "speaker": "木村",
+          "role": "A",
+          "jp": "いいですね。あ、牛乳を 買うのを 忘れませんでしたか。",
+          "rd": "いいですね。あ、ぎゅうにゅうを かうのを わすれませんでしたか。",
+          "rom": "Ii desu ne. A, gyuunyuu o kau no o wasuremasen deshita ka.",
+          "my": "ကောင်းသားပဲ။ အာ၊ နွားနို့ဝယ်ဖို့ မေ့မသွားဘူး မဟုတ်လား။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "B",
+          "jp": "あ、しまった！ 買うのを すっかり 忘れて いました。",
+          "rd": "あ、しまった！ かうのを すっかり わすれて いました。",
+          "rom": "A, shimatta! Kau no o sukkari wasurete imashita.",
+          "my": "အာ၊ သွားပြီ! ဝယ်ဖို့ကို လုံးဝ မေ့သွားခဲ့တယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "Verb 辞書形 + の သည် ကြိယာကို နာမ် (Noun) အဖြစ် ပြောင်းလဲပြီး が/は/を Particle များနှင့် တွဲသုံးစေသည်။"
+      ]
     },
     "grammar": [
       {
@@ -3379,44 +3587,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第39課 会話 (原因・理由（〜て・〜ので）)",
-      "titleRd": "",
-      "titleRom": "Lesson 39 Conversation",
-      "titleMy": "သင်ခန်းစာ 39 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 39",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "遅れて、すみません",
+      "titleRd": "おくれて、すみません",
+      "titleRom": "Okurete, sumimasen",
+      "titleMy": "နောက်ကျသွားလို့ တောင်းပန်ပါတယ်",
+      "settingMy": "ရထားနောက်ကျမှုကြောင့် အတန်း/အစည်းအဝေး နောက်ကျပြီး တောင်းပန်စကားပြောခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "ワン",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ဝန်ထမ်း"
         },
         {
-          "name": "B",
+          "name": "部長",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "ဌာနမှူး"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ワン",
           "role": "A",
-          "jp": "ニュースを聞いて、びっくりしました。",
-          "rd": "ニュースを聞いて、びっくりしました。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "遅れて、すみません。事故が あって、電車が 動かなかったんです。",
+          "rd": "おくれて、すみません。じこが あって、でんしゃが うごかなかったんです。",
+          "rom": "Okurete, sumimasen. Jiko ga atte, densha ga ugokanakatta n desu.",
+          "my": "နောက်ကျသွားလို့ တောင်းပန်ပါတယ်ခင်ဗျာ။ မတော်တဆမှု ဖြစ်ပြီး ရထား မထွက်နိုင်လို့ပါ။"
         },
         {
-          "speaker": "B",
+          "speaker": "部長",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "そうですか。けがは ありませんでしたか。",
+          "rd": "そうですか。けがは ありませんでしたか。",
+          "rom": "Sou desu ka. Kega wa arimasen deshita ka.",
+          "my": "ဟုတ်လား။ ထိခိုက်ဒဏ်ရာတော့ မရခဲ့ဘူး မဟုတ်လား။"
+        },
+        {
+          "speaker": "ワン",
+          "role": "A",
+          "jp": "はい、大丈夫です。道が 込んで いたので、歩いて 来ました。",
+          "rd": "はい、だいじょうぶです。みちが こんで いたので、あるいて きました。",
+          "rom": "Hai, daijoubu desu. Michi ga konde ita node, aruite kimashita.",
+          "my": "ဟုတ်ကဲ့၊ အဆင်ပြေပါတယ်။ လမ်းပိတ်နေတာမို့ လမ်းလျှောက်လာခဲ့ပါတယ်။"
+        },
+        {
+          "speaker": "部長",
+          "role": "B",
+          "jp": "よく 間に合いましたね。さあ、会議を 始めましょう。",
+          "rd": "よく まにあいましたね。さあ、かいぎを はじめましょう。",
+          "rom": "Yoku maniaimashita ne. Saa, kaigi o hajimemashou.",
+          "my": "အချိန်မီ ရောက်လာနိုင်တာပဲနော်။ ကဲ၊ အစည်းအဝေး စကြရအောင်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜ので သည် 「から」 ထက် ပို၍ ယဉ်ကျေးပျော့ပျောင်းသော အကြောင်းပြချက် ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -3650,44 +3874,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第40課 会話 (疑問詞＋か・〜かどうか・〜てみます)",
-      "titleRd": "",
-      "titleRom": "Lesson 40 Conversation",
-      "titleMy": "သင်ခန်းစာ 40 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 40",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "忘年会に 出席するかどうか",
+      "titleRd": "ぼうねんかいに しゅっせきするかどうか",
+      "titleRom": "Bounenkai ni shusseki suru ka dou ka",
+      "titleMy": "နှစ်ကုန်ပါတီ တက်မလား မတက်ဘူးလား",
+      "settingMy": "ကုမ္ပဏီ နှစ်ကုန်ပါတီ အချိန်နှင့် တက်ရောက်မှုအကြောင်း မေးမြန်းခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "Mike Miller"
         },
         {
-          "name": "B",
+          "name": "佐藤",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "လုပ်ဖော်ကိုင်ဖက်"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "会議はいつ終わるか、わかりません。",
-          "rd": "会議はいつ終わるか、わかりません。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "佐藤さん、今年の 忘年会は どこで やるか、知って いますか。",
+          "rd": "さとうさん、ことしの ぼうねんかいは どこで やるか、しって いますか。",
+          "rom": "Satou-san, kotoshi no bounenkai wa doko de yaru ka, shitte imasu ka.",
+          "my": "ဆာတိုးစံ၊ ဒီနှစ် နှစ်ကုန်ပါတီကို ဘယ်မှာ လုပ်မလဲဆိုတာ သိလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "佐藤",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "駅前の レストランだそうです。出席するかどうか、金曜日までに 教えて ください。",
+          "rd": "えきまえの れすとらんだそうです。しゅっせきするかどうか、きんようびまでに おしえて ください。",
+          "rom": "Ekimae no resutoran da sou desu. Shusseki suru ka dou ka, kinyoubi made ni oshiete kudasai.",
+          "my": "ဘူတာရှေ့က စားသောက်ဆိုင်လို့ ကြားတယ်။ တက်မလား မတက်ဘူးလားဆိုတာ သောကြာနေ့ နောက်ဆုံးထား ပြောပေးပါ။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "料理が 美味しいかどうか、ちょっと 気に なりますね。",
+          "rd": "りょうりが おいしいかどうか、ちょっと きに なりますね。",
+          "rom": "Ryouri ga oishii ka dou ka, chotto ki ni narimasu ne.",
+          "my": "အစားအစာ ကောင်းမကောင်းတော့ နည်းနည်း သိချင်မိတယ်နော်။"
+        },
+        {
+          "speaker": "佐藤",
+          "role": "B",
+          "jp": "私も 行った ことが ないので、今度 いっしょに 食べて みましょう。",
+          "rd": "わたしも いった ことが ないので、こんど いっしょに たべて みましょう。",
+          "rom": "Watashi mo itta koto ga nai node, kondo issho ni tabete mimashou.",
+          "my": "ကျွန်မလည်း မသွားဖူးသေးလို့ နောက်တစ်ခါ အတူတူ သွားစားကြည့်ကြမယ်လေ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "疑問詞 + Plain + か (WH မေးခွန်း) နှင့် Plain + かどうか (Yes/No မေးခွန်း) ကို ဝါကျအတွင်း ထည့်သုံးပုံ ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -3877,44 +4117,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第41課 会話 (授受動詞（やる・いただく・くださる）)",
-      "titleRd": "",
-      "titleRom": "Lesson 41 Conversation",
-      "titleMy": "သင်ခန်းစာ 41 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 41",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "課長に お土産を いただきました",
+      "titleRd": "かちょうに おみやげを いただきました",
+      "titleRom": "Kachou ni omiyage o itadakimashita",
+      "titleMy": "ဌာနခွဲမှူးဆီက လက်ဆောင် ရရှိခဲ့တယ်",
+      "settingMy": "အထက်လူကြီးနှင့် လက်အောက်ငယ်သားအကြား ယဉ်ကျေးသော ပေး/ယူ အသုံးအနှုန်းများ",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "Mike Miller"
         },
         {
-          "name": "B",
+          "name": "山田",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "လုပ်ဖော်ကိုင်ဖက်"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "山田",
           "role": "A",
-          "jp": "私は弟に財布をやります。",
-          "rd": "私は弟に財布をやります。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "ミラーさん、きれいな カップですね。どう したんですか。",
+          "rd": "みらーさん、きれいな かっぷですね。どう したんですか。",
+          "rom": "Miraa-san, kirei na kappu desu ne. Dou shita n desu ka.",
+          "my": "မေလာစံ၊ ခွက်လေးက လှလိုက်တာ။ ဘယ်က ရတာလဲ။"
         },
         {
-          "speaker": "B",
+          "speaker": "ミラー",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "きのう 課長が 京都のお土産を くださったんです。",
+          "rd": "きのう かちょうが きょうとのおみやげを くださったんです。",
+          "rom": "Kinou kachou ga Kyouto no omiyage o kudasatta n desu.",
+          "my": "မနေ့က ဌာနခွဲမှူးက ကျိုတိုအမှတ်တရလက်ဆောင်အဖြစ် ပေးခဲ့တာပါ။"
+        },
+        {
+          "speaker": "山田",
+          "role": "A",
+          "jp": "それは よかったですね。課長の 奥さんは 優しいですね。",
+          "rd": "それは よかったですね。かちょうの おくさんは やさしいですね。",
+          "rom": "Sore wa yokatta desu ne. Kachou no okusan wa yasashii desu ne.",
+          "my": "ကောင်းလိုက်တာနော်။ ဌာနခွဲမှူးရဲ့ ဇနီးကလည်း သဘောကောင်းတယ်နော်။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "B",
+          "jp": "ええ。日本へ 来た とき、駅まで 案内して いただきました。",
+          "rd": "ええ。にほんへ きた とき、えきまで あんないして いただきました。",
+          "rom": "Ee. Nihon e kita toki, eki made annai shite itadakimashita.",
+          "my": "ဟုတ်ကဲ့။ ဂျပန်ကို ရောက်တုန်းကလည်း ဘူတာအထိ လိုက်လံညွှန်ပြပေးခဲ့ပါသေးတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "くれます -> くださいます / もらいます -> いただきます သည် မိမိထက် ရာထူး/အသက်ကြီးသူများအတွက် သုံးသော ယဉ်ကျေးသည့်ပုံစံ ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -4157,44 +4413,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第42課 会話 (〜ために・〜のに（目的・用途）)",
-      "titleRd": "",
-      "titleRom": "Lesson 42 Conversation",
-      "titleMy": "သင်ခန်းစာ 42 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 42",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "自分の 店を 持つ ために",
+      "titleRd": "じぶんの みせを もつ ために",
+      "titleRom": "Jibun no mise o motsu tame ni",
+      "titleMy": "ကိုယ်ပိုင်ဆိုင် ဖွင့်နိုင်ဖို့အတွက်",
+      "settingMy": "အနာဂတ် ရည်မှန်းချက်အတွက် ပိုက်ဆံစုနေပုံအကြောင်း စကားပြောခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "Mike Miller"
         },
         {
-          "name": "B",
+          "name": "タワポン",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "သူငယ်ချင်း"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "自分の店を持つために、貯金しています。",
-          "rd": "自分の店を持つために、貯金しています。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "タワポンさんは 毎月 たくさん 貯金して いますね。",
+          "rd": "たわぽんさんは まいつき たくさん ちょきんして いますね。",
+          "rom": "Tawapon-san wa maitsuki takusan chokin shite imasu ne.",
+          "my": "ထဝါဖွန်းစံက လတိုင်း ပိုက်ဆံ အများကြီး စုနေတာပဲနော်။"
         },
         {
-          "speaker": "B",
+          "speaker": "タワポン",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "ええ。将来 自分の 店を 持つ ために、頑張って います。",
+          "rd": "ええ。しょうらい じぶんの みせを もつ ために、がんばって います。",
+          "rom": "Ee. Shourai jibun no mise o motsu tame ni, ganbatte imasu.",
+          "my": "ဟုတ်ကဲ့။ အနာဂတ်မှာ ကိုယ်ပိုင်ဆိုင် ဖွင့်နိုင်ဖို့အတွက် ကြိုးစားနေတာပါ။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "店を 開くのに、どのくらい お金が かかりますか。",
+          "rd": "みせを ひらくのに、どのくらい おかねが かかりますか。",
+          "rom": "Mise o hiraku no ni, dono kurai okane ga kakarimasu ka.",
+          "my": "ဆိုင်ဖွင့်ဖို့အတွက် ပိုက်ဆံ ဘယ်လောက်လောက် ကုန်ကျမလဲ။"
+        },
+        {
+          "speaker": "タワポン",
+          "role": "B",
+          "jp": "かなり かかりますが、健康の ためにも しっかり 働きます。",
+          "rd": "かなり かかりますが、けんこうの ためにも しっかり はたらきます。",
+          "rom": "Kanari kakarimasu ga, kenkou no tame ni mo shikkari hatarakimasu.",
+          "my": "အတော်လေး ကုန်ကျပေမဲ့ ကျန်းမာရေးအတွက်ပါ ဂရုစိုက်ရင်း သေချာ အလုပ်လုပ်သွားမှာပါ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜ために သည် ရည်မှန်းချက်ကို ဖော်ပြပြီး、〜のに သည် ကုန်ကျစရိတ်/အချိန်/အသုံးဝင်မှု ဖော်ပြရာတွင် သုံးသည်။"
+      ]
     },
     "grammar": [
       {
@@ -4382,44 +4654,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第43課 会話 (〜そうです（様態）・〜てきます)",
-      "titleRd": "",
-      "titleRom": "Lesson 43 Conversation",
-      "titleMy": "သင်ခန်းစာ 43 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 43",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "今にも 雨が 降りそうです",
+      "titleRd": "いまにも あめが ふりそうです",
+      "titleRom": "Ima ni mo ame ga furisou desu",
+      "titleMy": "မကြာခင် မိုးရွာတော့မယ့်ပုံပဲ",
+      "settingMy": "ရာသီဥတု အခြေအနေ ခန့်မှန်းပြီး ဈေးဝယ်ထွက်ရန် ပြင်ဆင်ခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "木村",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "မိတ်ဆွေ"
         },
         {
-          "name": "B",
+          "name": "マリア",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "မာရီယာ"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "木村",
           "role": "A",
-          "jp": "雨が降りそうです。",
-          "rd": "雨が降りそうです。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "空が 暗く なりましたね。今にも 雨が 降りそうです。",
+          "rd": "そらが くらく なりましたね。いまにも あめが ふりそうです。",
+          "rom": "Sora ga kuraku narimashita ne. Ima ni mo ame ga furisou desu.",
+          "my": "ကောင်းကင်ကြီး မည်းမှောင်လာပြီနော်။ မကြာခင် မိုးရွာတော့မယ့်ပုံပဲ။"
         },
         {
-          "speaker": "B",
+          "speaker": "マリア",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "本当ですね。洗濯物を 取り込んで きます。",
+          "rd": "ほんとうですね。せんたくものを とりこんで きます。",
+          "rom": "Hontou desu ne. Sentakumono o torikonde kimasu.",
+          "my": "ဟုတ်တယ်နော်။ လှန်းထားတဲ့ အဝတ်တွေ သွားသိမ်းလိုက်ဦးမယ်။"
+        },
+        {
+          "speaker": "木村",
+          "role": "A",
+          "jp": "それから、スーパーで 牛乳を 買って 来て くれませんか。",
+          "rd": "それから、すーぱーで ぎゅうにゅうを かって きて くれませんか。",
+          "rom": "Sorekara, suupaa de gyuunyuu o katte kite kuremasen ka.",
+          "my": "ပြီးတော့ စူပါမားကတ်မှာ နွားနို့ ဝယ်ပြီး ပြန်လာပေးနိုင်မလား။"
+        },
+        {
+          "speaker": "マリア",
+          "role": "B",
+          "jp": "わかりました。傘を 持って、ちょっと 出かけて きます。",
+          "rd": "わかりました。かさを もって、ちょっと でかけて きます。",
+          "rom": "Wakarimashita. Kasa o motte, chotto dekakete kimasu.",
+          "my": "နားလည်ပါပြီ။ ထီးယူပြီး ခဏ အပြင်သွားလိုက်ဦးမယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "Vます stem + そうです (ပုံပေါ်သည်) နှင့် Vて きます (သွားလုပ်ပြီး ပြန်လာမယ်) တွဲဖက်အသုံး ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -4590,44 +4878,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第44課 会話 (〜すぎます・〜やすい／にくい)",
-      "titleRd": "",
-      "titleRom": "Lesson 44 Conversation",
-      "titleMy": "သင်ခန်းစာ 44 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 44",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "部屋を きれいに しましょう",
+      "titleRd": "へやを きれいに しましょう",
+      "titleRom": "Heya o kirei ni shimashou",
+      "titleMy": "အခန်းကို သန့်ရှင်းအောင် လုပ်ကြစို့",
+      "settingMy": "ဈေးဝယ်စဉ် ပစ္စည်းအရည်အသွေးနှင့် အရွယ်အစား ရွေးချယ်နေခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "マリア",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ဈေးဝယ်သူ"
         },
         {
-          "name": "B",
+          "name": "店員",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "ဆိုင်ဝန်ထမ်း"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "マリア",
           "role": "A",
-          "jp": "きのうの晩お酒を飲みすぎました。",
-          "rd": "きのうの晩お酒を飲みすぎました。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "すみません、この セーターは 少し 大きすぎます。小さいのは ありますか。",
+          "rd": "すみません、この せーたーは すこし おおきすぎます。ちいさいのは ありますか。",
+          "rom": "Sumimasen, kono seetaa wa sukoshi ookisugimasu. Chiisai no wa arimasu ka.",
+          "my": "တစ်ဆိတ်လောက်ရှင်၊ ဒီဆွယ်တာက နည်းနည်း ကြီးလွန်းနေတယ်။ ပိုသေးတာ ရှိပါသလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "店員",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "はい、こちらを どうぞ。白い シャツより よごれにくいですよ。",
+          "rd": "はい、こちらを どうぞ。しろい しゃつより よごれにくいですよ。",
+          "rom": "Hai, kochira o douzo. Shiroi shatsu yori yogorenikui desu yo.",
+          "my": "ဟုတ်ကဲ့၊ ဒီဘက်ကဟာ ကြည့်ပါရှင်။ အဖြူရှပ်အင်္ကျီထက် စွန်းထင်းဖို့ ခက်ပါတယ်။"
+        },
+        {
+          "speaker": "マリア",
+          "role": "A",
+          "jp": "ポケットも 使いやすそうですね。色も きれいです。",
+          "rd": "ぽけっとも つかいやすそうですね。いろも きれいです。",
+          "rom": "Poketto mo tsukaiyasusou desu ne. Iro mo kirei desu.",
+          "my": "အိတ်ကပ်လည်း သုံးရလွယ်မယ့်ပုံပဲနော်။ အရောင်လည်း လှတယ်။"
+        },
+        {
+          "speaker": "店員",
+          "role": "B",
+          "jp": "ありがとうございます。どちらに なさいますか。……じゃ、青いのに します。",
+          "rd": "ありがとうございます。どちらに なさいますか。……じゃ、あおいのに します。",
+          "rom": "Arigatou gozaimasu. Dochira ni nasaimasu ka. ……Ja, aoi no ni shimasu.",
+          "my": "ကျေးဇူးတင်ပါတယ်။ ဘယ်တစ်ခု ယူမလဲရှင်။ ……ဒါဆို အပြာရောင်ကို ယူပါမယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜すぎます (လွန်းသည်)、〜やすい (လွယ်သည်)、〜にくい (ခက်သည်) နှင့် 〜に します (ရွေးချယ်သည်) တို့ကို လက်တွေ့သုံးပြထားသည်။"
+      ]
     },
     "grammar": [
       {
@@ -4824,44 +5128,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第45課 会話 (〜場合は・〜のに（逆接）)",
-      "titleRd": "",
-      "titleRom": "Lesson 45 Conversation",
-      "titleMy": "သင်ခန်းစာ 45 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 45",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "火事や 地震の 場合は",
+      "titleRd": "かじや じしんの ばあいは",
+      "titleRom": "Kaji ya jishin no baai wa",
+      "titleMy": "မီးဘေးနှင့် ငလျင် ဖြစ်ပွားတဲ့အခါ",
+      "settingMy": "အရေးပေါ် အခြေအနေ စည်းကမ်းချက်နှင့် ရုံးချိန် နောက်ကျမှုအကြောင်း ပြောဆိုခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ဝန်ထမ်း"
         },
         {
-          "name": "B",
+          "name": "山田",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "မန်နေဂျာ"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "会議に間に合わない場合は、連絡してください。",
-          "rd": "会議に間に合わない場合は、連絡してください。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "もし 会社に 間に合わない 場合は、どう したら いいですか。",
+          "rd": "もし かいしゃに まにあわない ばあいは、どう したら いいですか。",
+          "rom": "Moshi kaisha ni maniawanai baai wa, dou shitara ii desu ka.",
+          "my": "အကယ်၍ ရုံးချိန် မမီနိုင်တဲ့ အခြေအနေဆိုရင် ဘယ်လိုလုပ်ရမလဲခင်ဗျာ။"
         },
         {
-          "speaker": "B",
+          "speaker": "山田",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "その 場合は、すぐ 電話で 連絡して ください。",
+          "rd": "その ばあいは、すぐ でんわで れんらくして ください。",
+          "rom": "Sono baai wa, sugu denwa de renraku shite kudasai.",
+          "my": "အဲဒီအခြေအနေဆိုရင် ချက်ချင်း ဖုန်းဆက် အကြောင်းကြားပါ။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "わかりました。火事や 地震の 場合は エレベーターを 使わないんですね。",
+          "rd": "わかりました。かじや じしんの ばあいは えれべーたーを つかわないんですね。",
+          "rom": "Wakarimashita. Kaji ya jishin no baai wa erebeetaa o tsukawanai n desu ne.",
+          "my": "နားလည်ပါပြီ။ မီးလောင်တာနဲ့ ငလျင်လှုပ်တဲ့အခါ ဓာတ်လှေကား မသုံးရဘူး မဟုတ်လား။"
+        },
+        {
+          "speaker": "山田",
+          "role": "B",
+          "jp": "ええ。あと、きのう 約束したのに、彼は 来ませんでしたよ。連絡を 忘れずに。",
+          "rd": "ええ。あと、きのう やくそくしたのに、かれは きませんでしたよ。れんらくを わすれずに。",
+          "rom": "Ee. Ato, kinou yakusoku shita no ni, kare wa kimasen deshita yo. Renraku o wasurezu ni.",
+          "my": "ဟုတ်တယ်။ ပြီးတော့ မနေ့က ချိန်းထားရဲ့သားနဲ့ သူ မလာခဲ့ဘူးလေ။ အကြောင်းကြားဖို့ မမေ့ပါနဲ့။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜場合は (အခြေအနေဖြစ်ရင်) နှင့် 〜のに (……ရဲ့သားနဲ့) တို့ကို သုံးစွဲပုံ ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -5054,44 +5374,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第46課 会話 (ところ・〜ばかりです・〜はずです)",
-      "titleRd": "",
-      "titleRom": "Lesson 46 Conversation",
-      "titleMy": "သင်ခန်းစာ 46 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 46",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "ちょうど 今 届いた ところです",
+      "titleRd": "ちょうど いま とどいた ところです",
+      "titleRom": "Choudo ima todoita tokoro desu",
+      "titleMy": "အခုလေးတင် ရောက်ရှိလာခါစပါ",
+      "settingMy": "ရုံးတွင် ပစ္စည်းပို့ဆောင်မှုနှင့် နေ့လယ်စာ အခြေအနေ မေးမြန်းခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "佐藤",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ဝန်ထမ်း"
         },
         {
-          "name": "B",
+          "name": "ミラー",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "Mike Miller"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "佐藤",
           "role": "A",
-          "jp": "今、出るところです。",
-          "rd": "今、出るところです。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "ミラーさん、昼ご飯は もう 食べましたか。",
+          "rd": "みらーさん、ひるごはんは もう たべましたか。",
+          "rom": "Miraa-san, hirugohan wa mou tabemashita ka.",
+          "my": "မေလာစံ၊ နေ့လယ်စာ စားပြီးသွားပြီလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "ミラー",
           "role": "B",
-          "jp": "いいえ、これから食べるところです。",
-          "rd": "いいえ、これから食べるところです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "いいえ、これから 食べる ところです。荷物なら たった今 届いた ところですよ。",
+          "rd": "いいえ、これから たべる ところです。にもつなら たったいま とどいた ところですよ。",
+          "rom": "Iie, kore kara taberu tokoro desu. Nimotsu nara tatta ima todoita tokoro desu yo.",
+          "my": "ဟင့်အင်း၊ အခုမှ စားတော့မလို့ပါ။ ပါဆယ်ထုပ်ကတော့ အခုလေးတင် ရောက်လာခါစပါ။"
+        },
+        {
+          "speaker": "佐藤",
+          "role": "A",
+          "jp": "そうですか。新人の 木村さんは 先週 入った ばかりですよね。",
+          "rd": "そうですか。しんじんの きむらさんは せんしゅう はいった ばかりですよね。",
+          "rom": "Sou desu ka. Shinjin no Kimura-san wa senshuu haitta bakari desu yo ne.",
+          "my": "ဟုတ်လား။ လူသစ် ခိမုရာစံက ပြီးခဲ့တဲ့အပတ်ကမှ အလုပ်ဝင်ခါစပဲ ရှိသေးတယ်နော်။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "B",
+          "jp": "ええ。でも、もう すぐ 来る はずですよ。さっき 電話が ありましたから。",
+          "rd": "ええ。でも、もう すぐ くる はずですよ。さっき でんわが ありましたから。",
+          "rom": "Ee. Demo, mou sugu kuru hazu desu yo. Sakki denwa ga arimashita kara.",
+          "my": "ဟုတ်ကဲ့။ ဒါပေမဲ့ မကြာခင် ရောက်လာမှာ သေချာပါတယ်။ ခုနက ဖုန်းဆက်ထားလို့ပါ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "〜るところ (အခုစတော့မည်) / 〜たばかり (ပြီးခဲ့သည်မှာ မကြာသေး) / 〜はずです (သေချာသည်) ခွဲခြားသုံးပုံ ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -5288,44 +5624,60 @@ export const LESSON_CONTENT_N4 = {
     ],
     "reibun": [],
     "kaiwa": {
-      "title": "第47課 会話 (〜そうです（伝聞）・〜ようです（推量）)",
-      "titleRd": "",
-      "titleRom": "Lesson 47 Conversation",
-      "titleMy": "သင်ခန်းစာ 47 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 47",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "天気予報に よると",
+      "titleRd": "てんきよほうに よると",
+      "titleRom": "Tenki-yohou ni yoru to",
+      "titleMy": "မိုးလေဝသ ခန့်မှန်းချက်အရ",
+      "settingMy": "သတင်းနှင့် ပတ်ဝန်းကျင် အခြေအနေအပေါ် ပြန်ပြောခြင်းနှင့် သုံးသပ်ခန့်မှန်းခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "山本",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "မိတ်ဆွေ"
         },
         {
-          "name": "B",
+          "name": "山田",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "မိတ်ဆွေ"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "山本",
           "role": "A",
-          "jp": "クララさんは子どものとき、フランスに住んでいたそうです。",
-          "rd": "クララさんは子どものとき、フランスに住んでいたそうです。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "天気予報に よると、明日は 急に 寒く なるそうですよ。",
+          "rd": "てんきよほうに よると、あしたは きゅうに さむく なるそうですよ。",
+          "rom": "Tenki-yohou ni yoru to, ashita wa kyuu ni samuku naru sou desu yo.",
+          "my": "မိုးလေဝသ ခန့်မှန်းချက်အရ မနက်ဖြန် ရုတ်တရက် အေးလာမယ်တဲ့။"
         },
         {
-          "speaker": "B",
+          "speaker": "山田",
           "role": "B",
-          "jp": "はい、どうぞ。",
-          "rd": "はい、どうぞ。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "そうですね。外で 人が 大勢 集まって いますね。何か 事故の ようです。",
+          "rd": "そうですね。そとで ひとが おおぜい あつまって いますね。なにか じこの ようです。",
+          "rom": "Sou desu ne. Soto de hito ga oozei atsumatte imasu ne. Nanika jiko no you desu.",
+          "my": "ဟုတ်တယ်နော်။ အပြင်မှာ လူတွေ အများကြီး စုဝေးနေကြတယ်။ တစ်ခုခု မတော်တဆမှု ဖြစ်တယ်နဲ့ တူတယ်။"
+        },
+        {
+          "speaker": "山本",
+          "role": "A",
+          "jp": "ミラーさんは 今日 いそがしいようですか。",
+          "rd": "みらーさんは きょう いそがしいようですか。",
+          "rom": "Miraa-san wa kyou isogashii you desu ka.",
+          "my": "မေလာစံ ဒီနေ့ အလုပ်ရှုပ်နေတယ်နဲ့ တူလား။"
+        },
+        {
+          "speaker": "山田",
+          "role": "B",
+          "jp": "ええ、来週から 東京へ 出張するそうです。",
+          "rd": "ええ、らいしゅうから とうきょうへ しゅっちょうするそうです。",
+          "rom": "Ee, raishuu kara Toukyou e shucchou suru sou desu.",
+          "my": "ဟုတ်ကဲ့၊ နောက်အပတ်ကစပြီး တိုကျိုကို အလုပ်ခရီး ထွက်မယ်လို့ ကြားတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "Plain Form + そうです သည် ကြားစကား (Hearsay) ဖြစ်ပြီး、ようです သည် အချက်အလက်အပေါ် သုံးသပ်ခန့်မှန်းချက် ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -5493,44 +5845,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第48課 会話 (使役形（しえきけい・Causative）)",
-      "titleRd": "",
-      "titleRom": "Lesson 48 Conversation",
-      "titleMy": "သင်ခန်းစာ 48 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 48",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "早退させて いただけませんか",
+      "titleRd": "そうたいさせて いただけませんか",
+      "titleRom": "Soutai sasete itadakemasen ka",
+      "titleMy": "စောစော ပြန်ခွင့်ပေးနိုင်မလား",
+      "settingMy": "အရေးပေါ်ကိစ္စကြောင့် ဌာနမှူးထံမှ ရုံးစောပြန်ခွင့် တောင်းခံခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "木村",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ဝန်ထမ်း"
         },
         {
-          "name": "B",
+          "name": "部長",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "ဌာနမှူး"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "木村",
           "role": "A",
-          "jp": "私は娘を自由に遊ばせました。",
-          "rd": "私は娘を自由に遊ばせました。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "部長、すみません。友達の 結婚式が あるので、今日 4時に 早退させて いただけませんか。",
+          "rd": "ぶちょう、すみません。ともだちの けっこんしきが あるので、きょう よじに そうたいさせて いただけませんか。",
+          "rom": "Buchou, sumimasen. Tomodachi no kekkonshiki ga aru node, kyou yoji ni soutai sasete itadakemasen ka.",
+          "my": "ဌာနမှူးရှင်၊ အားနာပါတယ်။ သူငယ်ချင်း မင်္ဂလာဆောင် ရှိလို့ ဒီနေ့ ၄ နာရီ စောစော ပြန်ခွင့်ပေးနိုင်မလားရှင်။"
         },
         {
-          "speaker": "B",
+          "speaker": "部長",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "いいですよ。今日の 資料は 後輩に 手伝わせたら どうですか。",
+          "rd": "いいですよ。きょうの しりょうは こうはいに てつだわせたら どうですか。",
+          "rom": "Ii desu yo. Kyou no shiryou wa kouhai ni tetsudawasetara dou desu ka.",
+          "my": "ရပါတယ်။ ဒီနေ့ စာရွက်စာတမ်းတွေကို ဂျူနီယာကို ကူညီခိုင်းလိုက်ရင် ကောင်းမယ်။"
+        },
+        {
+          "speaker": "木村",
+          "role": "A",
+          "jp": "ありがとうございます。では、佐藤さんに メールの 返信を 頼んで いきます。",
+          "rd": "ありがとうございます。では、さとうさんに めーるの へんしんを たのんで いきます。",
+          "rom": "Arigatou gozaimasu. Dewa, Satou-san ni meeru no henshin o tanonde ikimasu.",
+          "my": "ကျေးဇူးတင်ပါတယ်။ ဒါဆို ဆာတိုးစံကို အီးမေးလ်ပြန်ဖို့ အပ်ထားခဲ့ပါမယ်။"
+        },
+        {
+          "speaker": "部長",
+          "role": "B",
+          "jp": "はい、気をつけて 行って きて ください。",
+          "rd": "はい、きをつけて いって きて ください。",
+          "rom": "Hai, ki o tsukete itte kite kudasai.",
+          "my": "ကောင်းပါပြီ၊ ဂရုစိုက်ပြီး သွားလာခဲ့ပါ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "使役て いただけませんか သည် \"……လုပ်ခွင့် ပြုပေးနိုင်မလား\" ဟု ယဉ်ကျေးစွာ ခွင့်တောင်းခြင်း ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {
@@ -5780,44 +6148,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第49課 会話 (尊敬語（そんけいご・Honorific）)",
-      "titleRd": "",
-      "titleRom": "Lesson 49 Conversation",
-      "titleMy": "သင်ခန်းစာ 49 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 49",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "社長は どちらに いらっしゃいますか",
+      "titleRd": "しゃちょうは どちらに いらっしゃいますか",
+      "titleRom": "Shachou wa dochira ni irasshaimasu ka",
+      "titleMy": "ဥက္ကဋ္ဌကြီး ဘယ်မှာ ရှိပါသလဲ",
+      "settingMy": "ဧည့်သည်နှင့် ရုံးဝန်ထမ်းအကြား ရိုသေလေးစားသော 尊敬語 ဖြင့် စကားပြောဆိုခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "受付",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "ဧည့်ကြိုဝန်ထမ်း"
         },
         {
-          "name": "B",
+          "name": "ミラー",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "Mike Miller"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "中村さんは7時に来られます。",
-          "rd": "中村さんは7時に来られます。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "すみません、社長は もう お帰りに なりましたか。",
+          "rd": "すみません、しゃちょうは もう おかえりに なりましたか。",
+          "rom": "Sumimasen, shachou wa mou okaeri ni narimashita ka.",
+          "my": "တစ်ဆိတ်လောက်ခင်ဗျာ၊ ဥက္ကဋ္ဌကြီး ပြန်သွားပါပြီလား။"
         },
         {
-          "speaker": "B",
+          "speaker": "受付",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "いいえ、まだ 会議室に いらっしゃいます。どうぞ こちらへ お入り ください。",
+          "rd": "いいえ、まだ かいぎしつに いらっしゃいます。どうぞ こちらへ おはいり ください。",
+          "rom": "Iie, mada kaigishitsu ni irasshaimasu. Douzo kochira e ohairi kudasai.",
+          "my": "မပြန်သေးပါဘူးရှင်၊ အစည်းအဝေးခန်းထဲမှာ ရှိပါသေးတယ်။ ကျေးဇူးပြု၍ ဒီဘက်ကို ဝင်ပါ။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "ありがとう ございます。先生も ご一緒ですか。",
+          "rd": "ありがとう ございます。せんせいも ごいっしょですか。",
+          "rom": "Arigatou gozaimasu. Sensei mo goissho desu ka.",
+          "my": "ကျေးဇူးတင်ပါတယ်။ ဆရာလည်း အတူ ရှိနေပါသလား။"
+        },
+        {
+          "speaker": "受付",
+          "role": "B",
+          "jp": "はい。今 資料を ごらんに なって おります。",
+          "rd": "はい。いま しりょうを ごらんに なって おります。",
+          "rom": "Hai. Ima shiryou o goran ni natte orimasu.",
+          "my": "ဟုတ်ကဲ့။ အခု စာရွက်စာတမ်းတွေကို ကြည့်ရှုနေတော်မူပါတယ်။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "尊敬語 (いらっしゃいます・お帰りになります・ごらんになります) ကို ကိုယ့်ထက် အသက်/ရာထူးကြီးသူ၏ လုပ်ဆောင်ချက်အတွက် သုံးသည်။"
+      ]
     },
     "grammar": [
       {
@@ -6073,44 +6457,60 @@ export const LESSON_CONTENT_N4 = {
       }
     ],
     "kaiwa": {
-      "title": "第50課 会話 (謙譲語（けんじょうご・Humble）)",
-      "titleRd": "",
-      "titleRom": "Lesson 50 Conversation",
-      "titleMy": "သင်ခန်းစာ 50 လက်တွေ့ပြောဆိုခန်း",
-      "cd": "CD 2",
-      "page": "Shokyu 2 Lesson 50",
-      "settingMy": "တိုကျို၊ ဂျပန်နိုင်ငံ",
+      "title": "心から 感謝いたします",
+      "titleRd": "こころから かんしゃいたします",
+      "titleRom": "Kokoro kara kansha itashimasu",
+      "titleMy": "စိတ်ရင်းအမှန်ဖြင့် ကျေးဇူးတင်ရှိပါသည်",
+      "settingMy": "သင်တန်း/စီမံကိန်း ပြီးဆုံးချိန်တွင် မိမိကိုယ်ကို နှိမ့်ချသော 謙譲語 ဖြင့် နှုတ်ဆက်စကားပြောခြင်း",
       "characters": [
         {
-          "name": "A",
+          "name": "ミラー",
           "role": "A",
-          "note": "စကားပြောဆိုသူ A"
+          "note": "Mike Miller"
         },
         {
-          "name": "B",
+          "name": "部長",
           "role": "B",
-          "note": "စကားပြောဆိုသူ B"
+          "note": "ဌာနမှူး"
         }
       ],
       "lines": [
         {
-          "speaker": "A",
+          "speaker": "ミラー",
           "role": "A",
-          "jp": "きょうの予定をご説明します。",
-          "rd": "きょうの予定をご説明します。",
-          "rom": "",
-          "my": "ဆောရီးခင်ဗျာ။"
+          "jp": "今度 大阪の 本社へ 転勤することに なりました。明日 参ります。",
+          "rd": "こんど おおさかの ほんしゃへ てんきんすることに なりました。あした まいります。",
+          "rom": "Kondo Oosaka no honsha e tenkin suru koto ni narimashita. Ashita mairimasu.",
+          "my": "အခု အိုဆာကာ ရုံးချုပ်သို့ ပြောင်းရွှေ့ရတော့မှာပါ။ မနက်ဖြန် သွားပါတော့မယ်ခင်ဗျာ။"
         },
         {
-          "speaker": "B",
+          "speaker": "部長",
           "role": "B",
-          "jp": "はい、そうです。",
-          "rd": "はい、そうです。",
-          "rom": "",
-          "my": "ဟုတ်ကဲ့၊ ပြောပါခင်ဗျာ။"
+          "jp": "そうですか。新しい 職場でも 頑張って ください。",
+          "rd": "そうですか。あたらしい しょくばでも がんばって ください。",
+          "rom": "Sou desu ka. Atarashii shokuba demo ganbatte kudasai.",
+          "my": "ဟုတ်လား။ အလုပ်နေရာအသစ်မှာလည်း ကြိုးစားပါနော်။"
+        },
+        {
+          "speaker": "ミラー",
+          "role": "A",
+          "jp": "はい、いろいろ お世話に なりました。東京へ 来られた ときは、ぜひ お目に かかりたいです。",
+          "rd": "はい、いろいろ おせわに なりました。とうきょうへ こられた ときは、ぜひ おめに かかりたいです。",
+          "rom": "Hai, iroiro osewa ni narimashita. Toukyou e korareta toki wa, zehi omeni kakaritai desu.",
+          "my": "ဟုတ်ကဲ့၊ အစစအရာရာ ကျေးဇူးတင်ရှိပါတယ်။ တိုကျိုကို ကြွလာတဲ့အခါကျရင် မဖြစ်မနေ တွေ့ဆုံချင်ပါသေးတယ်ခင်ဗျာ။"
+        },
+        {
+          "speaker": "部長",
+          "role": "B",
+          "jp": "こちらこそ。ご家族の 皆様にも よろしく お伝え ください。",
+          "rd": "こちらこそ。ごかぞくの みなさまにも よろしく おつたえ ください。",
+          "rom": "Kochira koso. Gokazoku no minasama ni mo yoroshiku otsutae kudasai.",
+          "my": "ကျွန်တော်ကလည်း အတူတူပါပဲ။ မိသားစုဝင်များကိုလည်း နှုတ်ဆက်ကြောင်း ပြောပေးပါ။"
         }
       ],
-      "culturalNotes": []
+      "culturalNotes": [
+        "謙譲語 (参ります・お目にかかります・いたします) သည် မိမိကိုယ်ကို နှိမ့်ချ၍ တစ်ဖက်လူအား လေးစားမှုပြသည့် အသုံးအနှုန်း ဖြစ်သည်။"
+      ]
     },
     "grammar": [
       {

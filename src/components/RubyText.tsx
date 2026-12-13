@@ -30,7 +30,7 @@ function tokenizeText(text: string, allowDigitPrefix: boolean) {
   const tokens: Array<{ isKanji: boolean; text: string; hira?: string }> = [];
   let pos = 0;
   const kanjiDigitRe = allowDigitPrefix
-    ? /^(?:[0-9０-９]+(?:[,、]\s*[0-9０-９]+)*\s*)?[\u4e00-\u9faf々ヶヵ]+/
+    ? /^(?:(?:[0-9０-９]+(?:[,、，]\s*[0-9０-９]+)*\s*)?[\u4e00-\u9faf々ヶヵ]+(?:[0-9０-９]+[\u4e00-\u9faf々ヶヵ]*)*|[0-9０-９]+(?:[,、，]\s*[0-9０-９]+)*)/
     : KANJI_SEQ_RE;
   const litStopRe = allowDigitPrefix
     ? /^[^\u4e00-\u9faf々ヶヵ0-9０-９]+/
@@ -40,7 +40,11 @@ function tokenizeText(text: string, allowDigitPrefix: boolean) {
     const rest = text.slice(pos);
     const kanjiMatch = rest.match(kanjiDigitRe);
     if (kanjiMatch) {
-      tokens.push({ isKanji: true, text: kanjiMatch[0] });
+      if (tokens.length > 0 && tokens[tokens.length - 1].isKanji) {
+        tokens[tokens.length - 1].text += kanjiMatch[0];
+      } else {
+        tokens.push({ isKanji: true, text: kanjiMatch[0] });
+      }
       pos += kanjiMatch[0].length;
     } else {
       const litMatch = rest.match(litStopRe);

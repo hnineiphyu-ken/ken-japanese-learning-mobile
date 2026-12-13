@@ -197,6 +197,11 @@ export function normalizeReferenceNotes(rawList: any[] | undefined): NormalizedR
 
 export function normalizeKaiwa(raw: any): NormalizedKaiwa | null {
   if (!raw || !Array.isArray(raw.lines)) return null;
+  const speakerOrder: string[] = [];
+  raw.lines.forEach((ln: any) => {
+    const sp = String(ln?.speaker || ln?.role || '');
+    if (sp && !speakerOrder.includes(sp)) speakerOrder.push(sp);
+  });
   return {
     title: String(raw.title || ''),
     titleMy: raw.titleMy ? String(raw.titleMy) : undefined,
@@ -204,14 +209,20 @@ export function normalizeKaiwa(raw: any): NormalizedKaiwa | null {
     page: raw.page,
     setting: raw.settingMy || raw.setting || raw.situationMy || raw.situation || undefined,
     characters: Array.isArray(raw.characters) ? raw.characters : [],
-    lines: raw.lines.map((line: any) => ({
-      role: line?.role ? String(line.role) : undefined,
-      speaker: String(line?.speaker || line?.role || ''),
-      jp: String(line?.jp || ''),
-      rd: line?.rd ? String(line.rd) : undefined,
-      rom: line?.rom ? String(line.rom) : undefined,
-      my: String(line?.my || ''),
-    })),
+    lines: raw.lines.map((line: any) => {
+      const speaker = String(line?.speaker || line?.role || '');
+      const role = line?.role
+        ? String(line.role)
+        : ['A', 'B', 'C', 'D'][Math.max(0, speakerOrder.indexOf(speaker)) % 4];
+      return {
+        role,
+        speaker,
+        jp: String(line?.jp || line?.line || ''),
+        rd: (line?.rd || line?.lineRd) ? String(line?.rd || line?.lineRd) : undefined,
+        rom: (line?.rom || line?.lineRom) ? String(line?.rom || line?.lineRom) : undefined,
+        my: String(line?.my || line?.lineMy || ''),
+      };
+    }),
     culturalNotes: Array.isArray(raw.culturalNotes) ? raw.culturalNotes.map(String) : [],
   };
 }

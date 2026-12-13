@@ -191,9 +191,10 @@ export default function LessonDetailScreen() {
       <View className="bg-white border-b border-lineSoft px-4 pt-3 pb-2.5 gap-2.5">
         <View className="flex-row items-start justify-between gap-2">
           <View className="flex-1">
-            <Text className="text-ink font-black text-base">
-              {meta.t} · {meta.jp}
-            </Text>
+            <View className="flex-row flex-wrap items-center gap-1.5">
+              <Text className="text-ink font-black text-base">{meta.t} ·</Text>
+              <RubyText text={meta.jp} fontSize={16} rubySize={10} />
+            </View>
             <Text className="text-muted text-xs mt-0.5 leading-4">
               {meta.d}
             </Text>
@@ -223,24 +224,27 @@ export default function LessonDetailScreen() {
 
         {/* Lesson Prev/Next + Quick Quiz */}
         <View className="flex-row items-center justify-between gap-2">
-          <View className="flex-row items-center gap-1.5">
+          <View className="flex-row items-center rounded-xl border border-primary/25 bg-white overflow-hidden">
             <Pressable
               disabled={lessonNum <= 1}
               onPress={() => goToLesson(lessonNum - 1)}
-              className={`px-2.5 py-1.5 rounded-lg border border-line ${
-                lessonNum <= 1 ? 'opacity-40' : 'bg-subtle'
-              }`}
+              className={`px-2.5 py-1.5 ${lessonNum <= 1 ? 'opacity-35' : 'bg-subtle'}`}
+              accessibilityLabel="Previous lesson"
             >
-              <Text className="text-ink text-xs font-bold">◀ L{Math.max(1, lessonNum - 1)}</Text>
+              <Text className="text-ink text-xs font-black">◀</Text>
             </Pressable>
+            <View className="px-3 py-1.5 bg-primary/10 border-x border-primary/20">
+              <Text className="text-primary text-xs font-black">
+                Lesson {lessonNum} / 25
+              </Text>
+            </View>
             <Pressable
               disabled={lessonNum >= 25}
               onPress={() => goToLesson(lessonNum + 1)}
-              className={`px-2.5 py-1.5 rounded-lg border border-line ${
-                lessonNum >= 25 ? 'opacity-40' : 'bg-subtle'
-              }`}
+              className={`px-2.5 py-1.5 ${lessonNum >= 25 ? 'opacity-35' : 'bg-subtle'}`}
+              accessibilityLabel="Next lesson"
             >
-              <Text className="text-ink text-xs font-bold">L{Math.min(25, lessonNum + 1)} ▶</Text>
+              <Text className="text-ink text-xs font-black">▶</Text>
             </Pressable>
           </View>
 
@@ -331,14 +335,7 @@ export default function LessonDetailScreen() {
                         {idx + 1}.
                       </Text>
                       <View className="flex-1">
-                        <Text className="text-ink font-black text-lg">
-                          {w.jp}
-                        </Text>
-                        {w.rd && w.rd !== w.jp ? (
-                          <Text className="text-inkSecondary text-xs font-bold mt-0.5">
-                            {w.rd}
-                          </Text>
-                        ) : null}
+                        <RubyText text={w.jp} reading={w.rd} fontSize={18} rubySize={10.5} />
                         {showRomaji && w.rom ? (
                           <Text className="text-primary text-xs font-semibold mt-0.5">
                             {w.rom}

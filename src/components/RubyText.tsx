@@ -2,12 +2,16 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { KANJI_RUBY_MAP } from '../data/kanjiRubyMap';
 
-const HAS_KANJI_RE = /[\u4e00-\u9faf々]/;
+const KANJI_SEQ_RE = /^[\u4e00-\u9faf々ヶヵ]+/;
+const LIT_SEQ_RE = /^[^\u4e00-\u9faf々ヶヵ]+/;
+const HAS_KANJI_RE = /[\u4e00-\u9faf々ヶヵ]/;
 
-function kataToHira(str: string): string {
-  return str.replace(/[\u30a1-\u30f6]/g, (ch) =>
-    String.fromCharCode(ch.charCodeAt(0) - 0x60)
-  );
+function normLit(str: string): string {
+  return str
+    .replace(/[\u30a1-\u30f6]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    )
+    .replace(/\uff5e/g, '\u301c');
 }
 
 function escapeRegExp(str: string): string {
@@ -22,52 +26,91 @@ type RubyPart =
   | { type: 'text'; text: string }
   | { type: 'ruby'; base: string; ruby: string };
 
-function alignSegments(text: string, reading: string): RubyPart[] | null {
-  if (!text || !reading || /[\/／]/.test(reading)) return null;
-  const normReading = kataToHira(reading);
-
+function tokenizeText(text: string, allowDigitPrefix: boolean) {
   const tokens: Array<{ isKanji: boolean; text: string; hira?: string }> = [];
   let pos = 0;
+  const kanjiDigitRe = allowDigitPrefix
+    ? /^(?:[0-9０-９]+(?:[,、]\s*[0-9０-９]+)*\s*)?[\u4e00-\u9faf々ヶヵ]+/
+    : KANJI_SEQ_RE;
+  const litStopRe = allowDigitPrefix
+    ? /^[^\u4e00-\u9faf々ヶヵ0-9０-９]+/
+    : LIT_SEQ_RE;
+
   while (pos < text.length) {
     const rest = text.slice(pos);
-    const kanjiMatch = rest.match(/^[\u4e00-\u9faf々]+/);
+    const kanjiMatch = rest.match(kanjiDigitRe);
     if (kanjiMatch) {
       tokens.push({ isKanji: true, text: kanjiMatch[0] });
       pos += kanjiMatch[0].length;
     } else {
-      const litMatch = rest.match(/^[^\u4e00-\u9faf々]+/);
-      if (!litMatch) break;
-      tokens.push({ isKanji: false, text: litMatch[0], hira: kataToHira(litMatch[0]) });
-      pos += litMatch[0].length;
+      const litMatch = rest.match(litStopRe);
+      if (litMatch) {
+        tokens.push({ isKanji: false, text: litMatch[0], hira: normLit(litMatch[0]) });
+        pos += litMatch[0].length;
+      } else {
+        tokens.push({ isKanji: false, text: rest[0], hira: normLit(rest[0]) });
+        pos += 1;
+      }
+    }
+  }
+  return tokens;
+}
+
+function alignSinglePass(text: string, reading: string, allowDigitPrefix = false): RubyPart[] | null {
+  if (!text || !reading) return null;
+  const normReading = normLit(reading.trim());
+  if (!normReading) return null;
+
+  const leading: RubyPart[] = [];
+  let workText = text;
+  let workReading = normReading;
+
+  const optPrefix = workText.match(/^［([^］]+)］/);
+  if (optPrefix) {
+    const innerNorm = normLit(optPrefix[1]);
+    if (workReading.startsWith(innerNorm)) {
+      leading.push({ type: 'text', text: optPrefix[0] });
+      workText = workText.slice(optPrefix[0].length);
+      workReading = workReading.slice(innerNorm.length);
+      if (!workText) {
+        return workReading ? null : leading;
+      }
     }
   }
 
+  const tokens = tokenizeText(workText, allowDigitPrefix);
+
   let rStart = 0;
   let tStart = 0;
-  const leading: RubyPart[] = [];
   if (tokens.length > 0 && !tokens[0].isKanji) {
     const hira = tokens[0].hira || '';
-    if (!normReading.startsWith(hira)) return null;
+    if (!workReading.startsWith(hira)) return null;
     leading.push({ type: 'text', text: tokens[0].text });
     rStart = hira.length;
     tStart = 1;
   }
 
-  let rEnd = normReading.length;
+  let rEnd = workReading.length;
   let tEnd = tokens.length;
   const trailing: RubyPart[] = [];
   if (tEnd > tStart && !tokens[tEnd - 1].isKanji) {
     const tail = tokens[tEnd - 1];
     const hira = tail.hira || '';
-    if (!normReading.slice(rStart).endsWith(hira)) return null;
+    if (!workReading.slice(rStart).endsWith(hira)) return null;
     trailing.push({ type: 'text', text: tail.text });
     rEnd -= hira.length;
     tEnd--;
   }
 
   const midTokens = tokens.slice(tStart, tEnd);
-  const midReading = normReading.slice(rStart, rEnd);
+  const midReading = workReading.slice(rStart, rEnd);
+  if (midTokens.length === 0 && !midReading) return [...leading, ...trailing];
   if (midTokens.length === 0 || !midReading) return null;
+
+  const kanjiCount = midTokens.filter((t) => t.isKanji).length;
+  if (/[\/／]/.test(midReading) && kanjiCount !== 1) {
+    return null;
+  }
 
   const nodes: RubyPart[] = [...leading];
   let cur = 0;
@@ -97,16 +140,9 @@ function alignSegments(text: string, reading: string): RubyPart[] | null {
   return nodes;
 }
 
-function buildRubyParts(text: string, reading = ''): RubyPart[] {
+function buildFallbackParts(text: string): RubyPart[] {
   if (!text) return [];
-  if (!HAS_KANJI_RE.test(text)) {
-    return [{ type: 'text', text }];
-  }
-
-  if (reading) {
-    const exactParts = alignSegments(text, reading);
-    if (exactParts) return exactParts;
-  }
+  if (!HAS_KANJI_RE.test(text)) return [{ type: 'text', text }];
 
   const parts: RubyPart[] = [];
   let lastIndex = 0;
@@ -135,6 +171,92 @@ function buildRubyParts(text: string, reading = ''): RubyPart[] {
   return parts;
 }
 
+function alignSegments(text: string, reading: string): RubyPart[] | null {
+  if (!text || !reading) return null;
+
+  const labelMatch = text.match(/^([A-Za-z0-9\s().,\-]+:\s*)(.+)$/);
+  if (labelMatch && !reading.trim().startsWith(labelMatch[1].trim())) {
+    const inner = alignSegments(labelMatch[2], reading);
+    if (inner) return [{ type: 'text', text: labelMatch[1] }, ...inner];
+  }
+
+  const hintMatch = text.match(/^(.*?)(\s*［[^］]+］)$/);
+  if (hintMatch && !reading.includes('［')) {
+    const headParts = alignSegments(hintMatch[1], reading);
+    if (headParts) {
+      return [...headParts, ...buildFallbackParts(hintMatch[2])];
+    }
+  }
+
+  if (/[\/／]/.test(text) && /[\/／]/.test(reading)) {
+    const tParts = text.split(/(\s*[\/／]\s*)/);
+    const tItems = tParts.filter((_, idx) => idx % 2 === 0);
+    const rItems = reading.split(/\s*[\/／]\s*/);
+    if (tItems.length >= 2 && tItems.length === rItems.length) {
+      const out: RubyPart[] = [];
+      let allOk = true;
+      for (let i = 0; i < tItems.length; i++) {
+        const sub = alignSegments(tItems[i], rItems[i]);
+        if (!sub) {
+          allOk = false;
+          break;
+        }
+        out.push(...sub);
+        if (i * 2 + 1 < tParts.length) {
+          out.push({ type: 'text', text: tParts[i * 2 + 1] });
+        }
+      }
+      if (allOk) return out;
+    }
+  }
+
+  if (/[➔→]|->/.test(text) && /[➔→]|->/.test(reading)) {
+    const tParts = text.split(/(\s*(?:[➔→]|->)\s*)/);
+    const tItems = tParts.filter((_, idx) => idx % 2 === 0);
+    const rItems = reading.split(/\s*(?:[➔→]|->)\s*/);
+    if (tItems.length >= 2 && tItems.length === rItems.length) {
+      const out: RubyPart[] = [];
+      let allOk = true;
+      for (let i = 0; i < tItems.length; i++) {
+        const sub = alignSegments(tItems[i], rItems[i]);
+        if (!sub) {
+          allOk = false;
+          break;
+        }
+        out.push(...sub);
+        if (i * 2 + 1 < tParts.length) {
+          out.push({ type: 'text', text: tParts[i * 2 + 1] });
+        }
+      }
+      if (allOk) return out;
+    }
+  }
+
+  const pass1 = alignSinglePass(text, reading, false);
+  if (pass1) return pass1;
+
+  if (/[0-9０-９]/.test(text)) {
+    const pass2 = alignSinglePass(text, reading, true);
+    if (pass2) return pass2;
+  }
+
+  return null;
+}
+
+function buildRubyParts(text: string, reading = ''): RubyPart[] {
+  if (!text) return [];
+  if (!HAS_KANJI_RE.test(text)) {
+    return [{ type: 'text', text }];
+  }
+
+  if (reading) {
+    const exactParts = alignSegments(text, reading);
+    if (exactParts) return exactParts;
+  }
+
+  return buildFallbackParts(text);
+}
+
 export interface RubyTextProps {
   text?: string | null;
   reading?: string;
@@ -161,9 +283,9 @@ export default function RubyText({
       <Text
         style={{
           fontSize,
-          fontWeight: '700',
-          color,
           lineHeight: Math.round(fontSize * 1.45),
+          color,
+          fontWeight: '700',
           textAlign: center ? 'center' : 'left',
         }}
       >
@@ -174,74 +296,65 @@ export default function RubyText({
 
   const parts = buildRubyParts(text, reading);
 
-  // Split around explicit newlines so multi-line passages keep line breaks cleanly
-  const lineGroups: RubyPart[][] = [[]];
-  for (const part of parts) {
-    if (part.type === 'text' && part.text.includes('\n')) {
-      const segments = part.text.split('\n');
-      segments.forEach((seg, idx) => {
-        if (seg.length > 0) {
-          lineGroups[lineGroups.length - 1].push({ type: 'text', text: seg });
-        }
-        if (idx < segments.length - 1) {
-          lineGroups.push([]);
-        }
-      });
-    } else {
-      lineGroups[lineGroups.length - 1].push(part);
-    }
-  }
-
   return (
-    <View style={{ gap: 4 }}>
-      {lineGroups.map((group, gIdx) => (
-        <View
-          key={gIdx}
-          className={`flex-row flex-wrap items-end ${center ? 'justify-center' : 'justify-start'}`}
-        >
-          {group.map((part, pIdx) => {
-            if (part.type === 'text') {
-              return (
-                <Text
-                  key={pIdx}
-                  style={{
-                    fontSize,
-                    fontWeight: '700',
-                    color,
-                    lineHeight: Math.round(fontSize * 1.35),
-                  }}
-                >
-                  {part.text}
-                </Text>
-              );
-            }
-            return (
-              <View key={pIdx} className="items-center mx-[0.5px]">
-                <Text
-                  style={{
-                    fontSize: rubySize,
-                    lineHeight: rubySize + 2,
-                    color: rubyColor,
-                    fontWeight: '600',
-                  }}
-                >
-                  {part.ruby}
-                </Text>
-                <Text
-                  style={{
-                    fontSize,
-                    fontWeight: '800',
-                    color,
-                    lineHeight: Math.round(fontSize * 1.25),
-                  }}
-                >
-                  {part.base}
-                </Text>
-              </View>
-            );
-          })}
-        </View>
-      ))}
+    <View
+      style={{
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'flex-end',
+        justifyContent: center ? 'center' : 'flex-start',
+        rowGap: 4,
+      }}
+    >
+      {parts.map((p, idx) => {
+        if (p.type === 'text') {
+          return (
+            <Text
+              key={`t-${idx}`}
+              style={{
+                fontSize,
+                lineHeight: Math.round(fontSize * 1.35),
+                color,
+                fontWeight: '700',
+              }}
+            >
+              {p.text}
+            </Text>
+          );
+        }
+        return (
+          <View
+            key={`r-${idx}`}
+            style={{
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              marginHorizontal: 0.5,
+            }}
+          >
+            <Text
+              style={{
+                fontSize: rubySize,
+                lineHeight: Math.round(rubySize * 1.15),
+                color: rubyColor,
+                fontWeight: '700',
+                marginBottom: 1,
+              }}
+            >
+              {p.ruby}
+            </Text>
+            <Text
+              style={{
+                fontSize,
+                lineHeight: Math.round(fontSize * 1.2),
+                color,
+                fontWeight: '800',
+              }}
+            >
+              {p.base}
+            </Text>
+          </View>
+        );
+      })}
     </View>
   );
 }

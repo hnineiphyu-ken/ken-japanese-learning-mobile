@@ -184,7 +184,7 @@ export default function QuizScreen() {
             lessonBadge: w.l ? `Lesson ${w.l}` : undefined,
             prompt: w.jp,
             promptRd: w.rd || '',
-            sub: `${w.rd || ''} ${w.rom ? `(${w.rom})` : ''}`.trim(),
+            sub: w.rom || '',
             speakText: w.rd || w.jp,
             options: shuffle([
               { text: meaningText, isCorrect: true },

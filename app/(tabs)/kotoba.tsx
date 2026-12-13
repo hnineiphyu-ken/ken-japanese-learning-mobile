@@ -3,6 +3,7 @@ import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import AudioButton from '../../src/components/AudioButton';
+import RubyText from '../../src/components/RubyText';
 import SelectModal from '../../src/components/SelectModal';
 import { useStudy } from '../../src/context/StudyContext';
 import { CATS, MINNA, WORDS } from '../../src/data/wordsData';
@@ -83,14 +84,7 @@ export default function KotobaScreen() {
       <View className="bg-white border border-line rounded-2xl p-4 mb-2.5">
         <View className="flex-row items-start justify-between gap-2">
           <View className="flex-1">
-            <Text className="text-ink font-black text-xl leading-7">
-              {item.jp}
-            </Text>
-            {item.rd && item.rd !== item.jp ? (
-              <Text className="text-inkSecondary text-sm font-bold mt-0.5">
-                {item.rd}
-              </Text>
-            ) : null}
+            <RubyText text={item.jp} reading={item.rd} fontSize={19} rubySize={11} />
             {item.rom ? (
               <Text className="text-primary text-xs font-semibold mt-0.5">
                 {item.rom}

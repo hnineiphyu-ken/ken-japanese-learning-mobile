@@ -45,6 +45,7 @@ export default function LessonExercises({
   const [selectedMondaiIdx, setSelectedMondaiIdx] = useState(0);
   const [revealedKeys, setRevealedKeys] = useState<Record<string, boolean>>({});
   const [selectedChoices, setSelectedChoices] = useState<Record<string, string | boolean>>({});
+  const [showCharacters, setShowCharacters] = useState(false);
 
   const renshuuA = useMemo(
     () => normalizeRenshuuA(exercisesData?.renshuuA),
@@ -224,26 +225,37 @@ export default function LessonExercises({
       {activeSubTab === 'renshuuB' ? (
         <View className="gap-3">
           {characters.length > 0 ? (
-            <View className="bg-white border border-line rounded-2xl p-3.5">
-              <Text className="text-muted text-xs font-extrabold uppercase mb-2">
-                Character Profiles (ဇာတ်ကောင်များ)
-              </Text>
-              <View className="flex-row flex-wrap gap-2">
-                {characters.map((c: any) => (
-                  <View
-                    key={c.id || c.name}
-                    className="bg-subtle border border-lineSoft rounded-xl px-2.5 py-2 w-[48%]"
-                  >
-                    <Text className="text-ink font-extrabold text-xs">
-                      {c.flag ? `${c.flag} ` : ''}
-                      {c.name} {c.age ? `(${c.age}歳)` : ''}
-                    </Text>
-                    <Text className="text-muted text-[11px] mt-0.5">
-                      {[c.country, c.job].filter(Boolean).join(' · ')}
-                    </Text>
-                  </View>
-                ))}
-              </View>
+            <View className="bg-white border border-line rounded-2xl p-3">
+              <Pressable
+                onPress={() => setShowCharacters((prev) => !prev)}
+                className="flex-row items-center justify-between"
+              >
+                <Text className="text-inkSecondary text-xs font-extrabold">
+                  👥 Character Profiles (ဇာတ်ကောင်များ · {characters.length})
+                </Text>
+                <Text className={`text-[11px] font-extrabold ${showCharacters ? 'text-muted' : 'text-primary'}`}>
+                  {showCharacters ? 'Hide ▴' : 'Show ▾'}
+                </Text>
+              </Pressable>
+
+              {showCharacters ? (
+                <View className="flex-row flex-wrap gap-2 mt-2.5">
+                  {characters.map((c: any) => (
+                    <View
+                      key={c.id || c.name}
+                      className="bg-subtle border border-lineSoft rounded-xl px-2.5 py-2 w-[48%]"
+                    >
+                      <Text className="text-ink font-extrabold text-xs">
+                        {c.flag ? `${c.flag} ` : ''}
+                        {c.name} {c.age ? `(${c.age}歳)` : ''}
+                      </Text>
+                      <Text className="text-muted text-[11px] mt-0.5">
+                        {[c.country, c.job].filter(Boolean).join(' · ')}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
             </View>
           ) : null}
 

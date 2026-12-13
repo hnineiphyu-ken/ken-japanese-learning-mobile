@@ -17066,16 +17066,16 @@ export const MINNA = [
   },
   {
     "jp": "中",
-    "rd": "ちゅう",
-    "rom": "chuu",
+    "rd": "なか",
+    "rom": "naka",
     "en": "inside; middle",
     "my": "အထဲ(မှာ)",
     "l": 10
   },
   {
     "jp": "外",
-    "rd": "がい",
-    "rom": "gai",
+    "rd": "そと",
+    "rom": "soto",
     "en": "outside",
     "my": "အပြင်(မှာ)",
     "l": 10

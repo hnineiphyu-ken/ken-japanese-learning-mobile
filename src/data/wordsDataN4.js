@@ -320,7 +320,7 @@ export const MINNA_N4 = [
   {
     "jp": "パーティールーム",
     "rd": "パーティールーム",
-    "rom": "paateiruumu",
+    "rom": "paatii ruumu",
     "en": "party room",
     "my": "ပါတီခန်း",
     "l": 27
@@ -1216,7 +1216,7 @@ export const MINNA_N4 = [
   {
     "jp": "予習します",
     "rd": "よしゅうします",
-    "rom": "yoshou shimasu",
+    "rom": "yoshuu shimasu",
     "en": "prepare one's lesson",
     "my": "ကြိုတင်လေ့လာသည်",
     "l": 30
@@ -1224,7 +1224,7 @@ export const MINNA_N4 = [
   {
     "jp": "復習します",
     "rd": "ふくしゅうします",
-    "rom": "fukushou shimasu",
+    "rom": "fukushuu shimasu",
     "en": "review one's lesson",
     "my": "ပြန်လည်လေ့လာသည်",
     "l": 30
@@ -2104,7 +2104,7 @@ export const MINNA_N4 = [
   {
     "jp": "［パーティーに］出ます",
     "rd": "［パーティーに］でます",
-    "rom": "[paatei ni] demasu",
+    "rom": "[paatii ni] demasu",
     "en": "attend a party",
     "my": "(ပါတီသို့) တက်ရောက်သည်",
     "l": 32
@@ -2408,7 +2408,7 @@ export const MINNA_N4 = [
   {
     "jp": "警察",
     "rd": "けいさつ",
-    "rom": "keesatsu",
+    "rom": "keisatsu",
     "en": "police",
     "my": "ရဲ",
     "l": 33
@@ -2584,7 +2584,7 @@ export const MINNA_N4 = [
   {
     "jp": "説明書",
     "rd": "せつめいしょ",
-    "rom": "setsumeesho",
+    "rom": "setsumeisho",
     "en": "explanatory pamphlet / instructions",
     "my": "အသုံးပြုနည်းလက်စွဲ",
     "l": 34
@@ -3152,7 +3152,7 @@ export const MINNA_N4 = [
   {
     "jp": "携帯～",
     "rd": "けいたい～",
-    "rom": "keetai ~",
+    "rom": "keitai ~",
     "en": "portable ~",
     "my": "သယ်ဆောင်နိုင်သော～",
     "l": 36
@@ -3544,7 +3544,7 @@ export const MINNA_N4 = [
   {
     "jp": "警官",
     "rd": "けいかん",
-    "rom": "keekan",
+    "rom": "keikan",
     "en": "policeman",
     "my": "ရဲသား",
     "l": 37
@@ -4672,7 +4672,7 @@ export const MINNA_N4 = [
   {
     "jp": "成績",
     "rd": "せいせき",
-    "rom": "seeseki",
+    "rom": "seiseki",
     "en": "grade / score / result",
     "my": "အမှတ်၊ ရလဒ်",
     "l": 40
@@ -5176,7 +5176,7 @@ export const MINNA_N4 = [
   {
     "jp": "計算します",
     "rd": "けいさんします",
-    "rom": "keesan shimasu",
+    "rom": "keisan shimasu",
     "en": "calculate",
     "my": "တွက်ချက်သည်",
     "l": 42
@@ -6231,7 +6231,7 @@ export const MINNA_N4 = [
   },
   {
     "jp": "［肉が］焼けます",
-    "rd": "［肉が］やけます",
+    "rd": "［にくが］やけます",
     "rom": "[niku ga] yakemasu",
     "en": "[meat] be grilled",
     "my": "အသားကင်ပြီးသည်",

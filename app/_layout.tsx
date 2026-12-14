@@ -1,38 +1,25 @@
 import '../global.css';
 
 import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import BrandLoader from '../src/components/BrandLoader';
+import { AnimatedSplashOverlay } from '../src/components/BrandLoader';
 import { StudyProvider, useStudy } from '../src/context/StudyContext';
 
 function AppShell() {
   const { loaded } = useStudy();
   const [introDone, setIntroDone] = useState(false);
 
-  // Show the animated brand splash briefly on launch while local progress hydrates
+  // Hold the animated splash cleanly for ~1.15s so the squircle emblem is clearly visible
   useEffect(() => {
-    const timer = setTimeout(() => setIntroDone(true), 450);
+    const timer = setTimeout(() => setIntroDone(true), 1150);
     return () => clearTimeout(timer);
   }, []);
 
-  if (!loaded || !introDone) {
-    return (
-      <>
-        <StatusBar style="dark" />
-        <BrandLoader
-          fullScreen
-          size={84}
-          title="Ken Japanese Learning"
-          subtitle="သင်ခန်းစာများ ပြင်ဆင်နေပါသည်..."
-        />
-      </>
-    );
-  }
-
   return (
-    <>
+    <View style={{ flex: 1 }}>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -53,7 +40,14 @@ function AppShell() {
           }}
         />
       </Stack>
-    </>
+
+      <AnimatedSplashOverlay
+        visible={!loaded || !introDone}
+        size={82}
+        title="Ken Japanese Learning"
+        subtitle="သင်ခန်းစာများ ပြင်ဆင်နေပါသည်..."
+      />
+    </View>
   );
 }
 

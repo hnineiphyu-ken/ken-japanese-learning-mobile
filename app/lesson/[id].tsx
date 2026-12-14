@@ -62,7 +62,7 @@ export default function LessonDetailScreen() {
     setContentReady(false);
     let timerId: ReturnType<typeof setTimeout> | null = null;
     const rafId = requestAnimationFrame(() => {
-      timerId = setTimeout(() => setContentReady(true), 60);
+      timerId = setTimeout(() => setContentReady(true), 220);
     });
     return () => {
       cancelAnimationFrame(rafId);

@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import AudioButton from '../../src/components/AudioButton';
+import BrandLoader from '../../src/components/BrandLoader';
 import RubyText from '../../src/components/RubyText';
 import SelectModal from '../../src/components/SelectModal';
 import { useStudy } from '../../src/context/StudyContext';
@@ -55,12 +56,19 @@ export default function QuizScreen() {
   const [rangeFrom, setRangeFrom] = useState(1);
   const [rangeTo, setRangeTo] = useState(5);
 
-  const [phase, setPhase] = useState<'setup' | 'playing' | 'result'>('setup');
+  const [phase, setPhase] = useState<'setup' | 'loading' | 'playing' | 'result'>('setup');
   const [questions, setQuestions] = useState<BuiltQuestion[]>([]);
   const [curIndex, setCurIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [answered, setAnswered] = useState(false);
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
+  const quizBuildTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (quizBuildTimerRef.current) clearTimeout(quizBuildTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (
@@ -93,7 +101,7 @@ export default function QuizScreen() {
     return Boolean(q && q.speakText && q.type !== 'conjunction' && q.type !== 'grammar');
   }
 
-  function generateQuiz() {
+  function buildQuizQuestions(): BuiltQuestion[] {
     const built: BuiltQuestion[] = [];
 
     if (quizType === 'kana') {
@@ -267,16 +275,32 @@ export default function QuizScreen() {
       }
     }
 
-    if (built.length === 0) return;
-    setQuestions(built);
-    setCurIndex(0);
-    setScore(0);
-    setAnswered(false);
-    setSelectedOpt(null);
-    setPhase('playing');
-    if (shouldAutoSpeak(built[0])) {
-      speakJapanese(built[0].speakText);
-    }
+    return built;
+  }
+
+  function generateQuiz() {
+    if (quizBuildTimerRef.current) clearTimeout(quizBuildTimerRef.current);
+    stopSpeech();
+    setPhase('loading');
+
+    requestAnimationFrame(() => {
+      quizBuildTimerRef.current = setTimeout(() => {
+        const built = buildQuizQuestions();
+        if (built.length === 0) {
+          setPhase('setup');
+          return;
+        }
+        setQuestions(built);
+        setCurIndex(0);
+        setScore(0);
+        setAnswered(false);
+        setSelectedOpt(null);
+        setPhase('playing');
+        if (shouldAutoSpeak(built[0])) {
+          speakJapanese(built[0].speakText);
+        }
+      }, 280);
+    });
   }
 
   function handleSelectOption(isCorrect: boolean, idx: number) {
@@ -336,6 +360,17 @@ export default function QuizScreen() {
       className="flex-1 bg-surface"
       contentContainerStyle={{ padding: 16, paddingBottom: 36, gap: 14 }}
     >
+      {/* LOADING PHASE */}
+      {phase === 'loading' ? (
+        <View style={{ minHeight: 380, justifyContent: 'center', alignItems: 'center' }}>
+          <BrandLoader
+            size={72}
+            title="Preparing Quiz"
+            subtitle="မေးခွန်းများ ပြင်ဆင်နေပါသည်..."
+          />
+        </View>
+      ) : null}
+
       {/* SETUP PHASE */}
       {phase === 'setup' ? (
         <>

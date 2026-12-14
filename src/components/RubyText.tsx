@@ -247,18 +247,31 @@ function alignSegments(text: string, reading: string): RubyPart[] | null {
   return null;
 }
 
+const RUBY_PARTS_CACHE = new Map<string, RubyPart[]>();
+const MAX_RUBY_CACHE = 2500;
+
 function buildRubyParts(text: string, reading = ''): RubyPart[] {
   if (!text) return [];
   if (!HAS_KANJI_RE.test(text)) {
     return [{ type: 'text', text }];
   }
 
-  if (reading) {
-    const exactParts = alignSegments(text, reading);
-    if (exactParts) return exactParts;
-  }
+  const cacheKey = `${text}\u0000${reading}`;
+  const cached = RUBY_PARTS_CACHE.get(cacheKey);
+  if (cached) return cached;
 
-  return buildFallbackParts(text);
+  let computed: RubyPart[] | null = null;
+  if (reading) {
+    computed = alignSegments(text, reading);
+  }
+  const result = computed || buildFallbackParts(text);
+
+  if (RUBY_PARTS_CACHE.size >= MAX_RUBY_CACHE) {
+    const oldestKey = RUBY_PARTS_CACHE.keys().next().value;
+    if (oldestKey !== undefined) RUBY_PARTS_CACHE.delete(oldestKey);
+  }
+  RUBY_PARTS_CACHE.set(cacheKey, result);
+  return result;
 }
 
 export interface RubyTextProps {
@@ -271,7 +284,7 @@ export interface RubyTextProps {
   center?: boolean;
 }
 
-export default function RubyText({
+const RubyText = React.memo(function RubyText({
   text,
   reading = '',
   fontSize = 16,
@@ -361,4 +374,6 @@ export default function RubyText({
       })}
     </View>
   );
-}
+});
+
+export default RubyText;

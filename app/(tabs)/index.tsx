@@ -12,35 +12,35 @@ export default function HomeScreen() {
   const quickActions = [
     {
       title: 'Hiragana & Katakana',
-      sub: '46 Kana, Dakuten, Yoon, Long Vowels',
+      sub: 'အခြေခံ အက္ခရာ ၄၆ လုံး၊ Dakuten၊ Yoon နှင့် အသံထွက်များ',
       badge: 'あ・ア',
       icon: 'language-outline' as const,
       route: '/(tabs)/kana?tab=hiragana',
     },
     {
       title: 'Essential Basics',
-      sub: 'Numbers, 11 Counters, Greetings, Clock & Dates',
+      sub: 'ဂဏန်းများ၊ ရေတွက်နည်း ၁၁ မျိုး၊ နှုတ်ဆက်စကား၊ နာရီ နှင့် ရက်စွဲများ',
       badge: '基本',
       icon: 'calculator-outline' as const,
       route: '/(tabs)/kana?tab=basics',
     },
     {
       title: 'Minna Lessons 1–25',
-      sub: 'Vocab, Bunkei, Reibun, Grammar, Kaiwa & Exercises',
+      sub: 'စကားလုံး → သဒ္ဒါ → နမူနာ → စကားပြော → လေ့ကျင့်ခန်း (Step 1–5)',
       badge: '課',
       icon: 'book-outline' as const,
       route: '/(tabs)/lessons',
     },
     {
-      title: 'Kotoba Lexicon (1,523)',
-      sub: 'Search Kanji, Kana, Romaji, EN & MY + Bookmarks',
+      title: 'Kotoba Vocabulary (1,523)',
+      sub: 'Kanji၊ Furigana၊ Romaji၊ EN/MM ရှာဖွေခြင်း နှင့် Bookmark',
       badge: '単語',
       icon: 'library-outline' as const,
       route: '/(tabs)/kotoba',
     },
     {
-      title: '5-Mode N5 Quiz',
-      sub: 'Kana, Kotoba JP↔MM, Basics, Grammar & Particles',
+      title: 'Practice Quiz',
+      sub: 'Kana၊ Kotoba (JP↔MM)၊ သဒ္ဒါ၊ စကားဆက် နှင့် အခြေခံ Quiz များ',
       badge: '問題',
       icon: 'checkmark-done-circle-outline' as const,
       route: '/(tabs)/quiz',
@@ -67,16 +67,15 @@ export default function HomeScreen() {
           Minna no Nihongo I
         </Text>
         <Text className="text-slate-300 text-xs mt-1 leading-5">
-          Full N5 Japanese learning companion with native furigana, offline iOS/Android Japanese speech, and textbook drills.
+          ဂျပန်စာ အခြေခံမှ စတင်လေ့လာသူများအတွက် — ဝေါဟာရ၊ သဒ္ဒါ၊ အသံထွက် နှင့် စာအုပ်ပါ လေ့ကျင့်ခန်းများကို Offline လေ့လာနိုင်ပါတယ်။
         </Text>
 
         {/* Stats strip */}
         <View className="flex-row gap-2 mt-4">
           {[
             { num: '25', label: 'Lessons' },
-            { num: '1,523', label: 'Kotoba' },
-            { num: '2,774', label: 'Ruby Map' },
-            { num: '5', label: 'Quiz Modes' },
+            { num: '1,523', label: 'Vocab' },
+            { num: 'Audio', label: 'Kana & Quiz' },
           ].map((stat) => (
             <View
               key={stat.label}
@@ -168,20 +167,23 @@ export default function HomeScreen() {
         ))}
       </View>
 
-      {/* N4 Upcoming Roadmap Notice */}
-      <View className="bg-white border border-dashed border-line rounded-2xl p-4 flex-row items-center justify-between gap-3">
+      {/* Upcoming JLPT Levels Link Card */}
+      <Pressable
+        onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        className="bg-white border border-dashed border-line rounded-2xl p-4 flex-row items-center justify-between gap-3 active:bg-subtle"
+      >
         <View className="flex-1">
           <Text className="text-ink font-extrabold text-xs">
-            JLPT N4 · 初級 2 (Lessons 26–50)
+            JLPT N4 · N3 · N2 · N1
           </Text>
           <Text className="text-muted text-[11px] mt-0.5 leading-4">
-            N5 complete! N4 mobile screens will be added in Phase 2.
+            အခြား JLPT အဆင့်များ (Coming Soon) ကို Portal စာမျက်နှာတွင် ကြည့်ရှုနိုင်ပါတယ်။
           </Text>
         </View>
-        <View className="bg-subtle px-2.5 py-1 rounded-full border border-lineSoft">
-          <Text className="text-muted font-bold text-[11px]">Next</Text>
+        <View className="bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+          <Text className="text-amber-700 font-bold text-[11px]">Portal</Text>
         </View>
-      </View>
+      </Pressable>
     </ScrollView>
   );
 }

@@ -1,9 +1,10 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AudioButton from '../../src/components/AudioButton';
+import BrandLoader from '../../src/components/BrandLoader';
 import LessonExercises from '../../src/components/LessonExercises';
 import RubyText from '../../src/components/RubyText';
 import { useStudy } from '../../src/context/StudyContext';
@@ -54,6 +55,20 @@ export default function LessonDetailScreen() {
   const [showRomaji, setShowRomaji] = useState(true);
   const [showMeaning, setShowMeaning] = useState(true);
   const [quiz, setQuiz] = useState<InlineQuizState | null>(null);
+  const [contentReady, setContentReady] = useState(false);
+
+  // Defer heavy lesson body rendering until navigation transition settles
+  useEffect(() => {
+    setContentReady(false);
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    const rafId = requestAnimationFrame(() => {
+      timerId = setTimeout(() => setContentReady(true), 60);
+    });
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (timerId) clearTimeout(timerId);
+    };
+  }, [lessonNum]);
 
   const meta = useMemo(
     () => MINNA_META.find((m) => m.l === lessonNum) || MINNA_META[0],
@@ -315,9 +330,22 @@ export default function LessonDetailScreen() {
       </View>
 
       {/* Main Tab Body */}
+      {!contentReady ? (
+        <View className="flex-1 items-center justify-center">
+          <BrandLoader
+            size={64}
+            title={`Lesson ${lessonNum} (第${lessonNum}課)`}
+            subtitle="သင်ခန်းစာ ဖွင့်နေပါသည်..."
+          />
+        </View>
+      ) : (
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{ padding: 16, paddingBottom: 36, gap: 12 }}
+        contentContainerStyle={{
+          padding: 16,
+          paddingBottom: Math.max(insets.bottom, 16) + 24,
+          gap: 12,
+        }}
       >
         {/* TAB 1: VOCABULARY */}
         {activeTab === 'vocab' ? (
@@ -858,6 +886,7 @@ export default function LessonDetailScreen() {
           )}
         </View>
       </ScrollView>
+      )}
 
       {/* Inline Lesson Quiz Modal */}
       <Modal

@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { FlatList, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import AudioButton from '../../src/components/AudioButton';
@@ -17,6 +17,72 @@ interface WordEntry {
   cat?: string;
   l?: number;
 }
+
+const WordRowCard = React.memo(function WordRowCard({
+  item,
+  saved,
+  onToggleBookmark,
+}: {
+  item: WordEntry;
+  saved: boolean;
+  onToggleBookmark: (jp: string, rd?: string) => void;
+}) {
+  return (
+    <View className="bg-white border border-line rounded-2xl p-4 mb-2.5">
+      <View className="flex-row items-start justify-between gap-2">
+        <View className="flex-1">
+          <RubyText text={item.jp} reading={item.rd} fontSize={19} rubySize={11} />
+          {item.rom ? (
+            <Text className="text-primary text-xs font-semibold mt-0.5">
+              {item.rom}
+            </Text>
+          ) : null}
+        </View>
+
+        <View className="flex-row items-center gap-2">
+          <Pressable
+            onPress={() => onToggleBookmark(item.jp, item.rd)}
+            hitSlop={6}
+            className={`w-9 h-9 rounded-full border items-center justify-center ${
+              saved
+                ? 'bg-amber-50 border-amber-400'
+                : 'bg-subtle border-line'
+            }`}
+          >
+            <Ionicons
+              name={saved ? 'bookmark' : 'bookmark-outline'}
+              size={16}
+              color={saved ? '#d97706' : '#475569'}
+            />
+          </Pressable>
+          <AudioButton text={item.rd || item.jp} />
+        </View>
+      </View>
+
+      <View className="mt-2.5 pt-2.5 border-t border-lineSoft">
+        <Text className="text-ink font-bold text-sm">{item.en}</Text>
+        <Text className="text-muted text-xs mt-0.5 leading-4">{item.my}</Text>
+      </View>
+
+      <View className="flex-row items-center gap-1.5 mt-2.5 flex-wrap">
+        {item.l ? (
+          <View className="bg-primary/10 px-2 py-0.5 rounded-md">
+            <Text className="text-primary text-[11px] font-extrabold">
+              L{item.l}
+            </Text>
+          </View>
+        ) : null}
+        {item.cat ? (
+          <View className="bg-subtle border border-lineSoft px-2 py-0.5 rounded-md">
+            <Text className="text-muted text-[11px] font-bold">
+              {item.cat}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+    </View>
+  );
+});
 
 export default function KotobaScreen() {
   const params = useLocalSearchParams<{ saved?: string; lesson?: string }>();
@@ -78,64 +144,16 @@ export default function KotobaScreen() {
     []
   );
 
-  const renderWord = ({ item }: { item: WordEntry }) => {
-    const saved = isBookmarked(item.jp, item.rd);
-    return (
-      <View className="bg-white border border-line rounded-2xl p-4 mb-2.5">
-        <View className="flex-row items-start justify-between gap-2">
-          <View className="flex-1">
-            <RubyText text={item.jp} reading={item.rd} fontSize={19} rubySize={11} />
-            {item.rom ? (
-              <Text className="text-primary text-xs font-semibold mt-0.5">
-                {item.rom}
-              </Text>
-            ) : null}
-          </View>
-
-          <View className="flex-row items-center gap-2">
-            <Pressable
-              onPress={() => toggleBookmark(item.jp, item.rd)}
-              hitSlop={6}
-              className={`w-9 h-9 rounded-full border items-center justify-center ${
-                saved
-                  ? 'bg-amber-50 border-amber-400'
-                  : 'bg-subtle border-line'
-              }`}
-            >
-              <Ionicons
-                name={saved ? 'bookmark' : 'bookmark-outline'}
-                size={16}
-                color={saved ? '#d97706' : '#475569'}
-              />
-            </Pressable>
-            <AudioButton text={item.rd || item.jp} />
-          </View>
-        </View>
-
-        <View className="mt-2.5 pt-2.5 border-t border-lineSoft">
-          <Text className="text-ink font-bold text-sm">{item.en}</Text>
-          <Text className="text-muted text-xs mt-0.5 leading-4">{item.my}</Text>
-        </View>
-
-        <View className="flex-row items-center gap-1.5 mt-2.5 flex-wrap">
-          {item.l ? (
-            <View className="bg-primary/10 px-2 py-0.5 rounded-md">
-              <Text className="text-primary text-[11px] font-extrabold">
-                L{item.l}
-              </Text>
-            </View>
-          ) : null}
-          {item.cat ? (
-            <View className="bg-subtle border border-lineSoft px-2 py-0.5 rounded-md">
-              <Text className="text-muted text-[11px] font-bold">
-                {item.cat}
-              </Text>
-            </View>
-          ) : null}
-        </View>
-      </View>
-    );
-  };
+  const renderWord = useCallback(
+    ({ item }: { item: WordEntry }) => (
+      <WordRowCard
+        item={item}
+        saved={isBookmarked(item.jp, item.rd)}
+        onToggleBookmark={toggleBookmark}
+      />
+    ),
+    [isBookmarked, toggleBookmark]
+  );
 
   return (
     <View className="flex-1 bg-surface">
@@ -215,9 +233,11 @@ export default function KotobaScreen() {
         keyExtractor={(item, index) => `${item.jp}-${item.rd}-${index}`}
         renderItem={renderWord}
         contentContainerStyle={{ padding: 16, paddingBottom: 32 }}
-        initialNumToRender={20}
-        maxToRenderPerBatch={20}
-        windowSize={7}
+        initialNumToRender={12}
+        maxToRenderPerBatch={10}
+        windowSize={5}
+        removeClippedSubviews={Platform.OS !== 'web'}
+        keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
           <View className="bg-white border border-line rounded-2xl p-6 items-center mt-4 gap-3">
             <Text className="text-muted text-sm font-bold text-center">

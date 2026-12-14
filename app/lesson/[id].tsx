@@ -7,6 +7,7 @@ import AudioButton from '../../src/components/AudioButton';
 import BrandLoader from '../../src/components/BrandLoader';
 import LessonExercises from '../../src/components/LessonExercises';
 import RubyText from '../../src/components/RubyText';
+import SelectModal from '../../src/components/SelectModal';
 import { useStudy } from '../../src/context/StudyContext';
 import { LESSON_CONTENT } from '../../src/data/lessonContent';
 import { LESSON_EXERCISES } from '../../src/data/lessonExercises';
@@ -183,13 +184,23 @@ export default function LessonDetailScreen() {
     }
   }
 
-  const tabs: Array<{ id: StudyTab; num: number; label: string }> = [
-    { id: 'vocab', num: 1, label: `1. 単語 Words (${lessonWords.length})` },
-    { id: 'grammar', num: 2, label: `2. 文法 Grammar (${grammar.length})` },
-    { id: 'sentences', num: 3, label: '3. 例文 Examples' },
-    { id: 'dialogue', num: 4, label: '4. 会話 Dialogue' },
-    { id: 'exercises', num: 5, label: '5. 練習・問題' },
+  const tabs: Array<{ id: StudyTab; num: number; jp: string; shortLabel: string }> = [
+    { id: 'vocab', num: 1, jp: '単語', shortLabel: 'Words' },
+    { id: 'grammar', num: 2, jp: '文法', shortLabel: 'Grammar' },
+    { id: 'sentences', num: 3, jp: '例文', shortLabel: 'Rei' },
+    { id: 'dialogue', num: 4, jp: '会話', shortLabel: 'Kaiwa' },
+    { id: 'exercises', num: 5, jp: '練習', shortLabel: 'Practice' },
   ];
+  const lessonPickerOptions = useMemo(
+    () =>
+      MINNA_META.map((m) => ({
+        label: `Lesson ${m.l}`,
+        value: m.l,
+        subtitle: `${m.t} · ${m.d}`,
+      })),
+    []
+  );
+  const currentTabObj = tabs.find((t) => t.id === activeTab) || tabs[0];
   const currentTabIdx = tabs.findIndex((t) => t.id === activeTab);
   const prevTab = currentTabIdx > 0 ? tabs[currentTabIdx - 1] : null;
   const nextTab = currentTabIdx < tabs.length - 1 ? tabs[currentTabIdx + 1] : null;
@@ -198,25 +209,35 @@ export default function LessonDetailScreen() {
     <View className="flex-1 bg-surface">
       <Stack.Screen
         options={{
-          title: `第${lessonNum}課 · Lesson ${lessonNum}`,
+          title: `N5 · 第${lessonNum}課`,
         }}
       />
 
-      {/* Top Lesson Header & Controls */}
+      {/* Top Lesson Header (Web 8579c35 Parity) */}
       <View className="bg-white border-b border-lineSoft px-4 pt-3 pb-2.5 gap-2.5">
-        <View className="flex-row items-start justify-between gap-2">
-          <View className="flex-1">
-            <View className="flex-row flex-wrap items-center gap-1.5">
-              <Text className="text-ink font-black text-base">{meta.t} ·</Text>
-              <RubyText text={meta.jp} fontSize={16} rubySize={10} />
-            </View>
-            <Text className="text-muted text-xs mt-0.5 leading-4">
-              {meta.d}
+        {/* Row 1: Kicker + Title + Non-wrapping Mark Done */}
+        <View className="flex-row items-start justify-between gap-2.5">
+          <View className="flex-1 min-w-0">
+            <Text className="text-[10.5px] font-extrabold tracking-wider uppercase text-primary mb-0.5">
+              JLPT N5 · LESSON {lessonNum} OF 25
             </Text>
+            <View className="flex-row flex-wrap items-center gap-1.5">
+              <Text className="text-ink font-black text-base">
+                第{lessonNum}課 ·
+              </Text>
+              <RubyText text={meta.jp || meta.t} fontSize={16} rubySize={10} />
+            </View>
+            {meta.d ? (
+              <Text className="text-muted text-xs mt-0.5 leading-4">
+                {meta.d}
+              </Text>
+            ) : null}
           </View>
+
           <Pressable
             onPress={() => toggleLessonCompleted(lessonNum)}
-            className={`flex-row items-center gap-1 px-2.5 py-1.5 rounded-xl border ${
+            hitSlop={6}
+            className={`flex-row items-center gap-1 px-2.5 h-8 rounded-full border shrink-0 ${
               completed
                 ? 'bg-okBg border-ok'
                 : 'bg-subtle border-line'
@@ -224,10 +245,11 @@ export default function LessonDetailScreen() {
           >
             <Ionicons
               name={completed ? 'checkmark-circle' : 'checkmark-circle-outline'}
-              size={15}
+              size={14}
               color={completed ? '#059669' : '#475569'}
             />
             <Text
+              numberOfLines={1}
               className={`text-[11px] font-extrabold ${
                 completed ? 'text-ok' : 'text-ink'
               }`}
@@ -237,95 +259,136 @@ export default function LessonDetailScreen() {
           </Pressable>
         </View>
 
-        {/* Lesson Prev/Next + Quick Quiz */}
-        <View className="flex-row items-center justify-between gap-2">
-          <View className="flex-row items-center rounded-xl border border-primary/25 bg-white overflow-hidden">
-            <Pressable
-              disabled={lessonNum <= 1}
-              onPress={() => goToLesson(lessonNum - 1)}
-              className={`px-2.5 py-1.5 ${lessonNum <= 1 ? 'opacity-35' : 'bg-subtle'}`}
-              accessibilityLabel="Previous lesson"
-            >
-              <Text className="text-ink text-xs font-black">◀</Text>
-            </Pressable>
-            <View className="px-3 py-1.5 bg-primary/10 border-x border-primary/20">
-              <Text className="text-primary text-xs font-black">
-                Lesson {lessonNum} / 25
-              </Text>
-            </View>
-            <Pressable
-              disabled={lessonNum >= 25}
-              onPress={() => goToLesson(lessonNum + 1)}
-              className={`px-2.5 py-1.5 ${lessonNum >= 25 ? 'opacity-35' : 'bg-subtle'}`}
-              accessibilityLabel="Next lesson"
-            >
-              <Text className="text-ink text-xs font-black">▶</Text>
-            </Pressable>
+        {/* Row 2: Unified Segmented Lesson Switcher [◀ Prev | Lesson N ▾ | Next ▶] */}
+        <View className="flex-row items-center bg-subtle border border-line rounded-full p-1 gap-1">
+          <Pressable
+            disabled={lessonNum <= 1}
+            onPress={() => goToLesson(lessonNum - 1)}
+            className={`px-3 py-1.5 rounded-full ${
+              lessonNum <= 1 ? 'opacity-35' : 'bg-white border border-lineSoft'
+            }`}
+            accessibilityLabel="Previous lesson"
+          >
+            <Text className="text-ink text-xs font-extrabold">◀ Prev</Text>
+          </Pressable>
+
+          <View className="flex-1">
+            <SelectModal
+              title="Jump to Lesson (N5 · L1–L25)"
+              value={lessonNum}
+              options={lessonPickerOptions}
+              onChange={(target) => goToLesson(Number(target))}
+              renderTrigger={(open) => (
+                <Pressable
+                  onPress={open}
+                  className="py-1.5 px-2.5 rounded-full bg-primary/10 border border-primary/25 flex-row items-center justify-center gap-1"
+                >
+                  <Text
+                    numberOfLines={1}
+                    className="text-primary text-xs font-black"
+                  >
+                    Lesson {lessonNum}
+                  </Text>
+                  <Ionicons name="chevron-down" size={13} color="#c73e2c" />
+                </Pressable>
+              )}
+            />
           </View>
 
           <Pressable
-            onPress={startLessonQuiz}
-            className="flex-row items-center gap-1.5 bg-primary px-3 py-1.5 rounded-xl"
+            disabled={lessonNum >= 25}
+            onPress={() => goToLesson(lessonNum + 1)}
+            className={`px-3 py-1.5 rounded-full ${
+              lessonNum >= 25 ? 'opacity-35' : 'bg-white border border-lineSoft'
+            }`}
+            accessibilityLabel="Next lesson"
           >
-            <Ionicons name="play-circle-outline" size={15} color="#ffffff" />
-            <Text className="text-white text-xs font-extrabold">
-              Lesson Quiz
-            </Text>
+            <Text className="text-ink text-xs font-extrabold">Next ▶</Text>
           </Pressable>
         </View>
 
-        {/* 5 Study Tabs */}
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 6, paddingTop: 2 }}
-        >
+        {/* Equal 5-Column Non-Scrolling Stepper */}
+        <View className="flex-row items-stretch bg-subtle border border-lineSoft rounded-2xl p-1 gap-1">
           {tabs.map((t) => {
             const active = activeTab === t.id;
             return (
               <Pressable
                 key={t.id}
                 onPress={() => setActiveTab(t.id)}
-                className={`px-3.5 py-2 rounded-full border ${
+                className={`flex-1 py-1.5 px-0.5 rounded-xl items-center justify-center border-b-2 ${
                   active
-                    ? 'bg-ink border-ink'
-                    : 'bg-subtle border-lineSoft'
+                    ? 'bg-primary/10 border-primary'
+                    : 'bg-transparent border-transparent'
                 }`}
               >
                 <Text
-                  className={`text-xs font-extrabold ${
-                    active ? 'text-white' : 'text-muted'
+                  numberOfLines={1}
+                  className={`text-[13px] font-black leading-4 ${
+                    active ? 'text-primary' : 'text-ink'
                   }`}
                 >
-                  {t.label}
+                  {t.jp}
+                </Text>
+                <Text
+                  numberOfLines={1}
+                  className={`text-[10px] font-bold mt-0.5 ${
+                    active ? 'text-primary' : 'text-muted'
+                  }`}
+                >
+                  {t.shortLabel}
                 </Text>
               </Pressable>
             );
           })}
-        </ScrollView>
+        </View>
 
-        {/* Romaji / Meaning Study Toggles */}
-        <View className="flex-row items-center gap-2 pt-1">
-          <Pressable
-            onPress={() => setShowRomaji((r) => !r)}
-            className={`px-3 py-1 rounded-full border ${
-              showRomaji ? 'bg-ink border-ink' : 'bg-subtle border-line'
-            }`}
-          >
-            <Text className={`text-[11px] font-extrabold ${showRomaji ? 'text-white' : 'text-muted'}`}>
-              Romaji: {showRomaji ? 'ON' : 'OFF'}
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => setShowMeaning((m) => !m)}
-            className={`px-3 py-1 rounded-full border ${
-              showMeaning ? 'bg-ink border-ink' : 'bg-subtle border-line'
-            }`}
-          >
-            <Text className={`text-[11px] font-extrabold ${showMeaning ? 'text-white' : 'text-muted'}`}>
-              Meaning (MY): {showMeaning ? 'ON' : 'OFF'}
-            </Text>
-          </Pressable>
+        {/* Step Indicator + Slim Romaji / မြန်မာ Switches */}
+        <View className="flex-row items-center justify-between gap-2 pt-0.5">
+          <Text className="text-muted text-[11.5px] font-bold">
+            Lesson {lessonNum} · Step {currentTabObj.num}/5 · {currentTabObj.jp}
+          </Text>
+          <View className="flex-row items-center gap-1.5">
+            <Pressable
+              onPress={() => setShowRomaji((r) => !r)}
+              hitSlop={4}
+              className={`flex-row items-center gap-1.5 px-2.5 py-1 rounded-full ${
+                showRomaji ? 'bg-emerald-50' : 'bg-subtle'
+              }`}
+            >
+              <View
+                className={`w-2 h-2 rounded-full ${
+                  showRomaji ? 'bg-emerald-600' : 'bg-slate-400'
+                }`}
+              />
+              <Text
+                className={`text-[11px] font-extrabold ${
+                  showRomaji ? 'text-emerald-800' : 'text-muted'
+                }`}
+              >
+                Romaji
+              </Text>
+            </Pressable>
+            <Pressable
+              onPress={() => setShowMeaning((m) => !m)}
+              hitSlop={4}
+              className={`flex-row items-center gap-1.5 px-2.5 py-1 rounded-full ${
+                showMeaning ? 'bg-emerald-50' : 'bg-subtle'
+              }`}
+            >
+              <View
+                className={`w-2 h-2 rounded-full ${
+                  showMeaning ? 'bg-emerald-600' : 'bg-slate-400'
+                }`}
+              />
+              <Text
+                className={`text-[11px] font-extrabold ${
+                  showMeaning ? 'text-emerald-800' : 'text-muted'
+                }`}
+              >
+                မြန်မာ
+              </Text>
+            </Pressable>
+          </View>
         </View>
       </View>
 
@@ -350,6 +413,16 @@ export default function LessonDetailScreen() {
         {/* TAB 1: VOCABULARY */}
         {activeTab === 'vocab' ? (
           <View className="gap-2.5">
+            <View className="bg-white border border-lineSoft rounded-2xl p-3.5">
+              <Text className="text-ink font-black text-sm">
+                Step 1 · Lesson {lessonNum} Vocabulary ({lessonWords.length} words)
+              </Text>
+              <Text className="text-muted text-xs mt-0.5 leading-4">
+                {showMeaning
+                  ? 'သဒ္ဒါမဖတ်မီ စပီကာပုံကို နှိပ်ပြီး ဝေါဟာရအသံထွက်များကို နားထောင်လေ့ကျင့်ပါ။'
+                  : 'အဓိပ္ပာယ်ကို ဖျောက်ထားပါတယ် — အပေါ်က "မြန်မာ" ခလုတ်နှိပ်ပြီး ပြန်ဖွင့်နိုင်ပါတယ်။'}
+              </Text>
+            </View>
             {lessonWords.map((w, idx) => {
               const saved = isBookmarked(w.jp, w.rd);
               return (
@@ -411,9 +484,14 @@ export default function LessonDetailScreen() {
           <View className="gap-4">
             {bunkei.length > 0 ? (
               <View className="bg-white border border-line rounded-2xl p-4 gap-3">
-                <Text className="text-ink font-black text-[15px]">
-                  第{lessonNum}課 文型 (Core Sentence Patterns)
-                </Text>
+                <View>
+                  <Text className="text-ink font-black text-[15px]">
+                    第{lessonNum}課 文型 (Core Sentence Patterns)
+                  </Text>
+                  <Text className="text-muted text-xs mt-0.5">
+                    ဒီသင်ခန်းစာအတွက် အဓိကဝါကျတည်ဆောက်ပုံများ။
+                  </Text>
+                </View>
                 {bunkei.map((b: any) => (
                   <View
                     key={b.no}
@@ -436,14 +514,16 @@ export default function LessonDetailScreen() {
                           {b.altJp}
                         </Text>
                       ) : null}
-                      {b.rom ? (
+                      {showRomaji && b.rom ? (
                         <Text className="text-primary text-xs font-semibold mt-1">
                           {b.rom}
                         </Text>
                       ) : null}
-                      <Text className="text-muted text-xs mt-0.5 leading-4">
-                        {b.my}
-                      </Text>
+                      {showMeaning && b.my ? (
+                        <Text className="text-muted text-xs mt-0.5 leading-4">
+                          {b.my}
+                        </Text>
+                      ) : null}
                     </View>
                     <AudioButton text={b.rd || b.jp} size="sm" />
                   </View>
@@ -453,9 +533,14 @@ export default function LessonDetailScreen() {
 
             {reibun.length > 0 ? (
               <View className="bg-white border border-line rounded-2xl p-4 gap-3">
-                <Text className="text-ink font-black text-[15px]">
-                  第{lessonNum}課 例文 (Example Q&A Pairs)
-                </Text>
+                <View>
+                  <Text className="text-ink font-black text-[15px]">
+                    第{lessonNum}課 例文 (Example Q&A Pairs)
+                  </Text>
+                  <Text className="text-muted text-xs mt-0.5">
+                    နေ့စဉ်သုံး အမေး/အဖြေ နမူနာစာကြောင်းတွဲများ။
+                  </Text>
+                </View>
                 {reibun.map((r: any) => (
                   <View
                     key={r.no}
@@ -468,14 +553,16 @@ export default function LessonDetailScreen() {
                         </Text>
                         <View className="flex-1">
                           <RubyText text={r.q} reading={r.qRd} fontSize={15} />
-                          {r.qRom ? (
+                          {showRomaji && r.qRom ? (
                             <Text className="text-primary text-xs font-semibold mt-0.5">
                               {r.qRom}
                             </Text>
                           ) : null}
-                          <Text className="text-muted text-xs mt-0.5">
-                            {r.qMy}
-                          </Text>
+                          {showMeaning && r.qMy ? (
+                            <Text className="text-muted text-xs mt-0.5">
+                              {r.qMy}
+                            </Text>
+                          ) : null}
                         </View>
                       </View>
                       <AudioButton text={r.qRd || r.q} size="sm" />
@@ -489,14 +576,16 @@ export default function LessonDetailScreen() {
                             {r.altA}
                           </Text>
                         ) : null}
-                        {r.aRom ? (
+                        {showRomaji && r.aRom ? (
                           <Text className="text-primary text-xs font-semibold mt-0.5">
                             {r.aRom}
                           </Text>
                         ) : null}
-                        <Text className="text-muted text-xs mt-0.5">
-                          {r.aMy}
-                        </Text>
+                        {showMeaning && r.aMy ? (
+                          <Text className="text-muted text-xs mt-0.5">
+                            {r.aMy}
+                          </Text>
+                        ) : null}
                       </View>
                       <AudioButton text={r.aRd || r.a} size="sm" />
                     </View>
@@ -843,9 +932,35 @@ export default function LessonDetailScreen() {
           </View>
         ) : null}
 
-        {/* TAB 5: EXERCISES (RENSHUU A/B/C & MONDAI) */}
+        {/* TAB 5: EXERCISES (RENSHUU A/B/C & MONDAI + QUICK VOCAB CHECK) */}
         {activeTab === 'exercises' ? (
-          <LessonExercises lessonNum={lessonNum} exercisesData={exercisesData} />
+          <View className="gap-3">
+            <LessonExercises
+              lessonNum={lessonNum}
+              exercisesData={exercisesData}
+              showRomaji={showRomaji}
+              showMeaning={showMeaning}
+            />
+
+            <View className="bg-white border border-line rounded-2xl p-4 gap-3">
+              <View>
+                <Text className="text-ink font-black text-[15px]">
+                  🎯 Lesson {lessonNum} Quick Vocab Check (10 Questions)
+                </Text>
+                <Text className="text-muted text-xs mt-0.5 leading-4">
+                  နောက်သင်ခန်းစာသို့ မကူးမီ ဒီသင်ခန်းစာမှ ဝေါဟာရများကို စစ်ဆေးလေ့ကျင့်ပါ။
+                </Text>
+              </View>
+              <Pressable
+                onPress={startLessonQuiz}
+                className="bg-primary py-3 px-4 rounded-xl items-center active:opacity-90"
+              >
+                <Text className="text-white text-xs font-extrabold">
+                  Start Mini Quiz →
+                </Text>
+              </Pressable>
+            </View>
+          </View>
         ) : null}
 
         {/* Bottom Guided Prev / Next Step Bar */}

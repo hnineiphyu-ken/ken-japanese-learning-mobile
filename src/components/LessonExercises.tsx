@@ -13,6 +13,8 @@ import {
 interface LessonExercisesProps {
   lessonNum: number;
   exercisesData: any;
+  showRomaji?: boolean;
+  showMeaning?: boolean;
 }
 
 type ExerciseTab = 'renshuuA' | 'renshuuB' | 'renshuuC' | 'mondai';
@@ -35,9 +37,11 @@ function hasDeterministicMatch(options: string[], answerText: string) {
   return options.some((opt) => isOptionCorrect(opt, answerText));
 }
 
-export default function LessonExercises({
+export default React.memo(function LessonExercises({
   lessonNum,
   exercisesData,
+  showRomaji = true,
+  showMeaning = true,
 }: LessonExercisesProps) {
   const [activeSubTab, setActiveSubTab] = useState<ExerciseTab>('renshuuA');
   const [selectedDrillIdx, setSelectedDrillIdx] = useState(0);
@@ -201,12 +205,12 @@ export default function LessonExercises({
                   >
                     <View className="flex-1">
                       <RubyText text={ex.jp} reading={ex.rd} fontSize={15} />
-                      {ex.rom ? (
+                      {showRomaji && ex.rom ? (
                         <Text className="text-primary text-xs font-semibold mt-1">
                           {ex.rom}
                         </Text>
                       ) : null}
-                      {ex.my ? (
+                      {showMeaning && ex.my ? (
                         <Text className="text-muted text-xs mt-0.5 leading-4">
                           {ex.my}
                         </Text>
@@ -349,12 +353,12 @@ export default function LessonExercises({
                       reading={activeDrill.example.rd}
                       fontSize={15}
                     />
-                    {activeDrill.example.rom ? (
+                    {showRomaji && activeDrill.example.rom ? (
                       <Text className="text-primary text-xs font-semibold">
                         {activeDrill.example.rom}
                       </Text>
                     ) : null}
-                    {activeDrill.example.my ? (
+                    {showMeaning && activeDrill.example.my ? (
                       <Text className="text-muted text-xs">
                         {activeDrill.example.my}
                       </Text>
@@ -411,7 +415,7 @@ export default function LessonExercises({
                                   reading={it.answerRd}
                                   fontSize={15}
                                 />
-                                {it.rom ? (
+                                {showRomaji && it.rom ? (
                                   <Text className="text-primary text-xs font-semibold mt-0.5">
                                     {it.rom}
                                   </Text>
@@ -422,7 +426,7 @@ export default function LessonExercises({
                                 size="sm"
                               />
                             </View>
-                            {it.my ? (
+                            {showMeaning && it.my ? (
                               <Text className="text-muted text-xs leading-4">
                                 {it.my}
                               </Text>
@@ -500,12 +504,12 @@ export default function LessonExercises({
                       </View>
                       <View className="flex-1">
                         <RubyText text={line.jp} reading={line.rd} fontSize={14.5} />
-                        {line.rom ? (
+                        {showRomaji && line.rom ? (
                           <Text className="text-primary text-xs font-semibold mt-0.5">
                             {line.rom}
                           </Text>
                         ) : null}
-                        {line.my ? (
+                        {showMeaning && line.my ? (
                           <Text className="text-muted text-xs mt-0.5">{line.my}</Text>
                         ) : null}
                       </View>
@@ -540,7 +544,7 @@ export default function LessonExercises({
                             </Text>
                             <View className="flex-1">
                               <RubyText text={sl.jp} reading={sl.rd} fontSize={14} />
-                              {sl.rom ? (
+                              {showRomaji && sl.rom ? (
                                 <Text className="text-primary text-[11px]">
                                   {sl.rom}
                                 </Text>
@@ -875,9 +879,11 @@ export default function LessonExercises({
                       >
                         <View className="flex-1">
                           <RubyText text={row.jp} reading={row.rd} fontSize={14.5} />
-                          <Text className="text-muted text-xs mt-0.5">
-                            {row.my}
-                          </Text>
+                          {showMeaning && row.my ? (
+                            <Text className="text-muted text-xs mt-0.5">
+                              {row.my}
+                            </Text>
+                          ) : null}
                         </View>
                         <AudioButton text={row.rd || row.jp} size="sm" />
                       </View>
@@ -891,4 +897,4 @@ export default function LessonExercises({
       ) : null}
     </View>
   );
-}
+});

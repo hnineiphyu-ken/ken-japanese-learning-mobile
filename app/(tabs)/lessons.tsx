@@ -137,10 +137,10 @@ export default function LessonsDirectoryScreen() {
 
         <View className="flex-row items-center justify-between">
           <Text className="text-muted text-xs font-bold">
-            Showing {filtered.length} of 25 N5 Lessons
+            {filtered.length} / 25 Lessons (N5)
           </Text>
           <Text className="text-primary text-xs font-extrabold">
-            {completedLessons.length}/25 Completed
+            {completedLessons.length}/25 Done
           </Text>
         </View>
       </View>

@@ -57,6 +57,7 @@ export default function QuizScreen() {
   const [rangeTo, setRangeTo] = useState(5);
 
   const [phase, setPhase] = useState<'setup' | 'loading' | 'playing' | 'result'>('setup');
+  const [showMobileOptions, setShowMobileOptions] = useState(false);
   const [questions, setQuestions] = useState<BuiltQuestion[]>([]);
   const [curIndex, setCurIndex] = useState(0);
   const [score, setScore] = useState(0);
@@ -344,14 +345,38 @@ export default function QuizScreen() {
 
   const modeCards: Array<{ id: QuizMode; title: string; sub: string; badge: string }> = [
     { id: 'kana', title: 'Kana', sub: 'Hiragana & Katakana', badge: 'あ' },
-    { id: 'kotoba', title: 'Kotoba', sub: '1,523 N5 Words', badge: '語' },
-    { id: 'basics', title: 'Basics', sub: 'Numbers & Counters', badge: '数' },
-    { id: 'grammar', title: 'Grammar', sub: '52 N5 JLPT Checks', badge: '文' },
-    { id: 'conjunction', title: 'စကားဆက်', sub: '55 Particles', badge: '助' },
+    { id: 'kotoba', title: 'Kotoba', sub: '1,523 N5 Vocab', badge: '語' },
+    { id: 'grammar', title: 'Grammar', sub: 'Patterns & Usage', badge: '文' },
+    { id: 'conjunction', title: 'စကားဆက်', sub: 'Particles & Links', badge: '助' },
+    { id: 'basics', title: 'Basics', sub: 'Numbers & Counters', badge: '基' },
   ];
 
   const supportsLessonScope =
     quizType === 'kotoba' || quizType === 'grammar' || quizType === 'conjunction';
+  const hasSecondaryOptions = quizType !== 'basics';
+
+  const scopeSummaryText =
+    scopeMode === 'all'
+      ? 'All (1–25)'
+      : scopeMode === 'single'
+        ? `Lesson ${selectedLesson} (၁ ခန်း)`
+        : `L${rangeFrom}–L${rangeTo}`;
+
+  const directionSummaryText =
+    kotobaDirection === 'jp-mm'
+      ? 'JP → MM'
+      : kotobaDirection === 'mm-jp'
+        ? 'MM → JP'
+        : 'Mixed';
+
+  const optionsSummaryText =
+    quizType === 'kana'
+      ? scriptType === 'hiragana'
+        ? 'Hiragana (あ)'
+        : 'Katakana (ア)'
+      : quizType === 'kotoba'
+        ? `${directionSummaryText} · ${scopeSummaryText}`
+        : scopeSummaryText;
 
   const currentQ = questions[curIndex];
 
@@ -371,226 +396,342 @@ export default function QuizScreen() {
         </View>
       ) : null}
 
-      {/* SETUP PHASE */}
+      {/* SETUP PHASE (Web Option A Mobile Parity) */}
       {phase === 'setup' ? (
         <>
-          <View className="bg-white border border-line rounded-2xl p-4 gap-3">
-            <Text className="text-ink font-black text-base">
-              1. Select Quiz Mode (N5)
-            </Text>
-            <View className="flex-row flex-wrap gap-2">
-              {modeCards.map((m) => {
-                const active = quizType === m.id;
-                return (
-                  <Pressable
-                    key={m.id}
-                    onPress={() => setQuizType(m.id)}
-                    className={`w-[48.5%] border rounded-2xl p-3 gap-1 ${
-                      active
-                        ? 'bg-primary/10 border-primary'
-                        : 'bg-subtle border-lineSoft'
-                    }`}
-                  >
-                    <View className="flex-row items-center justify-between">
-                      <Text
-                        className={`font-black text-lg ${
-                          active ? 'text-primary' : 'text-ink'
+          <View className="bg-white border border-line rounded-2xl p-4 gap-4">
+            {/* 1. Target Skill: 2x2 centered tiles + full-width Basics */}
+            <View className="gap-2.5">
+              <Text className="text-faint text-[11.5px] font-extrabold uppercase tracking-wider">
+                Target Skill (အမျိုးအစား ရွေးရန်)
+              </Text>
+
+              <View className="gap-2">
+                {[modeCards.slice(0, 2), modeCards.slice(2, 4)].map((pair, rIdx) => (
+                  <View key={rIdx} className="flex-row gap-2">
+                    {pair.map((m) => {
+                      const active = quizType === m.id;
+                      return (
+                        <Pressable
+                          key={m.id}
+                          onPress={() => setQuizType(m.id)}
+                          className={`flex-1 border rounded-2xl p-3 items-center gap-1.5 ${
+                            active
+                              ? 'bg-ink border-ink'
+                              : 'bg-white border-line'
+                          }`}
+                        >
+                          <View
+                            className={`w-9 h-9 rounded-xl items-center justify-center border ${
+                              active
+                                ? 'bg-white/15 border-white/25'
+                                : 'bg-subtle border-lineSoft'
+                            }`}
+                          >
+                            <Text
+                              className={`font-black text-base ${
+                                active ? 'text-white' : 'text-ink'
+                              }`}
+                            >
+                              {m.badge}
+                            </Text>
+                          </View>
+                          <Text
+                            numberOfLines={1}
+                            className={`font-extrabold text-[13.5px] text-center ${
+                              active ? 'text-white' : 'text-ink'
+                            }`}
+                          >
+                            {m.title}
+                          </Text>
+                          <Text
+                            numberOfLines={1}
+                            className={`text-[10.5px] text-center ${
+                              active ? 'text-white/80' : 'text-muted'
+                            }`}
+                          >
+                            {m.sub}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                ))}
+
+                {/* 5th Card: Basics (full-width compact horizontal row) */}
+                {(() => {
+                  const m = modeCards[4];
+                  const active = quizType === m.id;
+                  return (
+                    <Pressable
+                      onPress={() => setQuizType(m.id)}
+                      className={`border rounded-2xl px-3.5 py-2.5 flex-row items-center gap-3 ${
+                        active ? 'bg-ink border-ink' : 'bg-white border-line'
+                      }`}
+                    >
+                      <View
+                        className={`w-9 h-9 rounded-xl items-center justify-center border ${
+                          active
+                            ? 'bg-white/15 border-white/25'
+                            : 'bg-subtle border-lineSoft'
                         }`}
                       >
-                        {m.badge}
+                        <Text
+                          className={`font-black text-base ${
+                            active ? 'text-white' : 'text-ink'
+                          }`}
+                        >
+                          {m.badge}
+                        </Text>
+                      </View>
+                      <View className="flex-1">
+                        <Text
+                          className={`font-extrabold text-[13.5px] ${
+                            active ? 'text-white' : 'text-ink'
+                          }`}
+                        >
+                          {m.title}
+                        </Text>
+                        <Text
+                          className={`text-[11px] ${
+                            active ? 'text-white/80' : 'text-muted'
+                          }`}
+                        >
+                          {m.sub}
+                        </Text>
+                      </View>
+                    </Pressable>
+                  );
+                })()}
+              </View>
+            </View>
+
+            {/* 2. Question Count: Single clean 1-row bar */}
+            <View className="gap-2">
+              <Text className="text-faint text-[11.5px] font-extrabold uppercase tracking-wider">
+                Question Count (မေးခွန်းအရေအတွက်)
+              </Text>
+              <View className="flex-row gap-2">
+                {[10, 20, 30, 50].map((cnt) => {
+                  const active = questionCount === cnt;
+                  return (
+                    <Pressable
+                      key={cnt}
+                      onPress={() => setQuestionCount(cnt)}
+                      className={`flex-1 py-2.5 rounded-full border items-center flex-row justify-center gap-0.5 ${
+                        active ? 'bg-ink border-ink' : 'bg-white border-line'
+                      }`}
+                    >
+                      <Text
+                        className={`text-[13px] font-extrabold ${
+                          active ? 'text-white' : 'text-ink'
+                        }`}
+                      >
+                        {cnt}
                       </Text>
-                      {active ? (
-                        <View className="w-2.5 h-2.5 rounded-full bg-primary" />
-                      ) : null}
-                    </View>
-                    <Text className="text-ink font-extrabold text-sm">
-                      {m.title}
+                      <Text
+                        className={`text-[10.5px] font-bold ${
+                          active ? 'text-white/75' : 'text-muted'
+                        }`}
+                      >
+                        Q
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+
+            {/* 3. Collapsible Secondary Options Summary + Drawer */}
+            {hasSecondaryOptions ? (
+              <View className="gap-3">
+                <Pressable
+                  onPress={() => setShowMobileOptions((prev) => !prev)}
+                  className="bg-subtle border border-line rounded-2xl px-3.5 py-2.5 flex-row items-center justify-between gap-2 active:opacity-80"
+                >
+                  <View className="flex-1 min-w-0">
+                    <Text className="text-faint text-[10.5px] font-extrabold uppercase">
+                      ရွေးချယ်မှု
                     </Text>
-                    <Text className="text-muted text-[11px]">{m.sub}</Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
-
-          {quizType === 'kana' ? (
-            <View className="bg-white border border-line rounded-2xl p-4 gap-2.5">
-              <Text className="text-ink font-extrabold text-sm">
-                2. Script Selection
-              </Text>
-              <View className="flex-row gap-2">
-                {(['hiragana', 'katakana'] as const).map((s) => {
-                  const active = scriptType === s;
-                  return (
-                    <Pressable
-                      key={s}
-                      onPress={() => setScriptType(s)}
-                      className={`flex-1 py-2.5 rounded-xl border items-center ${
-                        active ? 'bg-ink border-ink' : 'bg-subtle border-line'
-                      }`}
-                    >
-                      <Text
-                        className={`text-xs font-extrabold capitalize ${
-                          active ? 'text-white' : 'text-ink'
-                        }`}
-                      >
-                        {s === 'hiragana' ? 'ひらがな Hiragana' : 'カタカナ Katakana'}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </View>
-          ) : null}
-
-          {quizType === 'kotoba' ? (
-            <View className="bg-white border border-line rounded-2xl p-4 gap-2.5">
-              <Text className="text-ink font-extrabold text-sm">
-                2. Question Direction
-              </Text>
-              <View className="flex-row gap-2">
-                {(
-                  [
-                    { id: 'jp-mm', label: 'JP → EN/MM' },
-                    { id: 'mm-jp', label: 'EN/MM → JP' },
-                    { id: 'mixed', label: 'Mixed' },
-                  ] as const
-                ).map((d) => {
-                  const active = kotobaDirection === d.id;
-                  return (
-                    <Pressable
-                      key={d.id}
-                      onPress={() => setKotobaDirection(d.id)}
-                      className={`flex-1 py-2.5 rounded-xl border items-center ${
-                        active ? 'bg-ink border-ink' : 'bg-subtle border-line'
-                      }`}
-                    >
-                      <Text
-                        className={`text-xs font-extrabold ${
-                          active ? 'text-white' : 'text-ink'
-                        }`}
-                      >
-                        {d.label}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </View>
-          ) : null}
-
-          {supportsLessonScope ? (
-            <View className="bg-white border border-line rounded-2xl p-4 gap-3">
-              <Text className="text-ink font-extrabold text-sm">
-                Lesson Scope (L1–L25)
-              </Text>
-              <View className="flex-row gap-2">
-                {(
-                  [
-                    { id: 'all', label: 'All (1–25)' },
-                    { id: 'single', label: 'Single' },
-                    { id: 'range', label: 'From–To' },
-                  ] as const
-                ).map((sc) => {
-                  const active = scopeMode === sc.id;
-                  return (
-                    <Pressable
-                      key={sc.id}
-                      onPress={() => setScopeMode(sc.id)}
-                      className={`flex-1 py-2 rounded-xl border items-center ${
-                        active ? 'bg-ink border-ink' : 'bg-subtle border-line'
-                      }`}
-                    >
-                      <Text
-                        className={`text-xs font-extrabold ${
-                          active ? 'text-white' : 'text-ink'
-                        }`}
-                      >
-                        {sc.label}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-
-              {scopeMode === 'single' ? (
-                <SelectModal
-                  label="Target Lesson"
-                  title="Select Lesson (1–25)"
-                  value={selectedLesson}
-                  options={LESSON_OPTIONS}
-                  onChange={(v) => setSelectedLesson(v)}
-                />
-              ) : null}
-
-              {scopeMode === 'range' ? (
-                <View className="flex-row gap-2">
-                  <View className="flex-1">
-                    <SelectModal
-                      label="From"
-                      title="From Lesson"
-                      value={rangeFrom}
-                      options={LESSON_OPTIONS}
-                      onChange={(v) => {
-                        setRangeFrom(v);
-                        if (v > rangeTo) setRangeTo(v);
-                      }}
-                    />
-                  </View>
-                  <View className="flex-1">
-                    <SelectModal
-                      label="To"
-                      title="To Lesson"
-                      value={rangeTo}
-                      options={LESSON_OPTIONS}
-                      onChange={(v) => {
-                        setRangeTo(v);
-                        if (v < rangeFrom) setRangeFrom(v);
-                      }}
-                    />
-                  </View>
-                </View>
-              ) : null}
-            </View>
-          ) : null}
-
-          {/* Question Count */}
-          <View className="bg-white border border-line rounded-2xl p-4 gap-2.5">
-            <Text className="text-ink font-extrabold text-sm">
-              Question Count
-            </Text>
-            <View className="flex-row gap-2">
-              {[10, 20, 30, 50].map((cnt) => {
-                const active = questionCount === cnt;
-                return (
-                  <Pressable
-                    key={cnt}
-                    onPress={() => setQuestionCount(cnt)}
-                    className={`flex-1 py-2.5 rounded-xl border items-center ${
-                      active ? 'bg-ink border-ink' : 'bg-subtle border-line'
-                    }`}
-                  >
                     <Text
-                      className={`text-xs font-extrabold ${
-                        active ? 'text-white' : 'text-ink'
-                      }`}
+                      numberOfLines={1}
+                      className="text-ink text-[13px] font-extrabold mt-0.5"
                     >
-                      {cnt} Qs
+                      {optionsSummaryText}
                     </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          </View>
+                  </View>
+                  <Text className="text-primary text-xs font-extrabold">
+                    {showMobileOptions ? 'ပိတ်ရန် ▴' : 'ပြင်ဆင်ရန် ▾'}
+                  </Text>
+                </Pressable>
 
-          <Pressable
-            onPress={generateQuiz}
-            className="bg-ink py-4 rounded-2xl items-center shadow-sm active:opacity-90"
-          >
-            <Text className="text-white font-black text-base">
-              Start N5 Quiz →
-            </Text>
-          </Pressable>
+                {showMobileOptions ? (
+                  <View className="gap-3.5 pt-1">
+                    {quizType === 'kana' ? (
+                      <View className="gap-2">
+                        <Text className="text-faint text-[11px] font-extrabold uppercase">
+                          Choose Script (အက္ခရာ)
+                        </Text>
+                        <View className="flex-row gap-2">
+                          {(['hiragana', 'katakana'] as const).map((s) => {
+                            const active = scriptType === s;
+                            return (
+                              <Pressable
+                                key={s}
+                                onPress={() => setScriptType(s)}
+                                className={`flex-1 py-2.5 rounded-full border items-center ${
+                                  active
+                                    ? 'bg-ink border-ink'
+                                    : 'bg-white border-line'
+                                }`}
+                              >
+                                <Text
+                                  className={`text-xs font-extrabold ${
+                                    active ? 'text-white' : 'text-ink'
+                                  }`}
+                                >
+                                  {s === 'hiragana'
+                                    ? 'あ Hiragana'
+                                    : 'ア Katakana'}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      </View>
+                    ) : null}
+
+                    {quizType === 'kotoba' ? (
+                      <View className="gap-2">
+                        <Text className="text-faint text-[11px] font-extrabold uppercase">
+                          Direction (မေးခွန်းပုံစံ)
+                        </Text>
+                        <View className="flex-row gap-1.5">
+                          {(
+                            [
+                              { id: 'jp-mm', label: 'JP → Meaning' },
+                              { id: 'mm-jp', label: 'Meaning → JP' },
+                              { id: 'mixed', label: 'Mixed' },
+                            ] as const
+                          ).map((d) => {
+                            const active = kotobaDirection === d.id;
+                            return (
+                              <Pressable
+                                key={d.id}
+                                onPress={() => setKotobaDirection(d.id)}
+                                className={`flex-1 py-2 px-1 rounded-full border items-center justify-center ${
+                                  active
+                                    ? 'bg-ink border-ink'
+                                    : 'bg-white border-line'
+                                }`}
+                              >
+                                <Text
+                                  numberOfLines={1}
+                                  className={`text-[11.5px] font-extrabold ${
+                                    active ? 'text-white' : 'text-ink'
+                                  }`}
+                                >
+                                  {d.label}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      </View>
+                    ) : null}
+
+                    {supportsLessonScope ? (
+                      <View className="gap-2.5">
+                        <Text className="text-faint text-[11px] font-extrabold uppercase">
+                          Lesson Scope (သင်ခန်းစာ)
+                        </Text>
+                        <View className="flex-row gap-1.5">
+                          {(
+                            [
+                              { id: 'all', label: 'All (1–25)' },
+                              { id: 'single', label: '1 Lesson' },
+                              { id: 'range', label: 'Range' },
+                            ] as const
+                          ).map((sc) => {
+                            const active = scopeMode === sc.id;
+                            return (
+                              <Pressable
+                                key={sc.id}
+                                onPress={() => setScopeMode(sc.id)}
+                                className={`flex-1 py-2 px-1 rounded-full border items-center justify-center ${
+                                  active
+                                    ? 'bg-ink border-ink'
+                                    : 'bg-white border-line'
+                                }`}
+                              >
+                                <Text
+                                  numberOfLines={1}
+                                  className={`text-[11.5px] font-extrabold ${
+                                    active ? 'text-white' : 'text-ink'
+                                  }`}
+                                >
+                                  {sc.label}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+
+                        {scopeMode === 'single' ? (
+                          <SelectModal
+                            label="Target Lesson"
+                            title="Select Lesson (1–25)"
+                            value={selectedLesson}
+                            options={LESSON_OPTIONS}
+                            onChange={(v) => setSelectedLesson(v)}
+                          />
+                        ) : null}
+
+                        {scopeMode === 'range' ? (
+                          <View className="flex-row gap-2">
+                            <View className="flex-1">
+                              <SelectModal
+                                label="From (မှ)"
+                                title="From Lesson"
+                                value={rangeFrom}
+                                options={LESSON_OPTIONS}
+                                onChange={(v) => {
+                                  setRangeFrom(v);
+                                  if (v > rangeTo) setRangeTo(v);
+                                }}
+                              />
+                            </View>
+                            <View className="flex-1">
+                              <SelectModal
+                                label="To (အထိ)"
+                                title="To Lesson"
+                                value={rangeTo}
+                                options={LESSON_OPTIONS}
+                                onChange={(v) => {
+                                  setRangeTo(v);
+                                  if (v < rangeFrom) setRangeFrom(v);
+                                }}
+                              />
+                            </View>
+                          </View>
+                        ) : null}
+                      </View>
+                    ) : null}
+                  </View>
+                ) : null}
+              </View>
+            ) : null}
+
+            {/* Start Button */}
+            <Pressable
+              onPress={generateQuiz}
+              className="bg-ink py-3.5 rounded-full items-center shadow-sm active:opacity-90"
+            >
+              <Text className="text-white font-black text-[15px]">
+                Start Quiz Now →
+              </Text>
+            </Pressable>
+          </View>
 
           {/* Recent Quiz History */}
           {quizHistory.length > 0 ? (
@@ -727,29 +868,29 @@ export default function QuizScreen() {
             </View>
           ) : null}
 
-          <View className="flex-row items-center justify-between pt-1">
-            <Pressable
-              onPress={() => {
-                stopSpeech();
-                setPhase('setup');
-              }}
-              className="px-3 py-2"
-            >
-              <Text className="text-faint text-xs font-bold">← Exit Quiz</Text>
-            </Pressable>
-
+          <View className="gap-2 pt-1">
             {answered ? (
               <Pressable
                 onPress={handleNext}
-                className="bg-ink px-5 py-3 rounded-xl"
+                className="bg-ink py-3.5 rounded-full items-center active:opacity-90"
               >
-                <Text className="text-white font-extrabold text-xs">
+                <Text className="text-white font-extrabold text-sm">
                   {curIndex + 1 < questions.length
                     ? 'Next Question →'
                     : 'View Result →'}
                 </Text>
               </Pressable>
             ) : null}
+
+            <Pressable
+              onPress={() => {
+                stopSpeech();
+                setPhase('setup');
+              }}
+              className="py-2 items-center"
+            >
+              <Text className="text-faint text-xs font-bold">← End Quiz</Text>
+            </Pressable>
           </View>
         </View>
       ) : null}

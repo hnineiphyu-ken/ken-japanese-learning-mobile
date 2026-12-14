@@ -15,6 +15,7 @@ interface SelectModalProps<T extends string | number = string> {
   options: SelectOption<T>[];
   onChange: (value: T) => void;
   title?: string;
+  renderTrigger?: (open: () => void, selectedLabel: string) => React.ReactNode;
 }
 
 export default function SelectModal<T extends string | number = string>({
@@ -23,32 +24,38 @@ export default function SelectModal<T extends string | number = string>({
   options,
   onChange,
   title = 'Select Option',
+  renderTrigger,
 }: SelectModalProps<T>) {
   const [visible, setVisible] = useState(false);
   const insets = useSafeAreaInsets();
   const selected = options.find((o) => o.value === value) || options[0];
+  const selectedLabel = selected ? selected.label : String(value);
 
   return (
     <>
-      <Pressable
-        onPress={() => setVisible(true)}
-        className="flex-row items-center justify-between bg-white border border-line rounded-xl px-3.5 py-2.5 active:bg-subtle"
-      >
-        <View className="flex-1 pr-2">
-          {label ? (
-            <Text className="text-[11px] font-bold text-faint uppercase">
-              {label}
+      {renderTrigger ? (
+        renderTrigger(() => setVisible(true), selectedLabel)
+      ) : (
+        <Pressable
+          onPress={() => setVisible(true)}
+          className="flex-row items-center justify-between bg-white border border-line rounded-xl px-3.5 py-2.5 active:bg-subtle"
+        >
+          <View className="flex-1 pr-2">
+            {label ? (
+              <Text className="text-[11px] font-bold text-faint uppercase">
+                {label}
+              </Text>
+            ) : null}
+            <Text
+              numberOfLines={1}
+              className="text-ink font-bold text-[13.5px] mt-0.5"
+            >
+              {selectedLabel}
             </Text>
-          ) : null}
-          <Text
-            numberOfLines={1}
-            className="text-ink font-bold text-[13.5px] mt-0.5"
-          >
-            {selected ? selected.label : String(value)}
-          </Text>
-        </View>
-        <Ionicons name="chevron-down" size={16} color="#475569" />
-      </Pressable>
+          </View>
+          <Ionicons name="chevron-down" size={16} color="#475569" />
+        </Pressable>
+      )}
 
       <Modal
         visible={visible}

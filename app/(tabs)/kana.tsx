@@ -254,14 +254,14 @@ export default function KanaAndBasicsScreen() {
                 Hiragana (ひらがな)
               </Text>
               <Text className="text-muted text-xs mt-1 leading-4">
-                Tap any character card to hear native Japanese pronunciation.
+                ဂျပန်စာ၏ အခြေခံအကျဆုံး အက္ခရာများ — စာလုံးကတ်တစ်ခုချင်းစီကို နှိပ်ပြီး အသံထွက်ကို နားထောင်လေ့ကျင့်ပါ။
               </Text>
             </View>
 
             <Accordion
               jp="あ"
               title="Basic 46 Characters (五十音)"
-              desc="5 Vowels + 9 Consonant rows (K, S, T, N, H, M, Y, R, W + n)"
+              desc="သရ ၅ လုံး နှင့် ဗျည်းတွဲ ၉ တန်း (K, S, T, N, H, M, Y, R, W + n)"
               defaultOpen={true}
             >
               <View className="gap-2.5 pt-2">
@@ -281,7 +281,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="が"
               title="Voiced & Semi-Voiced (濁音・半濁音)"
-              desc="G, Z, D, B (゛) and P (゜) sounds"
+              desc="G, Z, D, B (゛ အသံလေး) နှင့် P (゜ အသံပေါ့) စာလုံးများ"
             >
               <View className="pt-2">
                 <KanaGrid items={DAKUTEN} script="hira" />
@@ -291,7 +291,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="きゃ"
               title="Contracted Sounds (拗音 - Yoon)"
-              desc="Compound sounds with small ゃ・ゅ・ょ"
+              desc="や・ゆ・よ အသေးများဖြင့် ပေါင်းစပ်ထွက်သော အသံတွဲများ"
             >
               <View className="pt-2">
                 <KanaGrid items={YOON.flat()} script="hira" />
@@ -301,7 +301,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="長音"
               title="Long Vowels (長音)"
-              desc="Rules and high-frequency example vocabulary"
+              desc="သရသံရှည် ဆွဲဖတ်ရမည့် စည်းမျဉ်း နှင့် ဥပမာဝေါဟာရများ"
             >
               <View className="gap-3 pt-2">
                 {LONG_VOWELS.map((item, idx) => (
@@ -355,14 +355,14 @@ export default function KanaAndBasicsScreen() {
                 Katakana (カタカナ)
               </Text>
               <Text className="text-muted text-xs mt-1 leading-4">
-                Used for foreign loanwords, names, and technical terms. Tap to listen.
+                နိုင်ငံခြားမွေးစားစကားလုံး (Loanwords) များ၊ နိုင်ငံခြားနာမည်များ နှင့် အသံတုစကားလုံးများ ရေးသားရာတွင် အဓိကသုံးပါတယ်။ ကတ်တစ်ခုချင်းစီကို နှိပ်ပြီး အသံထွက်နားထောင်ပါ။
               </Text>
             </View>
 
             <Accordion
               jp="ア"
               title="Basic 46 Characters (五十音)"
-              desc="5 Vowels + 9 Consonant rows in Katakana"
+              desc="Katakana အခြေခံ သရ ၅ လုံး နှင့် ဗျည်းတွဲ ၉ တန်း"
               defaultOpen={true}
             >
               <View className="gap-2.5 pt-2">
@@ -382,7 +382,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="ガ"
               title="Voiced & Semi-Voiced (濁音・半濁音)"
-              desc="G, Z, D, B and P sounds in Katakana"
+              desc="Katakana ရှိ G, Z, D, B နှင့် P အသံများ"
             >
               <View className="pt-2">
                 <KanaGrid items={DAKUTEN} script="kata" />
@@ -392,7 +392,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="キャ"
               title="Contracted Sounds (拗音 - Yoon)"
-              desc="Katakana compound sounds (ャ・ュ・ョ)"
+              desc="Katakana အသံတွဲပေါင်းစပ်စာလုံးများ (ャ・ュ・ョ)"
             >
               <View className="pt-2">
                 <KanaGrid items={YOON.flat()} script="kata" />
@@ -402,7 +402,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="ファ"
               title="Special Foreign Katakana"
-              desc="Fa, Fi, Fe, Fo, She, Che, Ti, Di combinations"
+              desc="Fa, Fi, Fe, Fo, She, Che, Ti, Di စသည့် မွေးစားစကားလုံးသုံး အသံတွဲများ"
             >
               <View className="pt-2">
                 <KanaGrid items={SPECIAL_KATA} script="kata" />
@@ -412,7 +412,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="ー"
               title="Long Vowel Mark (長音符 ー)"
-              desc="The dash (ー) extends the vowel for loanwords"
+              desc="မွေးစားစကားလုံးများတွင် သရသံရှည်ဆွဲရန် မျဉ်းတို (ー) သုံးပုံ"
             >
               <View className="gap-2 pt-2">
                 {KATA_LONG_VOWELS.map(([kata, rom, en, my], idx) => (
@@ -451,14 +451,14 @@ export default function KanaAndBasicsScreen() {
                 Essential Basics (基本)
               </Text>
               <Text className="text-muted text-xs mt-1 leading-4">
-                Numbers 0–100M, 11 Counters, 20 Greetings, Time & Clock, and Calendar Dates.
+                ဂျပန်ဂဏန်း (၀ မှ သိန်း ၁,၀၀၀)၊ ရေတွက်နည်း ၁၁ မျိုး၊ နေ့စဉ်နှုတ်ဆက်စကား ၂၀ ခု၊ အချိန်နာရီ နှင့် ပြက္ခဒိန်ရက်စွဲများကို အသံထွက်နှင့်တကွ လေ့လာပါ။
               </Text>
             </View>
 
             <Accordion
               jp="かず"
               title="Numbers (0 – 100,000,000)"
-              desc={`Page ${numPage} of ${numTotalPages} (${NUM_TABLE.length} entries)`}
+              desc={`စာမျက်နှာ ${numPage} / ${numTotalPages} (စုစုပေါင်း ${NUM_TABLE.length} ခု)`}
               defaultOpen={true}
             >
               <View className="pt-2 gap-2.5">
@@ -494,7 +494,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="助数詞"
               title="11 Core Japanese Counters"
-              desc="Age, People, Floors, General, Flat, Long, Animals, Books, Machines, Small, Cups"
+              desc="အသက်၊ လူ၊ အထပ်၊ ပစ္စည်းအထွေထွေ၊ အပြား၊ အချောင်း၊ တိရစ္ဆာန်၊ စာအုပ်၊ စက်ပစ္စည်း၊ အသေးအမွှား နှင့် ခွက် ရေတွက်နည်းများ"
             >
               <View className="pt-2">
                 {COUNTERS.map((c, cIdx) => (
@@ -539,7 +539,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="あいさつ"
               title="Everyday Greetings (挨拶)"
-              desc="20 everyday greetings with usage notes"
+              desc="နေ့စဉ်သုံး နှုတ်ဆက်စကား ၂၀ ခု နှင့် အသုံးပြုပုံမှတ်စုများ"
             >
               <View className="pt-2 gap-2">
                 {currentGreetings.map((g, idx) => (
@@ -596,7 +596,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="じかん"
               title="Time & Clock (時間・時・分)"
-              desc="Hours, minutes, and recurring time (Every...)"
+              desc="〜じ နာရီ · 〜ふん/ぷん မိနစ် · မနက်/ညနေ နှင့် အချိန်အသုံးများ"
             >
               <View className="pt-2 gap-4">
                 <View className="gap-1.5">
@@ -623,7 +623,7 @@ export default function KanaAndBasicsScreen() {
             <Accordion
               jp="ひづけ"
               title="Calendar & Dates (日付・月・曜日)"
-              desc="Months, days 1–31, weekdays, and relative time"
+              desc="၁–၁၂ လ · ရက် ၁–၃၁ · တစ်ပတ်တာနေ့များ · အတိတ် / ပစ္စုပ္ပန် / အနာဂတ်"
             >
               <View className="pt-2 gap-4">
                 <View className="gap-1.5">
@@ -687,7 +687,7 @@ export default function KanaAndBasicsScreen() {
                 Practice Quiz — Basics (10 Questions)
               </Text>
               <Text className="text-muted text-xs">
-                Test Numbers, Counters, and Greetings with audio pronunciation.
+                ဂဏန်းများ၊ ရေတွက်နည်းများ နှင့် နှုတ်ဆက်စကားများကို မေးခွန်း ၁၀ ခုဖြင့် စစ်ဆေးလေ့ကျင့်ပါ။
               </Text>
 
               {quizState === 'idle' ? (

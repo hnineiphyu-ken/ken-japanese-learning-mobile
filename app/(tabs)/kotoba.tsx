@@ -241,7 +241,7 @@ export default function KotobaScreen() {
         ListEmptyComponent={
           <View className="bg-white border border-line rounded-2xl p-6 items-center mt-4 gap-3">
             <Text className="text-muted text-sm font-bold text-center">
-              No N5 words matched your search or filter.
+              ရှာဖွေထားသော N5 ဝေါဟာရ မတွေ့ရှိပါ။
             </Text>
             <Pressable
               onPress={() => {

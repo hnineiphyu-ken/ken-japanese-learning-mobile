@@ -1,11 +1,12 @@
 import React from 'react';
-import { Image, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStudy } from '../src/context/StudyContext';
 
 const BRAND_LOGO = require('../assets/brand-logo.png');
+const WEBSITE_URL = 'https://ken-japanese-learning.vercel.app';
 
 const UPCOMING_TRACKS = [
   {
@@ -68,6 +69,13 @@ export default function JlptPortalScreen() {
               日本語学習ポータル · JLPT N5 – N1
             </Text>
           </View>
+          <Pressable
+            onPress={() => Linking.openURL(WEBSITE_URL)}
+            className="flex-row items-center gap-1.5 bg-white border border-line rounded-full px-3 py-1.5 active:bg-subtle"
+          >
+            <Ionicons name="globe-outline" size={14} color="#c73e2c" />
+            <Text className="text-ink text-xs font-extrabold">Website</Text>
+          </Pressable>
         </View>
 
         {/* Intro Card */}
@@ -182,6 +190,21 @@ export default function JlptPortalScreen() {
               </View>
             </View>
           ))}
+        </View>
+
+        {/* Portal Footer */}
+        <View className="pt-2 pb-1 items-center gap-2">
+          <Pressable
+            onPress={() => Linking.openURL(WEBSITE_URL)}
+            className="flex-row items-center gap-1.5 bg-white border border-line rounded-full px-4 py-2 active:bg-subtle"
+          >
+            <Ionicons name="globe-outline" size={14} color="#c73e2c" />
+            <Text className="text-ink text-xs font-extrabold">Website</Text>
+            <Ionicons name="open-outline" size={12} color="#64748b" />
+          </Pressable>
+          <Text className="text-muted text-xs font-bold">
+            Developed by Ken Nebula
+          </Text>
         </View>
       </ScrollView>
     </View>

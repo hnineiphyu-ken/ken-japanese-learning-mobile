@@ -14,6 +14,7 @@ const BRAND_LOGO = require('../../assets/brand-logo.png');
 interface BrandLoaderProps {
   title?: string;
   subtitle?: string;
+  footerText?: string;
   fullScreen?: boolean;
   size?: number;
 }
@@ -25,6 +26,7 @@ interface BrandLoaderProps {
 export default function BrandLoader({
   title = 'Ken Japanese',
   subtitle = 'ဖွင့်နေပါသည်...',
+  footerText,
   fullScreen = false,
   size = 74,
 }: BrandLoaderProps) {
@@ -207,6 +209,12 @@ export default function BrandLoader({
           ]}
         />
       </View>
+
+      {fullScreen && footerText ? (
+        <View style={styles.footerBadge}>
+          <Text style={styles.footerText}>{footerText}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -216,6 +224,7 @@ interface AnimatedSplashOverlayProps {
   size?: number;
   title?: string;
   subtitle?: string;
+  footerText?: string;
 }
 
 /**
@@ -227,6 +236,7 @@ export function AnimatedSplashOverlay({
   size = 82,
   title = 'Ken Japanese Learning',
   subtitle = 'သင်ခန်းစာများ ပြင်ဆင်နေပါသည်...',
+  footerText = 'Developed by Ken Nebula',
 }: AnimatedSplashOverlayProps) {
   const [rendered, setRendered] = useState(visible);
   const fadeAnim = useRef(new Animated.Value(visible ? 1 : 0)).current;
@@ -272,7 +282,13 @@ export function AnimatedSplashOverlay({
         },
       ]}
     >
-      <BrandLoader fullScreen size={size} title={title} subtitle={subtitle} />
+      <BrandLoader
+        fullScreen
+        size={size}
+        title={title}
+        subtitle={subtitle}
+        footerText={footerText}
+      />
     </Animated.View>
   );
 }
@@ -333,6 +349,19 @@ const styles = StyleSheet.create({
     height: '100%',
     borderRadius: 999,
     backgroundColor: '#c73e2c',
+  },
+  footerBadge: {
+    position: 'absolute',
+    bottom: 42,
+    left: 24,
+    right: 24,
+    alignItems: 'center',
+  },
+  footerText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#64748b',
+    letterSpacing: 0.2,
   },
   splashOverlay: {
     position: 'absolute',

@@ -1,8 +1,10 @@
 import React from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useStudy } from '../../src/context/StudyContext';
+
+const WEBSITE_URL = 'https://ken-japanese-learning.vercel.app';
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -184,6 +186,21 @@ export default function HomeScreen() {
           <Text className="text-amber-700 font-bold text-[11px]">Portal</Text>
         </View>
       </Pressable>
+
+      {/* Footer: Website + Developer Credit */}
+      <View className="pt-1 pb-2 flex-row items-center justify-between gap-3 px-1">
+        <Text className="text-muted text-xs font-bold">
+          Developed by Ken Nebula
+        </Text>
+        <Pressable
+          onPress={() => Linking.openURL(WEBSITE_URL)}
+          className="flex-row items-center gap-1.5 bg-white border border-line rounded-full px-3.5 py-1.5 active:bg-subtle"
+        >
+          <Ionicons name="globe-outline" size={13} color="#c73e2c" />
+          <Text className="text-ink text-xs font-extrabold">Website</Text>
+          <Ionicons name="open-outline" size={11} color="#64748b" />
+        </Pressable>
+      </View>
     </ScrollView>
   );
 }
